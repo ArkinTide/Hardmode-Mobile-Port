@@ -110,11 +110,13 @@ function scrHMGameplayPolicy1116() {
                     "crystal variant survives the native event bridge on every real frame");
                 scrHMGameplayCheck(angle>_start.angle+20 && cnumber==3 && crystals==1,
                     "extra crystal performs its pre-loop orbit AI and native child spawning");
-                scrHMGameplayCheck(spr_shadow==shd64 && spr_shadow_x==0 && spr_shadow_y==16,
-                    "ordinary and cursed crystal keep the native ground-shadow anchor");
-                var _art=hm_arkintide_mod_gml_hm_extra_skin(sprHyperCrystalIdle);
-                scrHMGameplayCheck(sprite_get_yoffset(_art)==sprite_get_yoffset(sprHyperCrystalIdle),
-                    "cursed art and normal art align to the same body/shadow origin");
+                var _art=scrHMHyperCrystalSprite118(sprHyperCrystalIdle);
+                var _foot=sprite_get_bbox_bottom(_art)-sprite_get_yoffset(_art);
+                var _shadow_top=spr_shadow_y+sprite_get_bbox_top(shd64)-sprite_get_yoffset(shd64);
+                scrHMGameplayCheck(spr_shadow==shd64 && spr_shadow_x==0 && _shadow_top==_foot,
+                    "both variants place the visible shadow below the body");
+                scrHMGameplayCheck(_art==(_cursed?sprHM_areas_cavesinv_area_62:sprHyperCrystalIdle),
+                    "the actor variant selects the real drawn body sprite");
                 scrHMGameplayCheck(hm_hm_bossbar_mod_gml_hm_extra_boss_name()==(_cursed?"CURSED HYPER CRYSTAL":"HYPER CRYSTAL"),
                     "the overhead bar identifies each crystal variant outside the cursed cave");
                 var _children=0,_right=true;

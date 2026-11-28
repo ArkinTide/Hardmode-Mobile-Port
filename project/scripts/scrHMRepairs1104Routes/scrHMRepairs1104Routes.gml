@@ -54,11 +54,7 @@ function scrHMExtraCrystalTick1115() {
     // The ordinary/cursed crystal scans cannot see CustomEnemy wrappers.
     if(fastspin>0) image_speed=min(1.2*timescale,image_speed+.05*timescale);
     else image_speed=max(.4*timescale,image_speed-.05*timescale);
-    if((self[$ "hm_extra_kind"]??"")!="cursedcrystal") return;
-    canfly=true;
-    if(current_frame<(self[$ "hm_extra_teleport_at1115"]??0)) return;
-    hm_extra_teleport_at1115=current_frame+irandom_range(30,60);
-    scrHMExtraCrystalBlink1116();
+    scrHMCursedCrystalStep118();
 }
 
 function scrHMExplosionSource1115(_source) {
@@ -91,6 +87,34 @@ function scrHMRocketChainBlocked1116(_rocket,_blast) {
     return (_rocket[$ "hm_rocket_nochain1116"]??false) && instance_is(_blast,Explosion);
 }
 
+function scrHMGameplayHunterShots118(_wrapped,_close) {
+    var _area=GameCont.area,_hunter=noone,_rounds=0,_replaced=0;
+    if(_close) GameCont.area=area_oasis; // Check the flame survives the native Oasis conversion.
+    for(var _try=0;_try<24 && _rounds==0;++_try) {
+        var _spawn_x=player.x+(_close?80:150);
+        _hunter=_wrapped?hm_arkintide_mod_gml_hm_extra_spawn("hunter",_spawn_x,player.y)
+            :instance_create(_spawn_x,player.y,LilHunter);
+        scrHMGameplayCheck(instance_exists(_hunter),"Hunter test uses the actual factory");
+        with(_hunter) {
+            if(_wrapped) hm_arkintide_mod_gml_hm_extra_event(ev_alarm,1);
+            else event_perform(ev_alarm,1);
+        }
+        var _expected=_close?TrapFire:IDPDBullet;
+        with(_expected) if(creator==_hunter && (!_close || sprite_index==sprFireLilHunter)) {
+            _rounds++;
+            instance_destroy(id,false);
+        }
+        with(LHBouncer) if(creator==_hunter) {_replaced++;instance_destroy(id,false);}
+        with(EnemyBullet1) if(object_index==EnemyBullet1 && creator==_hunter) {
+            _replaced++;instance_destroy(id,false);
+        }
+        instance_destroy(_hunter,false);
+    }
+    GameCont.area=_area;
+    scrHMGameplayCheck(_rounds>0 && _replaced==0,
+        "production alarm creates "+(_close?"flame":"blue")+" rounds directly for "+(_wrapped?"extra":"stage")+" Hunter");
+}
+
 // Isolated, multi-frame regression scenarios registered by the main driver.
 function scrHMGameplayExtra1115() {
     if(string_pos("extra1115",mode)!=1) return;
@@ -109,7 +133,13 @@ function scrHMGameplayExtra1115() {
         extra_max1115=extra_actor1115.max_hp;
         extra_spawn_frame1115=current_frame;
         extra_start1115={x:extra_actor1115.x,y:extra_actor1115.y,angle:extra_actor1115[$ "angle"]??0};
-        if(_kind=="cursedcrystal") extra_actor1115.hm_extra_teleport_at1115=current_frame+35;
+    }
+    if(_kind=="cursedcrystal" && ticks==20) with(extra_actor1115) {
+        scrHMGameplayCheck(scrHMCursedCrystalMove118(0,32,1),
+            "real cursed blink moves to a validated floor location");
+        var _before_x=x,_before_y=y;
+        scrHMGameplayCheck(!scrHMCursedCrystalMove118(0,500,1) && x==_before_x && y==_before_y,
+            "real cursed blink cannot land outside floor");
     }
     if((_kind=="bandit"||_kind=="junglebandit") && ticks==40) {
         with(extra_actor1115) {
@@ -145,6 +175,16 @@ function scrHMGameplayExtra1115() {
         scrHMGameplayCheck(!UberCont.bossintro && !instance_exists(HMWorld.hm_portrait_active),
             "extra crystal never requests a boss presentation");
         extra_complete1115=true;
+    }
+    if(_kind=="hunter" && ticks==15) {
+        var _seed=random_get_seed();
+        UberCont.opt_bossintro=0;
+        scrHMGameplayHunterShots118(false,true);
+        scrHMGameplayHunterShots118(false,false);
+        scrHMGameplayHunterShots118(true,true);
+        scrHMGameplayHunterShots118(true,false);
+        UberCont.opt_bossintro=1;
+        random_set_seed(_seed);
     }
     if(_kind=="hunter" && ticks==40) scr_hit(extra_actor1115,extra_actor1115.hp+100,HitId.Player);
     if(_kind=="hunter" && ticks==43) {

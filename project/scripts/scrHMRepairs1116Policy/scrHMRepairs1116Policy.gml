@@ -53,48 +53,81 @@ function scrHMSnowPopulation1116() {
     }
 }
 
+function scrHMCursedHyperCrystal118() {
+    // Native actors can change rooms only by regeneration. The extra wrapper
+    // keeps its variant independently of arena and temporary object identity.
+    return self[$ "hm_extra_cursed1116"] ?? (self[$ "hm_crystal_cursed118"] ?? false);
+}
+
+function scrHMHyperCrystalSprite118(_sprite) {
+    if(!scrHMEnabled()) return _sprite;
+    if(scrHMCursedHyperCrystal118()) {
+        if(_sprite==sprHyperCrystalIdle) return sprHM_areas_cavesinv_area_62;
+        if(_sprite==sprHyperCrystalHurt) return sprHM_areas_cavesinv_area_63;
+    } else {
+        // The cursed area's palette normally replaces the global sprites.
+        // Ordinary extra crystals retain their own ordinary art in that area.
+        if(_sprite==sprHyperCrystalIdle || _sprite==sprHyperCrystalHurt)
+            return global.hm_sprite_backups[$ string(_sprite)]??_sprite;
+    }
+    return _sprite;
+}
+
+function scrHMHyperCrystalShadow118() {
+    var _body=scrHMHyperCrystalSprite118(sprHyperCrystalIdle);
+    var _foot=sprite_get_bbox_bottom(_body)-sprite_get_yoffset(_body);
+    // The visible pixels in shd64 begin below the sprite origin.
+    spr_shadow=shd64;spr_shadow_x=0;
+    spr_shadow_y=_foot-(sprite_get_bbox_top(shd64)-sprite_get_yoffset(shd64));
+}
+
 function scrHMExtraCrystalIdentity1116() {
     if((self[$ "hm_extra_native"]??noone)!=HyperCrystal) return;
-    // A native-event bridge changes object_index for a single callback. Keep
-    // the variant on the living actor, independent of the current area/type.
     if(is_undefined(self[$ "hm_extra_cursed1116"]))
         hm_extra_cursed1116=(self[$ "hm_extra_kind"]??"")=="cursedcrystal";
     hm_extra_kind=hm_extra_cursed1116?"cursedcrystal":"crystal";
     hm_extra=true;
-    spr_shadow=shd64;spr_shadow_x=0;spr_shadow_y=16;
-    hitid=hm_extra_cursed1116
-        ?[global.hm_module_vars[$ "mod:arkintide"].hm_extra_cursed_idle,"CURSED HYPER CRYSTAL"]
-        :HitId.HyperCrystal;
+    scrHMHyperCrystalShadow118();
+    hitid=hm_extra_cursed1116?[sprHM_areas_cavesinv_area_62,"CURSED HYPER CRYSTAL"]:HitId.HyperCrystal;
 }
 
 function scrHMExtraCrystalChild1116() {
-    if(scrHMEnabled() && ((self[$ "hm_extra_cursed1116"]??false)
-        || (self[$ "hm_extra_kind"]??"")=="cursedcrystal"))
-        return choose(InvLaserCrystal,InvLaserCrystal,InvLaserCrystal,LightningCrystal);
-    return GameCont.area==104?choose(InvLaserCrystal,InvLaserCrystal,InvLaserCrystal,LightningCrystal):LaserCrystal;
+    var _cursed=scrHMEnabled()?scrHMCursedHyperCrystal118():GameCont.area==area_cursed_caves;
+    return _cursed?choose(InvLaserCrystal,InvLaserCrystal,InvLaserCrystal,LightningCrystal):LaserCrystal;
 }
 
-function scrHMExtraCrystalBlink1116() {
-    if(!instance_exists(target)) return false;
-    var _toward=point_direction(x,y,target.x,target.y);
-    var _distance=point_distance(x,y,target.x,target.y)>view_width-32
-        ?min(point_distance(x,y,target.x,target.y)*.5,160):64;
-    var _angle=_distance>64?_toward:_toward+choose(-90,90)+random_range(-30,30);
-    // Narrow generated corridors may have no full-mask space on a 64px ring.
-    // Try shorter rings before abandoning the blink, with identical floor and
-    // wall validation at every candidate; never teleport into walls.
-    var _rings=[_distance,48,32];
-    for(var _ring=0;_ring<array_length(_rings);++_ring)
-    for(var _i=0;_i<8;++_i) {
-        var _a=_angle+_i*45,_x=x+lengthdir_x(_rings[_ring],_a),_y=y+lengthdir_y(_rings[_ring],_a);
-        if(!hm_arkintide_mod_gml_hm_extra_fit("cursedcrystal",_x,_y)) continue;
-        var _oldx=x,_oldy=y;
-        x=_x;y=_y;xprevious=x;yprevious=y;direction=_toward;
-        hm_extra_last_blink1115=current_frame;
-        instance_create(_oldx,_oldy,PortalClear);instance_create(x,y,PortalClear);
-        return true;
+function scrHMCursedCrystalMove118(_angle,_distance,_effect) {
+    var _new_x=x+lengthdir_x(_distance,_angle),_new_y=y+lengthdir_y(_distance,_angle);
+    if(!hm_arkintide_mod_gml_hm_extra_fit("cursedcrystal",_new_x,_new_y)) return false;
+    x=_new_x;y=_new_y;xprevious=x;yprevious=y;
+    hm_extra_last_blink1115=current_frame;
+    if(_effect>0) with(instance_create(x,y,PortalClear)) {
+        image_xscale=_effect;image_yscale=_effect;
     }
-    return false;
+    return true;
+}
+
+// Use the same authored rolls and attack state for the stage and extra boss.
+function scrHMCursedCrystalStep118() {
+    if(hp<=0 || !scrHMCursedHyperCrystal118()) return;
+    canfly=true;
+    if(!instance_exists(target)) return;
+    var _angle=point_direction(x,y,target.x,target.y);
+    var _distance=point_distance(x,y,target.x,target.y);
+    if(random(45)<1) {
+        scrHMCursedCrystalMove118(_angle+choose(-90,90)+random_range(-30,30),64,1);
+    } else if(random(100)<1) {
+        var _dx=random_range(-16,16),_dy=random_range(-16,16);
+        scrHMCursedCrystalMove118(point_direction(0,0,_dx,_dy),point_distance(0,0,_dx,_dy),0);
+    } else if(random(15)<1 && _distance>view_width-32) {
+        if(scrHMCursedCrystalMove118(_angle,_distance*.5,1)) direction=_angle;
+    }
+    if(random(200)<1 && _distance>64 && scrHMCursedCrystalMove118(_angle,_distance*2,2)) {
+        alarm[1]=1;
+        if(self[$ "hm_extra"]??false) hm_extra_alarms[1]=1;
+        wantdist=26;
+    }
+    fastspin=choose(0,0,0,1,3,50,10);
 }
 
 // Runtime-imported death sprites use frames/second, while native sprites

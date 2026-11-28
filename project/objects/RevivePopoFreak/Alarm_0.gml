@@ -10,6 +10,7 @@ if(instance_exists(_corpse) && instance_is(_corpse,Corpse)) with(_corpse) {
         sprite_index = sprPopoRevive
 
         instance_change(PopoFreak, 1)
+        if(scrHMEnabled()) hm_clear_exempt118 = true;
 
         depth = -2
 

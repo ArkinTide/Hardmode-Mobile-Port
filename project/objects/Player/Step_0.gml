@@ -123,7 +123,10 @@ if (!roll) {
 			}
 		}
 		
-		if (speed < _maxspeed) {
+		if (KeyCont.touch[index] && KeyCont.precisemovement[index]) {
+            scrHMTouchSteer1108(_maxspeed, _movspeed * timescale, KeyCont.moving[index], KeyCont.dir_move[index]);
+        }
+        else if (speed < _maxspeed) {
 			if (KeyCont.precisemovement[index]) {
 				var _m = _movspeed * KeyCont.moving[index]
 				hspeed += (ldrx(_m, KeyCont.dir_move[index])) * timescale
@@ -341,7 +344,15 @@ if !aimassist_wait || KeyCont.press_fire[index] || KeyCont.release_fire[index] {
 }
 else aimassist_wait -= (1) * timescale
 
-if (KeyCont.aimassist[index] && scr_weapon_get_type(wep) != Ammo.None && !scr_weapon_has_assist_disabled(wep) && can_aim) {
+if (KeyCont.touch[index] && !UberCont.opt_aimbot) {
+    if (KeyCont.aimassist[index] && scr_weapon_get_type(wep) != Ammo.None
+        && !scr_weapon_has_assist_disabled(wep) && can_aim) gunangle = scrHMTouchAim1108();
+    else {
+        aimassist_target = noone;
+        hm_touch_aim_cooldown1108 = 0;
+    }
+}
+else if (KeyCont.aimassist[index] && scr_weapon_get_type(wep) != Ammo.None && !scr_weapon_has_assist_disabled(wep) && can_aim) {
 	var _is_specshooting = KeyCont.press_spec[index] && (race == Race.Plant || race == Race.Venuz || Race.Steroids || race == Race.Skeleton),
 		_is_shooting = KeyCont.press_fire[index] || clicked || _is_specshooting
 	

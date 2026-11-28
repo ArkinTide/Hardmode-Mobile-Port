@@ -26,6 +26,7 @@ function scrHMLoopMapSetup110() {
     // Bounded floor-budget growth, before the very first FloorMaker copies
     // goal. No geometry scaling, stretched collision masks or runtime scan.
     if(_eligible) goal=ceil(_base*(1+.2*clamp(GameCont.loops,0,5)));
+    if(scrHMAreaKey(GameCont.area)=="area:HQ") goal=scrHMHQSize118(goal,GameCont.loops);
     HMWorld.hm_map_budget110={area:GameCont.area,subarea:GameCont.subarea,
         loops:GameCont.loops,base:_base,goal:goal,eligible:_eligible};
 }

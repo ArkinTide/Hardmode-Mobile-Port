@@ -12,7 +12,26 @@ function scrHMBossBarsOverlay1104() {
 }
 
 function scrHMBossTop1104() {
-    return name=="guardianboss" || hm_arkintide_mod_gml_hm_bossbar_top();
+    if(scrHMExtraMessengerBar118()) return false;
+    return (self[$ "hm_hq_tank_boss118"]??false) || name=="guardianboss"
+        || hm_arkintide_mod_gml_hm_bossbar_top();
+}
+
+function scrHMExtraMessengerBar118() {
+    return (self[$ "hm_messenger_extra118"]??false)
+        || ((self[$ "hm_extra"]??false) && (self[$ "hm_extra_kind"]??"")=="rogue");
+}
+
+function scrHMBossBarColor118() {
+    if(scrHMExtraMessengerBar118()) return c_blue;
+    if((self[$ "hm_extra_native"]??noone)==HyperCrystal)
+        return scrHMCursedHyperCrystal118()?c_purple:c_orange;
+    switch(self[$ "name"]??"") {
+        case "guardianboss": return c_lime;
+        case "GunGod": case "gungod": case "hm_yv_phase": return c_yellow;
+        case "IDPDTank": case "rogueboss": case "roguefreak": return c_blue;
+    }
+    return c_red;
 }
 
 function scrHMBossWorldBar1104(_x,_y,_width,_title,_color,_hp,_maximum) {

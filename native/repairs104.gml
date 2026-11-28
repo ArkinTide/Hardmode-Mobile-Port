@@ -141,15 +141,25 @@ function scrHMWallThemeStart(_origin) {scrHMCaveWallWave111(_origin);}
 function scrHMWallThemeTick() {
     var _queue=self[$ "hm_wall_theme_queue"]??[],_index=self[$ "hm_wall_theme_index"]??0;
     if(_index>=array_length(_queue)) return;
+    // A batch uses one area theme. Resolve each sprite at most once per batch.
+    var _prefix="sprWall"+string(GameCont.area);
+    var _trans=undefined,_bottom=undefined,_top=undefined,_outer=undefined;
     repeat(256) {
         var _item=_queue[_index];
         if(_item[1]>logic_serial) break;
-        if(instance_exists(_item[0])) with(_item[0]) {
-            if(_item[2]) sprite_index=scrHMAssetIndex("sprWall"+string(GameCont.area)+"Trans");
-            else {
-                sprite_index=scrHMAssetIndex("sprWall"+string(GameCont.area)+"Bot");
-                topspr=scrHMAssetIndex("sprWall"+string(GameCont.area)+"Top");
-                outspr=scrHMAssetIndex("sprWall"+string(GameCont.area)+"Out");
+        if(instance_exists(_item[0])) {
+            if(_item[2]) {
+                _trans ??= scrHMAssetIndex(_prefix+"Trans");
+                _item[0].sprite_index=_trans;
+            } else {
+                if(is_undefined(_bottom)) {
+                    _bottom=scrHMAssetIndex(_prefix+"Bot");
+                    _top=scrHMAssetIndex(_prefix+"Top");
+                    _outer=scrHMAssetIndex(_prefix+"Out");
+                }
+                _item[0].sprite_index=_bottom;
+                _item[0].topspr=_top;
+                _item[0].outspr=_outer;
             }
         }
         _index++;

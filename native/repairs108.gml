@@ -200,7 +200,8 @@ function scrHMVanPortalCreate108() {
 function scrHMVanPortalSpawn108() {
     if(!scrHMEnabled() || !(self[$ "hm_tank108"]??false)) return false;
     // The original Alarm 1 already clears four tiles and plays its sound.
-    hm_enemies_mod_gml_IDPDTank_create(x,y,hm_direction108);
+    var _tank=hm_enemies_mod_gml_IDPDTank_create(x,y,hm_direction108,self[$ "hm_hq_tank_boss118"]??false);
+    scrHMHQTankArrive118(_tank);
     return true;
 }
 

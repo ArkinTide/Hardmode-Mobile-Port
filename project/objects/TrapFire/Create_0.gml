@@ -7,7 +7,7 @@ team = team_enemy
 damage = 1
 typ = 2
 
-if (GameCont.area == area_oasis) {
+if (GameCont.area == area_oasis && !(self[$ "hm_keep_hunter_fire118"]??false)) {
 	instance_create(x, y, Bubble)
 	instance_destroy()
 }

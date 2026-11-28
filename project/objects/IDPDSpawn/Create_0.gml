@@ -1,6 +1,7 @@
 if(scrHMEnabled() && !hm_arkintide_mod_gml_hm_police_allowed()) {instance_destroy(id,false);exit;}
 if(scrHMThroneSecond1104()) {instance_destroy(id,false);exit;}
 if(scrHMThroneGateDefer1103()) exit;
+if(scrHMHQUnitPortalCreate118()) exit;
 GameCont.popolevel++
 
 var player = instance_nearest(x, y, Player)

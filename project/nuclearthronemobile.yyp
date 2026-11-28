@@ -30500,6 +30500,18 @@
         "name": "scrHMGameplayPresentation1117",
         "path": "scripts/scrHMGameplayPresentation1117/scrHMGameplayPresentation1117.yy"
       }
+    },
+    {
+      "id": {
+        "name": "scrHMProgression118",
+        "path": "scripts/scrHMProgression118/scrHMProgression118.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scrHMGameplayProgression118",
+        "path": "scripts/scrHMGameplayProgression118/scrHMGameplayProgression118.yy"
+      }
     }
   ],
   "resourceType": "GMProject",

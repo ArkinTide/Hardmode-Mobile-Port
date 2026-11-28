@@ -15,6 +15,9 @@ function hm_hm_bossbar_mod_gml_draw_gui() {
 
 // Source hm_bossbar.mod.gml:0; hm_extra_boss_name (native content 1.1.0)
 function hm_hm_bossbar_mod_gml_hm_extra_boss_name() {
+if(scrHMExtraMessengerBar118()) return "The Messenger";
+if((self[$ "hm_extra_native"]??noone)==HyperCrystal)
+    return scrHMCursedHyperCrystal118()?"CURSED HYPER CRYSTAL":"HYPER CRYSTAL";
 switch (hm_extra_kind) {
 case "bandit":
 return "BIG BANDIT";
@@ -252,7 +255,7 @@ if(instance_exists(__hm_with25[__hm_index26])) with (__hm_with25[__hm_index26]) 
 var _hml_title = "HYPER CRYSTAL";
 var _hml_color = c_orange;
 ;
-if (((GameCont.area == scrHMAreaResolve(104)) || (GameCont.area == scrHMAreaResolve("cavesinv"))) || (self[$ "hm_extra_cursed1116"]??false)) {
+if (scrHMCursedHyperCrystal118()) {
 {
 _hml_title = "CURSED HYPER CRYSTAL";
 ;
@@ -270,9 +273,9 @@ if(__hm_break27) break;
 for (var __hm_index29=0; __hm_index29<array_length(__hm_with28); ++__hm_index29) {
 if(instance_exists(__hm_with28[__hm_index29])) with (__hm_with28[__hm_index29]) {
 {
-if ((scrHMVariableExists(id, "hm_extra") && hm_extra)) {
+if ((self[$ "hm_extra"]??false) || scrHMExtraMessengerBar118()) {
 {
-if ((((hp <= 0) || (team == 2)) || (!scrHMVariableExists(id, "hm_extra_kind")))) {
+if (hp<=0 || team==2 || (!scrHMVariableExists(id,"hm_extra_kind") && !scrHMExtraMessengerBar118())) {
 continue;
 }
 var _hml_title = hm_hm_bossbar_mod_gml_hm_extra_boss_name();
@@ -285,7 +288,7 @@ var _hml_py = (y - 48);
 if (scrHMVariableExists(id, "z")) {
 _hml_py -= max(0, z);
 }
-var _hml_color=(self[$ "hm_extra_cursed1116"]??false)?c_purple:((self[$ "hm_extra_native"]??noone)==HyperCrystal?c_orange:c_red);
+var _hml_color=scrHMBossBarColor118();
 scrHMBossWorldBar1104(x, _hml_py, 80, _hml_title, _hml_color, hp, max_hp);
 ;
 }
@@ -328,7 +331,7 @@ _hml_py = ((y - z) - 50);
 ;
 }
 }
-scrHMBossWorldBar1104(x, _hml_py, 110, _hml_title, c_red, _hml_hp, _hml_capacity);
+scrHMBossWorldBar1104(x, _hml_py, 110, _hml_title, scrHMBossBarColor118(), _hml_hp, _hml_capacity);
 ;
 }
 }
@@ -444,7 +447,7 @@ _hml_capacity = max(1,max_hp-14250);
 ;
 }
 }
-hm_hm_bossbar_mod_gml_hm_bossbar((view_width / 2), (20 + (_hml_row * 26)), 160, _hml_title, c_red, _hml_hp, _hml_capacity);
+hm_hm_bossbar_mod_gml_hm_bossbar((view_width / 2), (20 + (_hml_row * 26)), 160, _hml_title, scrHMBossBarColor118(), _hml_hp, _hml_capacity);
 ;
 _hml_row++;
 ;

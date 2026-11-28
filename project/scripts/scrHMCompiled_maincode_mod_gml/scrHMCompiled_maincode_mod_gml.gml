@@ -2993,58 +2993,7 @@ if(__hm_break536) break;
 if (((alarm[1] > 1) and ((floor(current_frame) mod 12) == 1))) {
 alarm[1] -= 1;
 }
-{ var __hm_with539 = scrHMMatching(EnemyBullet1, "creator", id), __hm_break541=false;
-for (var __hm_index540=0; __hm_index540<array_length(__hm_with539); ++__hm_index540) {
-if(instance_exists(__hm_with539[__hm_index540])) with (__hm_with539[__hm_index540]) {
-{
-{ var __hm_with542 = scrHMInstances(instance_create(x, y, IDPDBullet)), __hm_break544=false;
-for (var __hm_index543=0; __hm_index543<array_length(__hm_with542); ++__hm_index543) {
-if(instance_exists(__hm_with542[__hm_index543])) with (__hm_with542[__hm_index543]) {
-{
-team = 3;
-var __hm_other545=scrHMOther(other);
-speed = ((__hm_other545.speed / timescale)) * timescale;
-var __hm_other546=scrHMOther(other);
-direction = __hm_other546.direction;
-image_angle = direction;
-var __hm_other547=scrHMOther(other);
-hitid = __hm_other547.hitid;
-}
-}
-if(__hm_break544) break;
-}}
-scrHMDelete(id);
-}
-}
-if(__hm_break541) break;
-}}
-{ var __hm_with548 = scrHMMatching(LHBouncer, "creator", id), __hm_break550=false;
-for (var __hm_index549=0; __hm_index549<array_length(__hm_with548); ++__hm_index549) {
-if(instance_exists(__hm_with548[__hm_index549])) with (__hm_with548[__hm_index549]) {
-{
-{ var __hm_with551 = scrHMInstances(instance_create(x, y, TrapFire)), __hm_break553=false;
-for (var __hm_index552=0; __hm_index552<array_length(__hm_with551); ++__hm_index552) {
-if(instance_exists(__hm_with551[__hm_index552])) with (__hm_with551[__hm_index552]) {
-{
-team = 3;
-friction += (choose(0.1, 0, 0, (- 0.1))) * (timescale * timescale);
-sprite_index = sprFireLilHunter;
-var __hm_other554=scrHMOther(other);
-speed = ((__hm_other554.speed / timescale)) * timescale;
-var __hm_other555=scrHMOther(other);
-direction = __hm_other555.direction;
-image_angle = direction;
-var __hm_other556=scrHMOther(other);
-hitid = __hm_other556.hitid;
-}
-}
-if(__hm_break553) break;
-}}
-scrHMDelete(id);
-}
-}
-if(__hm_break550) break;
-}}
+// Hunter projectiles use their Hardmode classes from birth.
 }
 }
 if(__hm_break533) break;
@@ -3440,66 +3389,7 @@ scrHMContentChange1100(LightningCrystal, 1);
 }
 if(__hm_break620) break;
 }}
-if ((target > 0)) {
-{
-if ((random(45) < 1)) {
-{
-_hm.vars.dir_ = ((point_direction(x, y, target.x, target.y) + choose((- 90), 90)) + random_range((- 30), 30));
-;
-instance_create((x + lengthdir_x(64, _hm.vars.dir_)), (y + lengthdir_y(64, _hm.vars.dir_)), PortalClear);
-x = (x + lengthdir_x(64, _hm.vars.dir_));
-y = (y + lengthdir_y(64, _hm.vars.dir_));
-}
-} else {
-if ((random(100) < 1)) {
-{
-x += random_range((- 16), 16);
-y += random_range((- 16), 16);
-}
-} else {
-if (((random(15) < 1) and (distance_to_object(target) > (view_width - 32)))) {
-{
-x = (x + lengthdir_x((distance_to_object(target) / 2), point_direction(x, y, target.x, target.y)));
-y = (y + lengthdir_y((distance_to_object(target) / 2), point_direction(x, y, target.x, target.y)));
-instance_create(x, y, PortalClear);
-direction = point_direction(x, y, target.x, target.y);
-}
-}
-}
-}
-if ((random(200) < 1)) {
-{
-_hm.vars.dist_ = point_distance(target.x, target.y, x, y);
-;
-_hm.vars.ang_ = point_direction(target.x, target.y, x, y);
-;
-_hm.vars.nfl_ = instance_nearest((target.x + lengthdir_x(_hm.vars.dist_, (_hm.vars.ang_ + 180))), (target.y + lengthdir_y(_hm.vars.dist_, (_hm.vars.ang_ + 180))), Floor);
-if (((_hm.vars.dist_ > 64) and (point_distance((target.x + lengthdir_x(_hm.vars.dist_, (_hm.vars.ang_ + 180))), (target.y + lengthdir_y(_hm.vars.dist_, (_hm.vars.ang_ + 180))), _hm.vars.nfl_.x, _hm.vars.nfl_.y) < 64))) {
-{
-x = (target.x + lengthdir_x(_hm.vars.dist_, (_hm.vars.ang_ + 180)));
-;
-y = (target.y + lengthdir_y(_hm.vars.dist_, (_hm.vars.ang_ + 180)));
-;
-{ var __hm_with621 = scrHMInstances(instance_create(x, y, PortalClear)), __hm_break623=false;
-for (var __hm_index622=0; __hm_index622<array_length(__hm_with621); ++__hm_index622) {
-if(instance_exists(__hm_with621[__hm_index622])) with (__hm_with621[__hm_index622]) {
-{
-image_xscale = 2;
-image_yscale = 2;
-}
-}
-if(__hm_break623) break;
-}}
-alarm[1] = 1;
-wantdist = 26;
-fastspin = 0;
-}
-}
-}
-}
-fastspin = choose(0, 0, 0, 1, 3, 50, 10);
-}
-}
+scrHMCursedCrystalStep118();
 }
 }
 if(__hm_break613) break;
@@ -4566,6 +4456,7 @@ image_alpha = 0;
 scrHMContentChange1100(RavenFly, false);
 ;
 event_perform(ev_create, 0);
+hm_clear_exempt118 = true;
 ;
 image_index = 0;
 ;
@@ -4663,6 +4554,7 @@ assassin = 0;
 scrHMContentChange1100(RavenFly, false);
 ;
 event_perform(ev_create, 0);
+hm_clear_exempt118 = true;
 ;
 image_index = 0;
 ;

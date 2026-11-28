@@ -114,7 +114,8 @@ function scrHMVanRecheckExit1100() {
     // Re-arm that corpse after a gate closes, never move it onto the van.
     if(instance_exists(GenCont)||instance_exists(Portal)||scrHMPendingBoss()) return;
     var _blocked=false;
-    with(enemy) if(hp>0 && team!=team_player && !(self[$ "hm_noncombat"]??false)) {_blocked=true;break;}
+    with(enemy) if(hp>0 && team!=team_player && !(self[$ "hm_noncombat"]??false)
+        && !(self[$ "hm_clear_exempt118"]??false)) {_blocked=true;break;}
     if(_blocked) return;
     with(CustomObject) if(name=="hm_robot_gate"||name=="hm_infantry_gate") {_blocked=true;break;}
     if(_blocked) return;

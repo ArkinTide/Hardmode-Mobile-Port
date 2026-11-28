@@ -1336,7 +1336,8 @@ if (place_meeting(x, y, (scrHMOther(other)))) {
 if (((scrHMOther(other)).alarm[0] < 5)) {
 {
 if(!scrHMPoliceLate1116()) continue;
-instance_create(x, y, PopoFreak);
+var _revived_popo = instance_create(x, y, PopoFreak);
+_revived_popo.hm_clear_exempt118 = true;
 scrHMSoundPlay(sndFreakPopoRevive);
 instance_destroy();
 }

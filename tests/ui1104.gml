@@ -16,8 +16,31 @@ function scrHMGameplayUI1104() {
         scrHMGameplayCheck(scrHMLocalize("THRONE II")=="王座II","Throne II uses the requested Chinese name");
         scrHMGameplayCheck(scrHMLocalize("The Messenger")=="通信员","Messenger uses the requested Chinese name");
         scrHMGameplayCheck(scrHMLocalize("GREAT GUARDIAN")=="至高守护者","Great Guardian uses the requested Chinese name");
+        scrHMGameplayCheck(scrHMBossTitleLayout1101(80,"BIG BUBBLER").label=="大鱼",
+            "Big Fish bar has the requested Chinese title");
+        scrHMGameplayCheck(scrHMLocalize("IDPD TANK")=="IDPD坦克","tank bar has the requested Chinese title");
         var _dummy=instance_create(player.x+80,player.y,CustomEnemy);
         with(_dummy) {name="hm_yv_phase";scrHMGameplayCheck(hm_hm_bossbar_mod_gml_hm_custom_boss_name()=="Y.V","Y.V remains the requested Latin display name");}
+        with(_dummy) {
+            var _names118=["guardianboss","GunGod","gungod","hm_yv_phase","rogueboss","roguefreak","IDPDTank"];
+            var _colors118=[c_lime,c_yellow,c_yellow,c_yellow,c_blue,c_blue,c_blue];
+            for(var _i=0;_i<array_length(_names118);++_i) {
+                name=_names118[_i];
+                scrHMGameplayCheck(scrHMBossBarColor118()==_colors118[_i],"boss bar selects its own color: "+name);
+            }
+            scrHMGameplayCheck(!scrHMBossTop1104(),"regular tank bar stays over the actor");
+            hm_hq_tank_boss118=true;
+            scrHMGameplayCheck(scrHMBossTop1104(),"HQ3 tank bar uses the top HUD");
+            hm_hq_tank_boss118=false;name="roguefreak";
+            scrHMGameplayCheck(scrHMBossTop1104(),"stage Messenger revival keeps its top HUD");
+            var _body=instance_create(x,y,Corpse);
+            _body.specialrevive="rogue";_body.hm_messenger_extra115=true;
+            var _revived=noone;
+            with(_body) _revived=hm_enemies_mod_gml_enemyrogue_create(x,y);
+            with(_revived) scrHMGameplayCheck(hm_extra && !scrHMBossTop1104()
+                && scrHMBossBarColor118()==c_blue,"real Corpse constructor keeps extra Messenger above its head");
+            instance_destroy(_body,false);instance_destroy(_revived,false);
+        }
         instance_destroy(_dummy,false);
     }
     if(mode=="fix114bars" && ticks==20) {

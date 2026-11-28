@@ -138,6 +138,7 @@ function scrHMAreaTransit() {
             scrHMInvokeHere(scrHMScriptRef(_code),[]);
         }
     }
+    scrHMCavesEntrance118();
     maxsubarea=scrAreaGetMaxSubarea(area);
     finalsubarea=(subarea==maxsubarea);
     if(waypoints>0) {waypnt[waypoints-1]=area;waysub[waypoints-1]=subarea;}

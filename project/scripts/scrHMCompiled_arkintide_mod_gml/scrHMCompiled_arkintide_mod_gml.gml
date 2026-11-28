@@ -2410,7 +2410,7 @@ return false;
 { var __hm_with1 = scrHMInstances(enemy), __hm_break3=false;
 for (var __hm_index2=0; __hm_index2<array_length(__hm_with1); ++__hm_index2) {
 if(instance_exists(__hm_with1[__hm_index2])) with (__hm_with1[__hm_index2]) {
-if ((((hp > 0) && (team != 2)) && (! (scrHMVariableExists(id, "hm_noncombat") && hm_noncombat)))) {
+if (hp > 0 && team != 2 && !(self[$ "hm_noncombat"] ?? false) && !(self[$ "hm_clear_exempt118"] ?? false)) {
 return false;
 }
 }
@@ -2419,7 +2419,7 @@ if(__hm_break3) break;
 { var __hm_with4 = scrHMInstances(becomenemy), __hm_break6=false;
 for (var __hm_index5=0; __hm_index5<array_length(__hm_with4); ++__hm_index5) {
 if(instance_exists(__hm_with4[__hm_index5])) with (__hm_with4[__hm_index5]) {
-if (((object_index != WantVan) && (object_index != WantPopo))) {
+if (object_index != WantVan && object_index != WantPopo && !(self[$ "hm_clear_exempt118"] ?? false)) {
 return false;
 }
 }
@@ -4071,9 +4071,7 @@ _hml_ui.opt_bossintro = 0;
 }
 GameCont.loops = 0;
 ;
-if ((hm_extra_kind == "cursedcrystal")) {
-GameCont.area = scrHMAreaResolve(104);
-}
+// Crystal attack and appearance use the actor variant; the rest of the room stays in its real area.
 hm_arkintide_mod_gml_hm_extra_timer_restore();
 ;
 hm_arkintide_mod_gml_hm_extra_change(hm_extra_native);
@@ -4196,7 +4194,10 @@ if(__hm_break3) break;
 
 // Source arkintide.mod.gml:0; hm_extra_draw (native content 1.1.0)
 function hm_arkintide_mod_gml_hm_extra_draw() {
-scrHMExtraCrystalIdentity1116();
+if(hm_extra_native==HyperCrystal) {
+    scrHMContentEvent1100(HyperCrystal, ev_draw, 0);
+    exit;
+}
 var _hml_sprite = sprite_index;
 ;
 sprite_index = hm_arkintide_mod_gml_hm_extra_skin(_hml_sprite);
@@ -4958,7 +4959,7 @@ cnumber = 3;
 crystalset = 1;
 newcnumber = cnumber;
 alarm[1] = 30;
-hm_extra_teleport_at1115 = current_frame + 45;
+scrHMExtraCrystalIdentity1116();
 }
 if ((_hml__kind == "hunter")) {
 {

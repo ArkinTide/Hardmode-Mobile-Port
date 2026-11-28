@@ -236,6 +236,7 @@ if(__hm_break12) break;
 }
 if(__hm_break9) break;
 }}
+scrHMHQPopulateTanks118();
 }
 
 // Source areas/HQ.area.gml:59; area_make_floor

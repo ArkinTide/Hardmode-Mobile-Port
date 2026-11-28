@@ -13,17 +13,18 @@ function hm_bosses_bossintros_mod_gml_boss_trigger() {
 if(scrHMExtraPresentation1104(argument4)) return;
 if(scrHMMessengerSkipPresentation1103(argument4)) return;
 if(scrHMBossGroupPresentation115(argument0,argument1,argument2,argument3,argument4,argument5)) return;
-if(scrHMSkipBossPresentation108(argument0,argument4)) return;
+var _hq_tank_portrait = instance_exists(HMWorld) && (variable_instance_get(HMWorld, "hm_hq_portrait118") ?? false);
+if(!_hq_tank_portrait && scrHMSkipBossPresentation108(argument0,argument4)) return;
 if (((instance_exists(argument4) && scrHMVariableExists(argument4, "hm_extra")) && argument4.hm_extra)) {
 exit;
 }
 if ((! instance_exists(argument4))) {
 exit;
 }
-if ((scrHMVariableExists(argument4, "name") && (argument4.name == "IDPDTank"))) {
+if (!_hq_tank_portrait && scrHMVariableExists(argument4, "name") && argument4.name == "IDPDTank") {
 exit;
 }
-if (((GameCont.loops > 0) && (argument0 != ""))) {
+if (!_hq_tank_portrait && GameCont.loops > 0 && argument0 != "") {
 exit;
 }
 var _hml_only1 = 1;
@@ -194,7 +195,8 @@ scrHMDrawSprite(spr[0], 0, (bossx * 1.10), 0);
 
 ;
 
-scrHMDrawSprite(spr[1], 0, bossx, 0);
+if ((self[$ "hm_boss_kind115"] ?? "") == "hqtank") scrHMHQTanksPortraitDraw118(bossx);
+else scrHMDrawSprite(spr[1], 0, bossx, 0);
 
 ;
 

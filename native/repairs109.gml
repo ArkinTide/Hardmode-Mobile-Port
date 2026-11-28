@@ -412,6 +412,7 @@ function scrHMBossGroupRegister115(_actor) {
 }
 function scrHMBossGroupPending115(_kind) {
     if(instance_exists(GenCont)) return true;
+    if(_kind=="hqtank") return scrHMHQPendingTank118(true);
     if(_kind=="hunter" && instance_exists(WantLH)) return true;
     if(_kind=="bandit" && instance_exists(WantBoss)) return true;
     if(_kind=="dog" && instance_exists(BecomeScrapBoss)) return true;
@@ -501,7 +502,8 @@ function scrHMBossGroupTick115() {
             _request={title:"",back:mskNone,portrait:mskNone,front:mskNone,focus:noone,height:0};
         if(is_undefined(_request)) continue;
         var _native_art=_exit?-1:(_group[$ "native_art1116"]??-1);
-        var _portrait=_native_art>=0 || (!_exit && _request.title!="" && GameCont.loops==0
+        var _hq_tank_portrait = _group.kind == "hqtank" && !_exit;
+        var _portrait=_native_art>=0 || (!_exit && _request.title!="" && (GameCont.loops==0 || _hq_tank_portrait)
             && scrHMModGet("mod","options","bossportraits")!="0");
         var _pan=_group.kind!="guardian" && scrHMModGet("mod","options",_exit?"bossoutros":"intropan")=="1";
         if(!_pan && !_portrait) {
@@ -527,8 +529,10 @@ function scrHMBossGroupTick115() {
             _focus=_point;
         }
         HMWorld.hm_group_dispatch115=true;
-        hm_bosses_bossintros_mod_gml_boss_trigger((GameCont.loops>0 || _native_art>=0)?"":_request.title,
+        HMWorld.hm_hq_portrait118=_hq_tank_portrait;
+        hm_bosses_bossintros_mod_gml_boss_trigger(((GameCont.loops>0 && !_hq_tank_portrait) || _native_art>=0 || (_hq_tank_portrait && !_portrait))?"":_request.title,
             _request.back,_request.portrait,_request.front,_focus,_request.height);
+        HMWorld.hm_hq_portrait118=false;
         HMWorld.hm_group_dispatch115=false;
         var _intro=HMWorld.hm_portrait_active;
         if(instance_exists(_point)) instance_destroy(_point,false);

@@ -4067,9 +4067,7 @@ _hml_ui.opt_bossintro = 0;
 }
 GameCont.loops = 0;
 ;
-if ((hm_extra_kind == "cursedcrystal")) {
-GameCont.area = scrHMAreaResolve(104);
-}
+// Crystal attack and appearance use the actor variant; the rest of the room stays in its real area.
 hm_arkintide_mod_gml_hm_extra_timer_restore();
 ;
 hm_arkintide_mod_gml_hm_extra_change(hm_extra_native);
@@ -4191,7 +4189,10 @@ if(__hm_break3) break;
 
 // Source arkintide.mod.gml:0; hm_extra_draw (native content 1.1.0)
 function hm_arkintide_mod_gml_hm_extra_draw() {
-scrHMExtraCrystalIdentity1116();
+if(hm_extra_native==HyperCrystal) {
+    scrHMContentEvent1100(HyperCrystal, ev_draw, 0);
+    exit;
+}
 var _hml_sprite = sprite_index;
 ;
 sprite_index = hm_arkintide_mod_gml_hm_extra_skin(_hml_sprite);
@@ -4953,7 +4954,7 @@ cnumber = 3;
 crystalset = 1;
 newcnumber = cnumber;
 alarm[1] = 30;
-hm_extra_teleport_at1115 = current_frame + 45;
+scrHMExtraCrystalIdentity1116();
 }
 if ((_hml__kind == "hunter")) {
 {

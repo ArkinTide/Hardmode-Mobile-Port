@@ -3,4 +3,5 @@ if(scrHMEnabled() && (self[$ "swimming"]??false)) exit;
 if lockstep_stop
 	exit
 
-if sprite_exists(sprite_index) draw_sprite_ext(sprite_index, -1, x, y, right, 1, 0, c_white, 1)
+var _body118 = scrHMHyperCrystalSprite118(sprite_index)
+if sprite_exists(_body118) draw_sprite_ext(_body118, -1, x, y, right, 1, 0, c_white, 1)

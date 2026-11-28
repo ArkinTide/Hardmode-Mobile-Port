@@ -371,6 +371,7 @@ image_alpha = 0;
 scrHMContentChange1100(RavenFly,false);emergencylanding=0;z=0;
 ;
 hm_bird_summon = 1;
+hm_clear_exempt118 = true;
 ;
 image_index = 0;
 ;

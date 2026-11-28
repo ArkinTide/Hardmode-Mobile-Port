@@ -39,19 +39,25 @@ function scrHMClockApply1117(_rate) {
 
 function scrHMClockBudget1117(_state,_target,_capacity,_elapsed,_active,_enabled) {
     if(!_active) return _state;
-    if(!_enabled || _target!=60) return {limited:false,hot:0,cool:0,probe:false,rate:_target};
+    if(!_enabled || _target!=60) {
+        if(_state.rate==_target && !_state.limited && !_state.probe
+            && _state.hot==0 && _state.cool==0 && (_state[$ "retry"]??5)==5) return _state;
+        return {limited:false,hot:0,cool:0,probe:false,retry:5,rate:_target};
+    }
     var _dt=clamp(_elapsed,0,.1);
+    _state.retry = _state[$ "retry"] ?? 5;
     if(_state.limited) {
         _state.cool+=_dt;
-        if(_state.cool>=5) {
+        if(_state.cool>=_state.retry) {
             _state.limited=false;_state.probe=true;_state.hot=0;_state.cool=0;
         }
     } else {
         _state.hot=(_capacity<54)?_state.hot+_dt:max(0,_state.hot-_dt*2);
         _state.cool=(_capacity>=56)?_state.cool+_dt:0;
         if(_state.hot>=.8) {
+            _state.retry=_state.probe?min(20,_state.retry*2):5;
             _state.limited=true;_state.probe=false;_state.hot=0;_state.cool=0;
-        } else if(_state.cool>=1.5) _state.probe=false;
+        } else if(_state.cool>=1.5) {_state.probe=false;_state.retry=5;}
     }
     _state.rate=_state.limited?30:60;
     return _state;

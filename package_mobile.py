@@ -56,7 +56,7 @@ def prepare(target):
 
 def ios():
     assets,receipt=prepare('ios')
-    baseline=ROOT/'../../outputs/NuclearThroneIOS.ipa'
+    baseline=ROOT.parents[1]/'analysis/hardmode-restore-20261112/recovered/qi/outputs/NuclearThroneIOS.ipa'
     out=ROOT/f'deliverables/NuclearThrone.Hardmode-iOS-{VERSION}.ipa';out.parent.mkdir(exist_ok=True)
     with zipfile.ZipFile(baseline) as z:
         info_path=next(n for n in z.namelist() if n.endswith('.app/Info.plist'))

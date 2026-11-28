@@ -20,8 +20,8 @@ if ($Target -eq 'android') {
     $buildArgs = @("--user=$PSScriptRoot/platforms/android/user", "--licencefile=C:/Users/ArkinTide/AppData/Roaming/GameMakerStudio2-LTS2026/liutianhao683_5123854/licence.plist") + $buildArgs
     $buildArgs[-1] = 'Package'
     $toolchainRoot = Join-Path (Split-Path $PSScriptRoot) 'ntte-complete/android-delivery/toolchain'
-    $env:JAVA_HOME = (Get-ChildItem -LiteralPath $toolchainRoot -Directory -Filter 'jdk-17*' | Select-Object -First 1).FullName
-    $env:ANDROID_HOME = Join-Path $toolchainRoot 'sdk'
+    $env:JAVA_HOME = Join-Path $PSScriptRoot '../../analysis/ntultra-20261119/android-toolchain/jdk-17.0.2'
+    $env:ANDROID_HOME = Join-Path $PSScriptRoot 'platforms/android/sdk'
     $env:ANDROID_SDK_ROOT = $env:ANDROID_HOME
     $env:GRADLE_USER_HOME = "$PSScriptRoot/platforms/android/gradle-home"
     $env:GRADLE_OPTS = '-Dorg.gradle.daemon=false'

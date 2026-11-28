@@ -6,7 +6,7 @@ from release_config import VERSION,BUILD,PACKAGE
 ROOT=Path(__file__).resolve().parent
 SDK=ROOT/'platforms/android/sdk/build-tools/34.0.0'
 TOOLS=ROOT.parent/'ntte-complete/android-delivery/toolchain'
-jdk=next(TOOLS.glob('jdk-17*'))
+jdk=ROOT.parents[1]/'analysis/ntultra-20261119/android-toolchain/jdk-17.0.2'
 apk=ROOT/f'platforms/android/gradle-project/{PACKAGE}/build/outputs/apk/release/{PACKAGE}-release.apk'
 if not apk.exists():
     apks=list((ROOT/'platforms/android/gradle-project').glob('*/build/outputs/apk/release/*-release.apk'))

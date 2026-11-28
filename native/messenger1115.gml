@@ -33,6 +33,20 @@ function scrHMMessengerReviveTimer115() {
     }
     instance_destroy();return true;
 }
+// Both the automatic IDPD effect and a Technomancer's ReviveCircle enter
+// enemyrogue_create in the corpse's scope. Persist its HUD/combat role there.
+function scrHMMessengerRestoreExtra118(_body) {
+    hm_messenger_extra118=true;
+    hm_messenger_no_presentation1103=true;
+    hm_extra=true;
+    hm_extra_kind=_body[$ "hm_messenger_extra_kind115"]??"rogue";
+    hm_extra_attack_at=_body[$ "hm_messenger_extra_attack115"]??current_frame;
+    music=1;intro=1;boss=0;newintro=-1;corpse=1;team=1;
+    on_death=scrHMContentRef1100("mod","arkintide","hm_extra_loot");
+    on_destroy=undefined;
+    max_hp=30*(1+.05*GameCont.loops);hp=max_hp;
+}
+
 function scrHMMessengerReviveEffect115() {
     if(!variable_instance_exists(id,"hm_messenger_corpse115")) return false;
     var _body=hm_messenger_corpse115,_actor=noone,_xx=x,_yy=y;
@@ -47,15 +61,7 @@ function scrHMMessengerReviveEffect115() {
         if(instance_exists(_actor)) with(_actor) {
             hm_messenger_auto_revived115=true;
             hm_messenger_no_presentation1103=_extra;
-            hm_extra=_extra;
-            if(_extra) {
-                hm_extra_kind=_body.hm_messenger_extra_kind115;
-                hm_extra_attack_at=_body.hm_messenger_extra_attack115;
-                music=1;intro=1;boss=0;newintro=-1;corpse=1;team=1;
-                on_death=scrHMContentRef1100("mod","arkintide","hm_extra_loot");
-                on_destroy=undefined;
-                max_hp=30*(1+.05*GameCont.loops);hp=max_hp;
-            } else {
+            if(!_extra) {
                 // A returned life is a new combat encounter. Retaining the
                 // first life's completed group would suppress its entrance.
                 hm_boss_kind115="messenger_revive_"+string(id);

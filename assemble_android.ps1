@@ -3,8 +3,8 @@ if (Test-Path 'H:/') { throw 'H: is in use; refusing to replace it.' }
 & subst.exe H: $PSScriptRoot
 if ($LASTEXITCODE -ne 0) { throw 'Could not map workspace path.' }
 try {
-    $toolchainRoot = Join-Path (Split-Path $PSScriptRoot) 'ntte-complete/android-delivery/toolchain'
-    $env:JAVA_HOME = (Get-ChildItem -LiteralPath $toolchainRoot -Directory -Filter 'jdk-17*' | Select-Object -First 1).FullName
+    $toolchainRoot = Join-Path $PSScriptRoot '../../analysis/hardmode-restore-20261112/recovered/qi/work/ntte-complete/android-delivery/toolchain'
+    $env:JAVA_HOME = Join-Path $PSScriptRoot '../../analysis/ntultra-20261119/android-toolchain/jdk-17.0.2'
     $env:ANDROID_HOME = 'H:/platforms/android/sdk'
     $env:ANDROID_SDK_ROOT = $env:ANDROID_HOME
     $env:GRADLE_USER_HOME = 'H:/platforms/android/gradle-home'

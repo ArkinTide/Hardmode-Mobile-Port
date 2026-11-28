@@ -1,4 +1,5 @@
 instance_create(x, y, PortalClear)
+if(scrHMHQUnitPortalOpen118()) exit;
 
 if (scrHMEnabled() && GameCont.loops>=scrHMLoopEnemyStart1115()) || (!scrHMEnabled() && GameCont.loops - (GameCont.area == 0) >= 3) {
     if(scrHMEnabled()) scrHMPoliceGroup1115();

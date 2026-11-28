@@ -3,6 +3,7 @@ with Corpse {
         if !place_meeting(x, y, Wall) {
             instance_create(x, y, ReviveFX)
             instance_change(Freak, true)
+            if(scrHMEnabled()) hm_clear_exempt118 = true;
 
             depth = -2
 

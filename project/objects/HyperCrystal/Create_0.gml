@@ -32,5 +32,9 @@ tauntdelay = 0
 
 spr_shadow = shd64
 spr_shadow_y = 16
+if(scrHMEnabled()) {
+    hm_crystal_cursed118 = GameCont.area==area_cursed_caves || GameCont.area==scrHMAreaResolve("cavesinv")
+    scrHMHyperCrystalShadow118()
+}
 
 hitid = HitId.HyperCrystal

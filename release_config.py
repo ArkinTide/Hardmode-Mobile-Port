@@ -1,5 +1,5 @@
 """Standalone Hardmode application identity."""
-VERSION = '1.1.7'
-BUILD = 21
-DIRECTORY = 'release1107'
+VERSION = '1.1.8'
+BUILD = 22
+DIRECTORY = 'release1108'
 PACKAGE = 'com.arkintide.nuclearthronehardmode'

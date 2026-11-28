@@ -8524,7 +8524,7 @@ gpu_set_fog(0, 0, 0, 0);
 
 
 // Source enemies.mod.gml:0; IDPDTank_create (native content 1.1.0)
-function hm_enemies_mod_gml_IDPDTank_create(_hml__x, _hml__y, _hml__d) {
+function hm_enemies_mod_gml_IDPDTank_create(_hml__x, _hml__y, _hml__d, _hq_boss=false) {
 if ((! hm_arkintide_mod_gml_hm_police_allowed())) {
 return noone;
 }
@@ -8549,7 +8549,7 @@ spr_hurt = global.hm_module_vars[$ "mod:enemies"].IDPDTankhurt;
 spr_dead = global.hm_module_vars[$ "mod:enemies"].IDPDTankdead;
 snd_hurt = sndVanHurt;
 snd_dead = sndSalamanderDead;
-scrHMMaxHealthWrite(id, ((100 + (50 * (GameCont.loops - 1))) + (50 * instance_number(Player))), "=");
+scrHMMaxHealthWrite(id, _hq_boss ? 500 : 100 + 50 * (GameCont.loops - 1) + 50 * instance_number(Player), "=");
 direction = random(360);
 gunangle = random(360);
 spr_shadow = shd64;
@@ -8588,6 +8588,7 @@ if(__hm_break3) break;
 
 // Source enemies.mod.gml:0; IDPDTank_step (native content 1.1.0)
 function hm_enemies_mod_gml_IDPDTank_step() {
+if(self[$ "hm_hq_tank_boss118"]??false) scrHMHQTanksCombatTick118();
 var _args = [];
 for(var _i=0;_i<argument_count;++_i) array_push(_args, argument[_i]);
 return scrHMTaskStart(hm_enemies_mod_gml_IDPDTank_step_resume, id, scrHMOther(other), _args, 24, []);
@@ -8634,7 +8635,7 @@ scrHMTaskWithEnter(_hm,scrHMInstances(instance_create(x, y, CustomHitme)),4,0);
 break;
 case 6: // enemies.mod.gml:3080
 {
-alrm1 = 210;
+alrm1 = (self[$ "hm_hq_tank_boss118"]??false) ? 150 : 210;
 repeat (random(5)) if (instance_exists(id)) {
 if (((random(4) < 1) && (! hm_arkintide_mod_gml_hm_tank_has_cannon(id)))) {
 {
@@ -8754,7 +8755,7 @@ scrHMSoundPitch(sndLaserCannonCharge, 0.3);
 }
 if(__hm_break13) break;
 }}
-alrm1 = 210;
+alrm1 = (self[$ "hm_hq_tank_boss118"]??false) ? 150 : 210;
 }
 _hm.pc=21;
 break;
@@ -8904,6 +8905,7 @@ exit;
 ;
 }
 }
+var _hq_boss = creator[$ "hm_hq_tank_boss118"] ?? false;
 sprite_index = sprIDPDPortalClose;
 image_index = 1;
 if (instance_exists(creator)) {
@@ -8917,7 +8919,8 @@ depth = (creator.depth - 1);
 }
 if (((charge < 1.25) && instance_exists(creator))) {
 {
-hm_arkintide_mod_gml_hm_tank_aim();
+if (_hq_boss) aim = creator.gunangle;
+else hm_arkintide_mod_gml_hm_tank_aim();
 ;
 }
 }
@@ -8939,7 +8942,7 @@ if(__hm_break3) break;
 }}
 }
 }
-charge += (0.015 * 1);
+charge += _hq_boss ? 0.02 : 0.015;
 { var __hm_with5 = scrHMInstances(instance_create((x + random_range(((- 20) - (charge * 10)), (20 + (charge * 10)))), (y + random_range(((- 20) - (charge * 10)), (20 + (charge * 10)))), Dust)), __hm_break7=false;
 for (var __hm_index6=0; __hm_index6<array_length(__hm_with5); ++__hm_index6) {
 if(instance_exists(__hm_with5[__hm_index6])) with (__hm_with5[__hm_index6]) {
@@ -8986,7 +8989,8 @@ if ((instance_exists(id) && (charge > 1.5))) {
 {
 var _hml_dist = 4;
 ;
-var _hml_ang = random_range((- 12), 12);
+var _spread = _hq_boss ? 5 : 12;
+var _hml_ang = random_range(-_spread, _spread);
 if (instance_exists(id)) {
 if (instance_exists(creator)) {
 {
@@ -13511,7 +13515,10 @@ strike_d = 0;
 ;
 on_step = scrHMScriptRef(hm_enemies_mod_gml_enemyrogue_step);
 on_destroy = scrHMScriptRef(hm_enemies_mod_gml_enemyrogue_death);
-if ((! (scrHMVariableExists(GameCont, "hm_extra_pending") && GameCont.hm_extra_pending))) {
+var _body=scrHMOther(other);
+if (revived>0 && instance_exists(_body) && (_body[$ "hm_messenger_extra115"]??false)) {
+    scrHMMessengerRestoreExtra118(_body);
+} else if ((! (scrHMVariableExists(GameCont, "hm_extra_pending") && GameCont.hm_extra_pending))) {
 repeat (((hm_arkintide_mod_gml_hm_attack_loops() + 1) * 2)) instance_create(x, y, IDPDSpawn);
 }
 return id;

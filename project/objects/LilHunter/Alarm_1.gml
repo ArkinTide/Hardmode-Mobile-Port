@@ -1,5 +1,7 @@
 if (hp <= 0) exit
 
+var _hardmode_shots118 = scrHMEnabled()
+
 alarm[1] = (20 + random(6))
 scrTarget()
 
@@ -29,8 +31,14 @@ if instance_exists(target) {
 					if alarm[1] < 1
 						alarm[1] = 1
 					
+                    var _shot = _hardmode_shots118 ? TrapFire : LHBouncer
                     repeat 11 + GameCont.loops {
-                        with instance_create(x, y, LHBouncer) {
+                        with instance_create_depth(x, y, object_get_depth(_shot), _shot,
+                            {hm_keep_hunter_fire118: _hardmode_shots118}) {
+                            if (_hardmode_shots118) {
+                                sprite_index = sprFireLilHunter
+                                friction += choose(.1, 0, 0, -.1) * timescale * timescale
+                            }
                             creator = other.id
                             hitid = other.hitid
                             motion_add((other.gunangle + other.addang), (3) * timescale)
@@ -50,8 +58,9 @@ if instance_exists(target) {
                     gunangle = mcr_target_direction + random(30) - 15
                     snd_play_hit_big(sndLilHunterSniper, 0.2)
                     wkick = 8
+                    var _shot = _hardmode_shots118 ? IDPDBullet : EnemyBullet1
                     repeat 10 + GameCont.loops * 2 {
-                        with instance_create(x, y, EnemyBullet1) {
+                        with instance_create(x, y, _shot) {
                             creator = other.id
                             hitid = other.hitid
                             motion_add(other.gunangle, (7 + random(6)) * timescale)

@@ -28,6 +28,8 @@ function scrHMGameplayPresentation1117() {
                 _actor.hm_native_splat1116=3;
                 array_push(title_native1117,{actor:_actor,index:_index,kind:_kinds[_i],expected:_expected[_i]});
             }
+            scrHMGameplayCheck(scrHMBossPortraitLabel1117("BIG#BUBBLER")=="大鱼"
+                && scrHMBossPortraitLabel1117("IDPD TANK")=="IDPD坦克","Chinese boss portrait naming");
             var _sources=["BIG BANDIT","BIG DOG","BIG BUBBLER","BIG BIRD","GRAND SCORPION","GREATER GUARDIAN",
                 "SUPER GATOR","TURTLES","TITANK","The#Messenger","THE#THRONE","HYPER#CRYSTAL",
                 "CURSED#HYPER#CRYSTAL","MUTANT RAT","DA GUN GOD","Y.V"];
