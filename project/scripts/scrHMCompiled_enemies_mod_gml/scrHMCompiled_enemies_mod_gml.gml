@@ -1128,6 +1128,7 @@ for (var __hm_index117=0; __hm_index117<array_length(__hm_with116); ++__hm_index
 if(instance_exists(__hm_with116[__hm_index117])) with (__hm_with116[__hm_index117]) {
 {
 GameCont.lastarea = scrHMAreaResolve(106);
+GameCont.hm_hq_return_loop119 = GameCont.loops;
 instance_create(x, y, Portal);
 scrHMContentChange1100(Wind, 0);
 instance_destroy();
@@ -1281,8 +1282,8 @@ repeat (3) { var __hm_with139 = scrHMInstances(instance_create(x, y, HostileHorr
 for (var __hm_index140=0; __hm_index140<array_length(__hm_with139); ++__hm_index140) {
 if(instance_exists(__hm_with139[__hm_index140])) with (__hm_with139[__hm_index140]) {
 {
-hm_arkintide_mod_gml_hm_palace_horror();
-;
+scrHMPalaceHorrorInit();
+hm_guardian_horror119 = true;
 direction = random(360);
 ;
 speed = (2) * timescale;

@@ -266,7 +266,8 @@ if(__hm_break21) break;
 ;
 }
 }
-if (((random(7) < 1) and (point_distance(_hml_myx, _hml_myy, Player.x, Player.y) > 90))) {
+if (random(7) < 1 && point_distance(_hml_myx, _hml_myy, Player.x, Player.y) > 90
+    && position_meeting(_hml_myx, _hml_myy, Wall)) {
 instance_create(_hml_myx, _hml_myy, Trap);
 }
 }
@@ -312,7 +313,8 @@ if(__hm_break30) break;
 ;
 }
 }
-if (((random(7) < 1) and (point_distance(_hml_myx, _hml_myy, Player.x, Player.y) > 64))) {
+if (random(7) < 1 && point_distance(_hml_myx, _hml_myy, Player.x, Player.y) > 64
+    && position_meeting(_hml_myx, _hml_myy, Wall)) {
 instance_create(_hml_myx, _hml_myy, Trap);
 }
 }
@@ -336,6 +338,7 @@ hm_arkintide_mod_gml_hm_prepare_junkyard();
 ;
 
 scrHMPrepareJunkyard107();
+scrHMJunkyardEntryProps119();
 }
 
 // Source areas/junkyard.area.gml:91; area_make_floor
@@ -562,10 +565,10 @@ if(__hm_break3) break;
 if ((random(20) < 1)) {
 instance_create((x + 16), (y + 16), Salamander);
 }
-if ((random(4) < 1)) {
+if (random(4) < 1 && (GameCont.subarea < 4 || scrHMJunkyardPropSite119(x + 16, y + 16))) {
 instance_create((x + 16), (y + 16), Car);
 }
-if ((random(16) < 1)) {
+if (random(16) < 1 && (GameCont.subarea < 4 || scrHMJunkyardPropSite119(x + 16, y + 16))) {
 instance_create((x + 16), (y + 16), Barrel);
 }
 hm_arkintide_mod_gml_hm_loop_population(3);

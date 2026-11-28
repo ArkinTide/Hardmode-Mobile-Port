@@ -116,15 +116,14 @@ return;
 ;
 }
 }
-if (((lastarea != scrHMAreaResolve("palace")) and (lastarea == scrHMAreaResolve(106)))) {
-{
-area = scrHMAreaResolve("palace");
-;
-loops -= 1;
-;
-subarea = 4;
-;
-}
+// Only the portal created by LastExecute owns the HQ-5 return. Crown
+// pickups can restore a room while leaving its previous-area record intact.
+var _hq_return_loop = self[$ "hm_hq_return_loop119"] ?? -1;
+if (_hq_return_loop >= 0 && lastarea == area_hq) {
+    hm_hq_return_loop119 = -1;
+    area = scrHMAreaResolve("palace");
+    subarea = 4;
+    loops = _hq_return_loop;
 }
 }
 

@@ -28,9 +28,14 @@ function scrHMPalaceHorrorStep() {
         return;
     }
     ammo=0;charge=100;alarm[3]=-1;snd_dead=-4;
-    if(raddrop>10 && instance_number(HostileHorror)<100) {
+    if((!(self[$ "hm_guardian_horror119"] ?? false) || hp > 0)
+        && raddrop>10 && instance_number(HostileHorror)<100) {
+        var _guardian_lineage = self[$ "hm_guardian_horror119"] ?? false;
         raddrop-=10;
-        with(instance_create(x,y,HostileHorror)) scrHMPalaceHorrorInit();
+        with(instance_create(x,y,HostileHorror)) {
+            scrHMPalaceHorrorInit();
+            if (_guardian_lineage) hm_guardian_horror119 = true;
+        }
     }
     if(hp<=0) {
         repeat(raddrop) with(instance_create(x,y,Rad)) motion_add(random(360),random(6)*timescale);

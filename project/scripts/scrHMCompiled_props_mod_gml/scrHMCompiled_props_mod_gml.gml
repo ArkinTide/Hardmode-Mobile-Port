@@ -7381,7 +7381,7 @@ if(instance_exists(__hm_with1[__hm_index2])) with (__hm_with1[__hm_index2]) {
 
 {
 
-name = " Palace";
+name = scrHMModGet("area", "elevator", "nextarea") == 0 ? "   HQ" : " Palace";
 
 spr_idle = sprTerminal;
 

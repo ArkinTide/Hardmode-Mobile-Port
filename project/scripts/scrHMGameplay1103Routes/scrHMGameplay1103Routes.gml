@@ -8,6 +8,20 @@ function scrHMGameplayVault1103() {
         scrHMGameplayCheck(GameCont.area==scrHMAreaResolve("palace") && GameCont.subarea==4,
             "round trip starts at natural palace 7-4");
         scrHMGameplayCheck(instance_number(ProtoStatue)==1,"natural 7-4 owns exactly one crown altar");
+        with (GameCont) {
+            var _saved_last = lastarea, _saved_sub = lastsubarea, _saved_loop = loops;
+            lastarea = area_hq; lastsubarea = 3;
+            hm_areas_palace_area_gml_area_transit();
+            scrHMGameplayCheck(loops == _saved_loop, "stale HQ history does not subtract a loop");
+            hm_hq_return_loop119 = _saved_loop;
+            loops = _saved_loop + 1;
+            hm_areas_palace_area_gml_area_transit();
+            scrHMGameplayCheck(loops == _saved_loop && hm_hq_return_loop119 == -1,
+                "the genuine HQ return restores and consumes its recorded loop once");
+            hm_areas_palace_area_gml_area_transit();
+            scrHMGameplayCheck(loops == _saved_loop, "repeated transit does not subtract again");
+            lastarea = _saved_last; lastsubarea = _saved_sub;
+        }
         with(ProtoStatue) {
             rad=25;
             event_perform_object(ProtoStatue,ev_step,ev_step_normal);
@@ -65,6 +79,18 @@ function scrHMGameplayLift1103() {
             _screens++;
         }
         scrHMGameplayCheck(_screens==1,"natural 6-3 creates one large screen");
+        var _route = scrHMModGet("area", "elevator", "nextarea");
+        var _screen = instance_find(BigTV, 0);
+        scrHMGameplayCheck((_route == 0 || _route == 1)
+            && _screen.spr_idle == (_route == 0 ? _screen.spr_tv2 : _screen.spr_tv1),
+            "initial TV shows the same HQ or Palace route that its exit will use");
+        var _terminal = 0;
+        with (CustomObject) if (name == (_route == 0 ? "   HQ" : " Palace")) _terminal++;
+        scrHMGameplayCheck(_terminal == 1, "the terminal label matches the initial route");
+        scrHMModSet("area", "elevator", "nextarea", 1 - _route);
+        scrHMGameplayCheck(scrHMElevatorRoute119() == 1 - _route,
+            "a regenerated view on the same waypoint keeps the player's selected destination");
+        scrHMModSet("area", "elevator", "nextarea", _route);
         with(enemy) instance_destroy(id,false);
         with(becomenemy) instance_destroy(id,false);
         with(IDPDSpawn) instance_destroy(id,false);
@@ -298,7 +324,68 @@ function scrHMGameplayThrone1103() {
     }
 }
 
+function scrHMGameplayScrapEntry119() {
+    if (ticks != 10) return;
+    scrHMGameplayCheck(GameCont.area == scrHMAreaResolve("junkyard")
+        && GameCont.subarea >= 4, "late scrapyard generated normally");
+    scrHMGameplayCheck(instance_number(Explosion) == 0 && instance_number(GroundFlame) == 0,
+        "initial scenery creates no unprompted chain blast");
+    var _x = 92000, _y = 92000;
+    var _enemy = instance_create(_x, _y, Bandit);
+    scrHMGameplayCheck(!scrHMJunkyardPropSite119(_x, _y),
+        "a generated enemy blocks an explosive prop at that spot");
+    var _overlap = instance_create(_x, _y, Car);
+    var _valid = instance_create(_x + 120, _y, Car);
+    var _blasts = instance_number(Explosion), _flames = instance_number(GroundFlame);
+    scrHMJunkyardEntryProps119();
+    scrHMGameplayCheck(!instance_exists(_overlap) && instance_exists(_valid),
+        "generation discards the overlapping car while retaining a separate one");
+    scrHMGameplayCheck(instance_number(Explosion) == _blasts && instance_number(GroundFlame) == _flames,
+        "discarding a generated overlap is silent");
+    instance_destroy(_enemy, false);
+    instance_destroy(_valid);
+    scrHMGameplayCheck(instance_number(Explosion) > _blasts,
+        "ordinary destruction can still start a combat explosion");
+}
+
+
+function scrHMGameplayGuardianHorror119() {
+    if (ticks == 10) {
+        with (HostileHorror) instance_destroy(id, false);
+        var _guard = instance_create(player.x + 52, player.y, DogGuardian);
+        with (_guard) {
+            hp = 0;
+            instance_destroy();
+        }
+    }
+    if (ticks != 30) return;
+    var _parents = [];
+    with (HostileHorror) if (self[$ "hm_guardian_horror119"] ?? false) array_push(_parents, id);
+    scrHMGameplayCheck(array_length(_parents) == 3, "a real dying Dog Guardian creates three splitting horrors outside Palace");
+    var _parent = _parents[0], _origin = instance_create(player.x - 36, player.y, HostileHorror);
+    scrHMGameplayCheck(!(_origin[$ "hm_guardian_horror119"] ?? false), "ambient Hostile Horror keeps its default behavior");
+    var _beams = instance_number(HorrorBullet);
+    with (_parent) {
+        raddrop = 10;
+        event_perform_object(enemy, ev_step, ev_step_normal);
+        scrHMGameplayCheck(raddrop == 10, "ten radiation is below the split threshold");
+        raddrop = 31;
+        ammo = 30;
+        repeat (3) event_perform_object(enemy, ev_step, ev_step_normal);
+        scrHMGameplayCheck(raddrop == 1 && ammo == 0, "three splits each consume ten radiation and clear the beam charge");
+        event_perform_object(HostileHorror, ev_alarm, 1);
+    }
+    var _children = 0;
+    with (HostileHorror) if ((self[$ "hm_guardian_horror119"] ?? false) && !array_contains(_parents,id)
+        && (self[$ "hm_palace_horror"] ?? false) && raddrop == 0 && ammo == 0) _children++;
+    scrHMGameplayCheck(_children == 3 && instance_number(HorrorBullet) == _beams,
+        "each descendant starts empty with splitting behavior and no radiation beam");
+    with (_origin) instance_destroy(id, false);
+}
+
 function scrHMGameplayRoutes1103() {
+    if(mode=="sync113guardian119") scrHMGameplayGuardianHorror119();
+    if(mode=="sync113scrap119") scrHMGameplayScrapEntry119();
     if(mode=="sync113vault") scrHMGameplayVault1103();
     if(mode=="sync113lift") scrHMGameplayLift1103();
     if(mode=="sync113throne") scrHMGameplayThrone1103();

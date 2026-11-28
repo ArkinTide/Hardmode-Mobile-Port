@@ -32,10 +32,9 @@ def emitted_repair(path, name, code):
     if path == 'maincode.mod.gml' and name == 'step':
         code = code.replace('scrHMMatchingNE(Wall, "thing", 1)', 'scrHMMatchingNE(scrHMAuthoredWalls105(), "thing", 1)')
         code = code.replace('scrHMMatching(Wall, "thing", undefined)', 'scrHMMatching(scrHMAuthoredWalls105(), "thing", undefined)')
-        # Preserve the creator explicitly across the coroutine/with boundary.
-        # The host's native bouncer also needs its one ricochet enabled.
+        # The host's native Alarm 1 now creates the bouncing form directly.
         code, count = re.subn(r'(case \d+: // maincode.mod.gml:1074\n).*?(\n_hm.pc=\d+;)',
-            r'\1scrHMBigDogShots105();\2',code,flags=re.S)
+            r'\1// Native Big Dog Alarm 1 selects the projectile form.\2',code,flags=re.S)
         assert count == 1
     if path == 'bosses/titank.mod.gml' and name == 'wanttitank_step':
         code, count = re.subn(r'instance_nearest\(([^\n]+?), Wall\)', r'scrHMNearestAuthoredWall105(\1)', code)

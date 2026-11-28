@@ -1,4 +1,4 @@
-scrHMBossGroupDeath1116();
+var _hm_defeat_group119 = scrHMBossGroupDeath1116();
 scrHMDeathExit(x,y);
 if givekill && instance_exists(GameCont) {
     GameCont.kills ++
@@ -10,6 +10,7 @@ if (instance_number(enemy) == 2) {
 
 if corpse && (!scrHMEnabled() || (sprite_exists(spr_dead) && spr_dead!=mskNone)) {
     with instance_create(x, y, CorpseActive) {
+        if(!is_undefined(_hm_defeat_group119)) _hm_defeat_group119.hm_defeat_visual119=id;
         if(scrHMEnabled()) hm_enemy_body116=true;
         if(scrHMEnabled()) other.hm_death_corpse107=id;
         if(scrHMEnabled()) {other.hm_death_corpse107=id;hm_no_revive109=other.object_index==TechnoMancer || (other[$ "hm_extra_kind"]??"")=="tech";}

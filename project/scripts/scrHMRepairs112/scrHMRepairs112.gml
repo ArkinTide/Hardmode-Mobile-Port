@@ -105,7 +105,8 @@ function scrHMSwimSupported112(_x,_y) {
 
 function scrHMMusicRoom112() {
     if(!scrHMEnabled() || !instance_exists(GameCont)) return false;
-    if(!scrHMAreaHas(GameCont.area)) {
+    var _hq_side_b = scrHMHQSideB119(GameCont.area, GameCont.subarea);
+    if(!scrHMAreaHas(GameCont.area) && !_hq_side_b) {
         // Native areas must select their own track after a custom room.
         // Do not let a cached custom track overwrite that room's selection.
         hm_music_desired=undefined;hm_music_area112=undefined;
@@ -118,7 +119,9 @@ function scrHMMusicRoom112() {
         var _native=scrHMVanillaLoopArea111(_area);
         var _song=asset_get_index("mus"+string(_native));
         var _amb=asset_get_index("amb"+string(_native));
-        switch(scrHMAreaKey(_area)) {
+        if (_hq_side_b) {_song=mus106b;_amb=amb106;}
+        else switch(scrHMAreaKey(_area)) {
+            case "area:HQ":_song=scrHMHQMusicTrack119();_amb=amb106;break;
             case "area:junkyard":_song=mus3b;_amb=amb3;break;
             case "area:ravenboss":_song=mus3;_amb=amb3;break;
             case "area:throne":_song=mus7b;_amb=amb7;break;

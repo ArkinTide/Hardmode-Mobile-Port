@@ -124,7 +124,7 @@ if(__hm_break6) break;
 }}
 }
 
-scrHMBossFreeze104();
+scrHMBossFreeze104(argument4);
 }
 
 // Source bosses/bossintros.mod.gml:0; customboss_step (native content 1.1.0)

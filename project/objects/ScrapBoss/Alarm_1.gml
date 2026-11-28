@@ -12,22 +12,25 @@ if ammo > 0 {
 	if instance_exists(target)
 		motion_add(mcr_target_direction + turn * 80, (0.3) * timescale)
 	
-	var count = 6 + GameCont.loops,
-		step = 360 / count
-	
-	repeat count {
-        with instance_create(x + lengthdir_x(24, gunangle), y + lengthdir_y(16, gunangle), EnemyBullet1) {
-            hitid = other.hitid
-            creator = other.id
-            motion_add(other.gunangle, (2) * timescale)
-            image_angle = direction
-            team = other.team
+    var _hardmode = scrHMEnabled()
+    // Retail PC rolls each slot of a 6 + 2*Loop ring independently.
+    var count = 6 + GameCont.loops * (_hardmode ? 2 : 1)
+    var step = 360 / count
+    repeat count {
+        if (!_hardmode || random(18) > 1) {
+            var _bounce = _hardmode && random(5) >= 1
+            var _type = _bounce ? LHBouncer : EnemyBullet1
+            with instance_create(x + lengthdir_x(24, gunangle), y + lengthdir_y(16, gunangle), _type) {
+                hitid = other.hitid
+                creator = other.id
+                motion_add(other.gunangle, 2 * timescale)
+                image_angle = direction
+                team = other.team
+                if (_bounce) scrHMBigDogShots105()
+            }
         }
-		
         gunangle += step
     }
-
-    if(scrHMEnabled()) scrHMBigDogShots105()
     gunangle += 4 * turn
 }
 else {

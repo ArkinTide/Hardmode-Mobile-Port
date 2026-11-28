@@ -171,12 +171,23 @@ function scrHMThroneEntrance111() {
     if(!scrHMEnabled() || !instance_exists(GameCont) || GameCont.area!=scrHMAreaResolve("throne")
         || !instance_exists(Floor)) return;
     if(instance_exists(BecomeNothing)||instance_exists(Nothing)||instance_exists(NothingDeath)
-        ||instance_exists(Nothing2)||instance_exists(Nothing2Death)) return;
-    // Preserve the first FloorMaker's authored axis, translated with the
-    // whole map by native safe-spawn. A nearest-floor query can pick a side.
+        ||instance_exists(Nothing2)||instance_exists(Nothing2Death)
+        ||(variable_instance_get(GameCont,"hm_second_started1104")??false) || (variable_instance_get(GameCont,"hm_followup_throne_second_dead")??false)) return;
+    var _idle=instance_find(NothingInactive,0);
     var _anchor=scrHMThroneAnchor111();
     var _xx=_anchor[0]+16,_yy=_anchor[1]-1568-64*min(GameCont.loops*2,4);
-    var _idle=instance_find(NothingInactive,0);
+    // Prefer the authored axis. A translated or irregular hall can end
+    // short of the expected position, so select a real center-line floor.
+    if(!position_meeting(_xx,_yy,Floor)) {
+        var _best=noone,_distance=infinity;
+        with(Floor) if(object_index==Floor && abs(bbox_center_x-_xx)<=16) {
+            var _d=sqr(bbox_center_x-_xx)+sqr(bbox_center_y-_yy);
+            if(_d<_distance) {_best=id;_distance=_d;}
+        }
+        if(!instance_exists(_best)) _best=instance_nearest(_xx,_yy,Floor);
+        if(!instance_exists(_best)) return;
+        _xx=(_best.bbox_left+_best.bbox_right)*.5;_yy=(_best.bbox_top+_best.bbox_bottom)*.5;
+    }
     if(!instance_exists(_idle)) _idle=instance_create(_xx,_yy,NothingInactive);
     with(NothingInactive) if(id!=_idle) instance_destroy(id,false);
     if(!_idle.active) {

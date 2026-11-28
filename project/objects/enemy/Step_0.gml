@@ -5,7 +5,10 @@ if lockstep_stop
 
 if (wkick != 0) wkick = approach(wkick, 0, timescale)
 
-if(scrHMEnabled() && (self[$ "hm_palace_horror"]??false) && hp<=0) {scrHMPalaceHorrorStep();exit;}
+if(scrHMEnabled() && (self[$ "hm_palace_horror"] ?? false)) {
+    if(hp<=0) {scrHMPalaceHorrorStep();exit;}
+    if(self[$ "hm_guardian_horror119"] ?? false) scrHMPalaceHorrorStep();
+}
 if(scrHMEnabled() && (self[$ "frozen"]??false)) exit;
 if (hp <= 0) instance_destroy()
 

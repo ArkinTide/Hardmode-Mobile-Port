@@ -3356,22 +3356,7 @@ scrHMSoundMusic(musBoss6B);
 ;
 }
 }
-repeat (random(20)) { var __hm_with614 = scrHMInstances(instance_create((x + random_range((- 32), 32)), (y + random_range((- 32), 32)), Curse)), __hm_break616=false;
-for (var __hm_index615=0; __hm_index615<array_length(__hm_with614); ++__hm_index615) {
-if(instance_exists(__hm_with614[__hm_index615])) with (__hm_with614[__hm_index615]) {
-{
-if ((random(3) < 1)) {
-var __hm_other617=scrHMOther(other);
-depth = (__hm_other617.depth - 1);
-}
-image_speed = (choose(random_range(0.1, 1), 0.4, 0.4, 0.4, 0.4)) * timescale;
-if ((random(10) < 1)) {
-sprite_index = sprCaveSparkle;
-}
-}
-}
-if(__hm_break616) break;
-}}
+scrHMCursedCrystalAura119();
 canfly = 1;
 scrHMBindEndStep(hm_maincode_mod_gml_CHCoutro, 1, x, y);
 { var __hm_with618 = scrHMInstances(LaserCrystal), __hm_break620=false;
@@ -4157,47 +4142,7 @@ case 249: // maincode.mod.gml:854
 scrHMTaskWithAbort(_hm);
 break;
 case 250: // maincode.mod.gml:884
-{
-{ var __hm_with758 = scrHMInstances(EnemyBullet1), __hm_break760=false;
-for (var __hm_index759=0; __hm_index759<array_length(__hm_with758); ++__hm_index759) {
-if(instance_exists(__hm_with758[__hm_index759])) with (__hm_with758[__hm_index759]) {
-if ((creator == (scrHMOther(other)))) {
-{
-{ var __hm_with761 = scrHMInstances(instance_create(x, y, LHBouncer)), __hm_break763=false;
-for (var __hm_index762=0; __hm_index762<array_length(__hm_with761); ++__hm_index762) {
-if(instance_exists(__hm_with761[__hm_index762])) with (__hm_with761[__hm_index762]) {
-{
-rot = 0;
-sprite_index = sprEnemyBullet1;
-mask_index = mskEnemyBullet1;
-var __hm_other764=scrHMOther(other);
-creator = __hm_other764.creator;
-var __hm_other765=scrHMOther(other);
-team = __hm_other765.team;
-var __hm_other766=scrHMOther(other);
-speed = ((__hm_other766.speed / timescale)) * timescale;
-var __hm_other767=scrHMOther(other);
-hitid = __hm_other767.hitid;
-var __hm_other768=scrHMOther(other);
-direction = __hm_other768.direction;
-image_angle = direction;
-;
-image_blend = merge_color(image_blend, c_red, 0.2);
-if ((random(5) < 1)) {
-instance_destroy();
-}
-}
-}
-if(__hm_break763) break;
-}}
-scrHMContentChange1100(Wind, 0);
-instance_destroy();
-}
-}
-}
-if(__hm_break760) break;
-}}
-}
+// Native Big Dog Alarm 1 selects the projectile form.
 _hm.pc=248;
 break;
 case 251: // maincode.mod.gml:864
@@ -6104,6 +6049,8 @@ for (var __hm_index2=0; __hm_index2<array_length(__hm_with1); ++__hm_index2) {
 if(instance_exists(__hm_with1[__hm_index2])) with (__hm_with1[__hm_index2]) {
 
 {
+
+if(scrHMThroneExitFalling116()) continue;
 
 if ((bwep != scrHMWeaponResolve(0))) {
 

@@ -234,5 +234,5 @@ if UberCont.weekly_run {
 	instance_destroy(ProtoStatue)
 }
 
-// Final boss placement follows all host generation cleanup.
-// 1.1.0: generated floor bounds own throne placement.
+// Reconcile the statue's fixed anchor after native position cleanup.
+if(scrHMEnabled() && _area==scrHMAreaResolve("throne")) scrHMThroneEntrance110();

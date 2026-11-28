@@ -224,6 +224,8 @@ function scrSavegamePlayers(_buffer, _is_load) {
 				_object_index = asset_get_index(_player_info.object_index_name)
 			
 			variable_struct_remove(_player_info, "object_index_name")
+			var _walk_cap = _player_info[$ "hm_saved_walk_cap119"];
+			variable_struct_remove(_player_info, "hm_saved_walk_cap119");
 			
 			with (instance_create(0, 0, _object_index)) {
 				struct_foreach(_player_info, function(_vname, _value) {
@@ -233,6 +235,12 @@ function scrSavegamePlayers(_buffer, _is_load) {
 						self[$ _vname] = _value
 					}
 				})
+				if (object_index == Player) {
+					// Old saves stored an untagged cap in pixels per callback.
+					var _logical_cap = is_numeric(_walk_cap) && _walk_cap > 0
+						? _walk_cap : scrPlayerWalkBase119(race) + 0.5 * footextra;
+					maxspeed = _logical_cap * timescale;
+				}
 			}
 		}
 	}
@@ -259,6 +267,9 @@ function scrSavegamePlayers(_buffer, _is_load) {
 					if (!is_method(_value)) _player_info[$ _key] = _value
 				}
 				
+				if (object_index == Player) {
+					_player_info.hm_saved_walk_cap119 = maxspeed / max(0.001, timescale);
+				}
 				array_push(_player_data, _player_info)
 			}
 			

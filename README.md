@@ -1,12 +1,12 @@
-# Hardmode Mobile Port 1.1.8
+# Hardmode Mobile Port 1.1.9
 
-Hardmode b24 mobile adaptation, build 22. This update improves touch controls
-and frame pacing, fixes boss behaviors and HUD placement, and expands the
-looped IDPD Headquarters route. See [the change list](docs/FIXES.md) and
+Hardmode b24 mobile adaptation, build 23. This update fixes boss cinematics,
+Throne and vault transitions, several boss attacks, and movement after save
+resume. See [the change list](docs/FIXES.md) and
 [installation instructions](docs/INSTALL.md). The source build steps are in
 [BUILDING.md](BUILDING.md).
 
-The build passed 31 scenarios with 5,360.0 checks on the Windows host
+The build passed 28 scenarios with 349 checks on the Windows host
 VM. Android and iOS game resources were compiled and checked inside their
 respective packages. Physical-device performance and playability are untested.
 The iOS IPA uses a compatible retained native runner and requires re-signing.

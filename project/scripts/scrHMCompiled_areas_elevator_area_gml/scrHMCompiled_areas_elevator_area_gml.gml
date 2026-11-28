@@ -189,9 +189,20 @@ hm_arkintide_mod_gml_hm_map_budget();
 ;
 }
 
+function scrHMElevatorRoute119() {
+    var _game = instance_find(GameCont, 0);
+    var _state = global.hm_module_vars[$ "area:elevator"];
+    // Continue restores the waypoint in GameCont and the route in module state.
+    if ((_game[$ "hm_elevator_route_waypoint119"] ?? -1) != _game.waypoints) {
+        _game.hm_elevator_route_waypoint119 = _game.waypoints;
+        _state.nextarea = rng_float(RNGStates.Generation, 1) < 0.5 ? 0 : 1;
+    }
+    return _state.nextarea;
+}
+
 // Source areas/elevator.area.gml:0; area_start (native content 1.1.0)
 function hm_areas_elevator_area_gml_area_start() {
-global.hm_module_vars[$ "area:elevator"].nextarea = 1;
+var _initial_route = scrHMElevatorRoute119();
 { var __hm_with1 = scrHMInstances(noone) /* no invisible portalblocker */, __hm_break3=false;
 for (var __hm_index2=0; __hm_index2<array_length(__hm_with1); ++__hm_index2) {
 if(instance_exists(__hm_with1[__hm_index2])) with (__hm_with1[__hm_index2]) {
@@ -235,7 +246,8 @@ hp = max_hp;
 ;
 spr_tv1 = global.hm_module_vars[$ "area:elevator"].tv1;
 spr_tv2 = global.hm_module_vars[$ "area:elevator"].tv2;
-spr_idle = spr_tv1;
+spr_idle = _initial_route == 0 ? spr_tv2 : spr_tv1;
+sprite_index = spr_idle;
 spr_hurt = global.hm_module_vars[$ "area:elevator"].tvhurt;
 }
 }

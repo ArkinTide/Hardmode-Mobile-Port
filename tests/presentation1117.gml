@@ -1,5 +1,14 @@
 // Independent production-path regressions. Registered and run by release1107.
 function scrHMGameplayPresentation1117() {
+    if(mode=="dogring119") {
+        if(ticks==20 && !instance_exists(GenCont) && instance_exists(HMWorld) && HMWorld.logic_tick)
+            scrHMGameplayBigDogRings119();
+        return;
+    }
+    if(mode=="presentation119focus") {
+        if(!instance_exists(GenCont) && instance_exists(HMWorld) && HMWorld.logic_tick) scrHMGameplayFocus119();
+        return;
+    }
     if(string_pos("presentation117",mode)!=1) return;
     scrHMGameplayPresentationFrame1117();
     // scrHMGameplayTestStep keeps ticks unchanged while the real room
@@ -48,6 +57,110 @@ function scrHMGameplayPresentation1117() {
     }
     if(string_pos("presentation117timing",mode)==1) scrHMGameplayPresentationTiming1117();
     if(string_pos("presentation117flower",mode)==1) scrHMGameplayFlower1117();
+}
+
+function scrHMGameplayBigDogRings119() {
+    scrHMGameplayLane107();
+    scrHMGameplayNoReplacement1115();
+    var _loop=GameCont.loops;
+    var _base=instance_create(player.x+240,player.y,ScrapBoss);
+    _base.hm_dog_open1116=11;
+    scrHMGameplayBigDogActor119(_base,false,_loop);
+    instance_destroy(_base,false);
+    if(_loop>=3) {
+        var _extra=hm_arkintide_mod_gml_hm_extra_spawn("dog",player.x+280,player.y);
+        scrHMGameplayCheck(instance_exists(_extra),"the ordinary extra-boss path creates Big Dog");
+        if(instance_exists(_extra)) {
+            scrHMGameplayBigDogActor119(_extra,true,_loop);
+            instance_destroy(_extra,false);
+        }
+    }
+}
+
+function scrHMGameplayBigDogActor119(_actor,_extra,_loop) {
+    var _slots=6+2*_loop,_step=360/_slots,_start=11.25;
+    var _complete=0,_incomplete=0,_normal=0,_bouncing=0;
+    var _spacing_ok=true,_owners_ok=true,_sweep_ok=true;
+    repeat(24) {
+        with(_actor) {
+            gunangle=_start;ammo=1;turn=1;
+            if(_extra) hm_arkintide_mod_gml_hm_extra_event(ev_alarm,1);
+            else event_perform(ev_alarm,1);
+        }
+        var _seen=array_create(_slots,false),_count=0;
+        with(projectile) if(creator==_actor && (object_index==EnemyBullet1 || object_index==LHBouncer)) {
+            var _delta=angle_difference(direction,_start);
+            var _index=round(_delta/_step),_slot=(_index+_slots) mod _slots;
+            _spacing_ok=_spacing_ok && abs(_delta-_index*_step)<.01 && !_seen[_slot];
+            _seen[_slot]=true;
+            _owners_ok=_owners_ok && team==_actor.team && hitid==_actor.hitid && damage==3;
+            _count += 1;
+            if(object_index==LHBouncer) {
+                _owners_ok=_owners_ok && bounce && (self[$ "hm_bigdog_bullet"]??false);
+                _bouncing += 1;
+            } else _normal += 1;
+            instance_destroy(id,false);
+        }
+        if(_count==_slots) _complete += 1;
+        else if(_count>0 && _count<_slots) _incomplete += 1;
+        _sweep_ok=_sweep_ok && abs(angle_difference(_actor.gunangle,_start+4))<.01
+            && GameCont.loops==_loop;
+    }
+    scrHMGameplayCheck(_spacing_ok && _sweep_ok,"retail ring slots are unique and evenly spaced without changing the run Loop");
+    scrHMGameplayCheck(_complete>0 && _incomplete>0,"retail slots can all fire or leave randomized gaps");
+    scrHMGameplayCheck(_owners_ok && _normal>0 && _bouncing>0,"both projectile forms retain the native damage, owner, team, and ricochet");
+    show_debug_message("HARDMODE BIG DOG119 "+json_stringify({loop:_loop,extra:_extra,slots:_slots,
+        complete:_complete,incomplete:_incomplete,normal:_normal,bouncing:_bouncing}));
+}
+
+function scrHMGameplayFocus119() {
+    if(ticks==20) {
+        scrHMGameplayLane107();scrHMGameplayNoReplacement1115();HMWorld.hm_boss_room115="";
+        UberCont.opt_bossintro=0;UberCont.opt_shake=0;
+        scrHMModSet("mod","options","intropan","1");
+        scrHMModSet("mod","options","bossoutros","1");
+        scr_camera_set_position(player.x,player.y,fa_center,fa_middle);
+        var _group=scrHMBossGroupReserve115("gator",2);
+        focus119_first=instance_create(player.x+720,player.y-320,CustomEnemy);
+        focus119_second=instance_create(player.x+530,player.y+120,CustomEnemy);
+        for(var _i=0;_i<2;++_i) with(_i==0?focus119_first:focus119_second) {
+            name="gatorboss";hp=100;max_hp=100;corpse=false;canfly=true;
+        }
+        var _player=player;
+        // The native request in several bosses uses Player just to forward
+        // its arguments. It cannot be allowed to replace the actual focus.
+        with(focus119_first) hm_bosses_bossintros_mod_gml_boss_trigger("",mskNone,mskNone,mskNone,_player,0);
+        focus119_intro=HMWorld.hm_portrait_active;
+        scrHMGameplayCheck(instance_exists(focus119_intro) && focus119_intro.hm_camera_actor119==focus119_first,
+            "offscreen group entry follows the calling boss even with a player focus argument");
+    }
+    if(ticks==25) {
+        focus119_first.x+=40;focus119_first.y+=30;
+    }
+    if(ticks==31) {
+        scrHMGameplayCheck(focus119_intro.x==focus119_first.x && focus119_intro.y==focus119_first.y,
+            "active entry camera follows the moving boss");
+        with(focus119_first) {hp=0;instance_destroy();}
+    }
+    if(ticks==36) {
+        scrHMGameplayCheck(focus119_intro.hm_camera_actor119==focus119_second
+            && focus119_intro.x==focus119_second.x && focus119_intro.y==focus119_second.y,
+            "group entry retargets the next live boss without opening an early outro");
+        var _group=scrHMBossGroups115()[$ "gator"];
+        scrHMGameplayCheck(_group.exit_count==0,"a premature group death view did not start");
+    }
+    if(ticks==115) {
+        scrHMGameplayCheck(!instance_exists(focus119_intro),"the entry controller completed");
+        focus119_second.x+=96;focus119_second.y-=110;
+        focus119_death=[focus119_second.x,focus119_second.y];
+        with(focus119_second) {hp=0;instance_destroy();}
+        scrHMBossGroupTick115();
+        var _outro=HMWorld.hm_portrait_active;
+        scrHMGameplayCheck(instance_exists(_outro) && _outro.hm_boss_exit115
+            && _outro.x==focus119_death[0] && _outro.y==focus119_death[1]
+            && !_outro.hm_camera_follows119,
+            "last real Destroy pins the group outro at its death point after the boss ID is invalidated");
+    }
 }
 
 function scrHMGameplayPhase1117() {

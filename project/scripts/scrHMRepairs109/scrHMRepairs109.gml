@@ -370,7 +370,7 @@ function scrHMBossGroupKind115(_actor) {
         case OasisBoss:return "bubbler";
         case TechnoMancer:return "tech";
         case NothingInactive:case Nothing:return "throne";
-        case Nothing2:return "throne2";
+        case Nothing2:return (_actor.mask_index==mskNone)?"":"throne2";
         case Last:return "chief";
         case CrownGuardian:return "crownguardian";
         case YVBoss:return "yv";
@@ -388,6 +388,7 @@ function scrHMBossGroupKind115(_actor) {
         case "GunGod":case "gungod":case "hm_gungod_landing":return "gungod";
         case "hm_yv_phase":return "yvphase";
     }
+    if(instance_is(_actor,CustomEnemy) && (_actor[$ "spr_idle"]??noone)==sprNothing2Idle) return "throne2";
     if(instance_is(_actor,Corpse)) {
         switch(_actor.sprite_index) {
             case sprOasisBossDead:return "bubbler";
@@ -481,11 +482,37 @@ function scrHMBossGroupPresentation115(_title,_back,_portrait,_front,_focus,_hei
     if(is_undefined(_group.entry)) {
         with(enemy) if(scrHMBossGroupKind115(id)==_kind) scrHMBossGroupRegister115(id);
         with(LilHunterFly) if(scrHMBossGroupKind115(id)==_kind) scrHMBossGroupRegister115(id);
-        _group.entry={title:_title,back:_back,portrait:_portrait,front:_front,focus:_focus,height:_height};
+        _group.entry={title:_title,back:_back,portrait:_portrait,front:_front,focus:_source,height:_height};
     }
     scrHMBossGroupTick115();
     return true;
 }
+function scrHMBossLiveFocus119(_group,_preferred) {
+    if(instance_exists(_preferred) && (_preferred[$ "hp"]??0)>0
+        && scrHMBossGroupKind115(_preferred)==_group.kind) return _preferred;
+    for(var _i=0;_i<array_length(_group.members);++_i) {
+        var _actor=_group.members[_i];
+        if(instance_exists(_actor) && (_actor[$ "hp"]??0)>0
+            && scrHMBossGroupKind115(_actor)==_group.kind) return _actor;
+    }
+    return noone;
+}
+
+function scrHMBossCameraFollow119(_intro) {
+    if(!(_intro[$ "hm_camera_follows119"]??false)) return;
+    var _actor=_intro[$ "hm_camera_actor119"]??noone;
+    if(!instance_exists(_actor) || (_actor[$ "hp"]??0)<=0) {
+        var _kind=_intro[$ "hm_boss_kind115"]??"";
+        var _group=scrHMBossGroups115()[$ _kind];
+        if(is_undefined(_group)) return;
+        _actor=scrHMBossLiveFocus119(_group,noone);
+        if(!instance_exists(_actor)) return;
+    }
+    _intro.hm_camera_actor119=_actor;
+    _intro.x=_actor.x;_intro.y=_actor.y;
+    _intro.hm_camera_target_x1116=_actor.x;_intro.hm_camera_target_y1116=_actor.y;
+}
+
 function scrHMBossGroupTick115() {
     if(!scrHMEnabled() || !instance_exists(GameCont) || !instance_exists(Player)) return;
     var _groups=scrHMBossGroups115(),_keys=variable_struct_get_names(_groups);
@@ -510,21 +537,19 @@ function scrHMBossGroupTick115() {
             if(_exit) _group.exit_done=true;else _group.entry_done=true;
             continue;
         }
-        var _focus=_request.focus;
-        if(!instance_exists(_focus) || (!_exit && (_focus[$ "hp"]??1)<=0)) {
-            _focus=noone;
-            for(var _m=0;_m<array_length(_group.members);++_m) {
-                var _actor=_group.members[_m];
-                if(instance_exists(_actor) && (_actor[$ "hp"]??0)>0) {_focus=_actor;break;}
-            }
-            if(!instance_exists(_focus)) _focus=instance_nearest(_group.x,_group.y,Floor);
-        }
+        var _focus=_exit?noone:scrHMBossLiveFocus119(_group,_request.focus);
+        if(!_exit && !instance_exists(_focus)) continue;
         if(instance_exists(HMWorld.hm_portrait_active)) continue;
         // A destroyed actor must not move the camera to its initial spawn
         // floor. A temporary point retains the last actual boss position.
         var _point=noone;
-        if(_exit || !_pan || !instance_exists(_focus)) {
-            _point=instance_create(_pan?_group.x:Player.x,_pan?_group.y:Player.y,CustomObject);
+        if(_exit || !_pan) {
+            var _xx=Player.x,_yy=Player.y;
+            if(_pan) {
+                _xx=_group[$ "death_x1116"]??_group.x;
+                _yy=_group[$ "death_y1116"]??_group.y;
+            }
+            _point=instance_create(_xx,_yy,CustomObject);
             _point.name="hm_camera_focus1116";_point.sprite_visible=false;
             _focus=_point;
         }
@@ -538,6 +563,8 @@ function scrHMBossGroupTick115() {
         if(instance_exists(_point)) instance_destroy(_point,false);
         if(!instance_exists(_intro)) continue;
         _intro.hm_boss_kind115=_group.kind;_intro.hm_boss_exit115=_exit;
+        _intro.hm_camera_follows119=_pan && !_exit;
+        _intro.hm_camera_actor119=_intro.hm_camera_follows119?_focus:noone;
         _intro.hm_camera_start1116=HMWorld.logic_serial;
         _intro.hm_camera_wall_start1117=get_timer();
         _intro.hm_camera_target_x1116=_intro.x;_intro.hm_camera_target_y1116=_intro.y;

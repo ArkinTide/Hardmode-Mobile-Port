@@ -4065,7 +4065,9 @@ _hml_ui.opt_bossintro = 0;
 ;
 }
 }
-GameCont.loops = 0;
+// Keep the real loop only for the native Big Dog spin ring.
+var _hml_dog_spin = hm_extra_native==ScrapBoss && _hml__type==ev_alarm && _hml__number==1;
+GameCont.loops = _hml_dog_spin ? _hml_loop : 0;
 ;
 // Crystal attack and appearance use the actor variant; the rest of the room stays in its real area.
 hm_arkintide_mod_gml_hm_extra_timer_restore();
@@ -4112,6 +4114,7 @@ exit;
 
 // Source arkintide.mod.gml:0; hm_extra_step (native content 1.1.0)
 function hm_arkintide_mod_gml_hm_extra_step() {
+if (hm_extra_native == HyperCrystal) scrHMCursedCrystalAura119();
 if (((hp <= 0) || (! hm_arkintide_mod_gml_hm_extra_ready()))) {
 {
 speed = (0) * timescale;

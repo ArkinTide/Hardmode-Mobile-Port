@@ -147,6 +147,7 @@ hard += 10;
 
 // Source areas/throne.area.gml:0; area_setup (native content 1.1.0)
 function hm_areas_throne_area_gml_area_setup() {
+HMWorld.hm_throne_anchor111=[10000,10000];
 scrHMSoundMusic(mus7b);
 goal = (480 + (64 * min((GameCont.loops * 2), 4)));
 background_set_colour(make_color_rgb(97, 29, 36));
@@ -189,6 +190,7 @@ GameCont.hm_second_started1104=false;
 
 // Source areas/throne.area.gml:0; area_start (native content 1.1.0)
 function hm_areas_throne_area_gml_area_start() {
+scrHMThroneSeed111();
 Player.x = 10016;
 Player.y = 10516;
 { var __hm_with1 = scrHMMatching(Floor, "nokill", 1), __hm_break3=false;

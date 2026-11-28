@@ -1,26 +1,23 @@
-# Building Hardmode 1.1.8 / build 22
+# Building Hardmode 1.1.9 / build 23
 
-Use the maintained project at `project/nuclearthronemobile.yyp` and
-`release_config.py`. Supply the compatible GameMaker toolchain, original
-game and Hardmode b24 resources, compatible native runners and private
-signing files separately. Keep the published 1.1.7 Android APK and its
-validation receipt available for checking signing and inherited platform
-resources.
+Use the maintained GameMaker project at `project/nuclearthronemobile.yyp`
+and the release settings in `release_config.py`. Supply a compatible
+GameMaker toolchain, the original game and Hardmode b24 resources, the native
+runners and your private signing files separately.
 
 ```powershell
-python -B build_checked1108.py
-python -B release1108_test_plan.py --run
-python -B freeze_source.py final --directory release1108
-python -B build_mobile1108.py
-python -B make_release1108_receipt.py
+pwsh -File build_local.ps1 -Target windows
+pwsh -File build_local.ps1 -Target android
+python -B package_mobile.py android
+python -B patch_android109.py
+pwsh -File assemble_android.ps1
+python -B validate_android.py
+pwsh -File build_local.ps1 -Target ios
+python -B package_mobile.py ios
 ```
 
-The host build records the project contents and compiled VM digest. The test
-driver uses isolated, muted Windows host runs. The delivery gate binds those
-results to the frozen project, Android APK and iOS IPA and inspects the new
-packaged game resources. The IPA uses a compatible native runner and requires
-re-signing. Host and package checks leave phone performance to device testing.
-
-The source-only GitHub release uses the verified 1.1.7 source commit as its
-base. A separate delivery gate binds the installer and mod files to the
-existing MEGA destination by full SHA-256 download readback.
+The Windows host verifies generation, boss behavior and save/resume at 30
+and 60 FPS through private, muted test runs. Android and iOS packages are
+verified against their freshly compiled game resources. The IPA uses a
+compatible retained runner and requires re-signing. Phone performance and
+playability require separate device testing.

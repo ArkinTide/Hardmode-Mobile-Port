@@ -1,3 +1,4 @@
+scrHMBossGroupDeath1116();
 instance_create(x, y, Nothing2Death)
 
 with (MusCont) alarm[1] = 1

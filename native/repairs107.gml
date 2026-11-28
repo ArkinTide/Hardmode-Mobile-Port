@@ -174,6 +174,7 @@ function scrHMPortalDestination107() {
 function scrHMAdvanceDestination107() {
 var _destination=self[$ "hm_destination107"]??-1;
     if(_destination<0) return false;
+    if(_destination==area_vault) hm_hq_return_loop119=-1;
     scrHMCrownDestination1103(_destination);
     lastarea=area;lastsubarea=subarea;area=_destination;
     subarea=self[$ "hm_destination_sub107"]??1;
@@ -196,6 +197,22 @@ function scrHMPrepareJunkyard107() {
         with(Barrel) if(place_meeting(x,y,other)) instance_destroy(id,false);
         with(ToxicBarrel) if(place_meeting(x,y,other)) instance_destroy(id,false);
         with(Car) if(place_meeting(x,y,other)) instance_destroy(id,false);
+    }
+}
+
+function scrHMJunkyardPropSite119(_x, _y) {
+    return collision_rectangle(_x-14, _y-12, _x+14, _y+12,
+        [enemy, Wall, Car, Barrel, ToxicBarrel], false, true) == noone;
+}
+
+function scrHMJunkyardEntryProps119() {
+    // The generation pass can add enemies and terrain after selecting props.
+    // Remove only disallowed overlaps before those instances can take damage.
+    if (GameCont.area != scrHMAreaResolve("junkyard") || GameCont.subarea < 4) return;
+    with (prop) {
+        if (object_index != Car && object_index != Barrel && object_index != ToxicBarrel) continue;
+        if (place_meeting(x, y, enemy) || place_meeting(x, y, Player) || place_meeting(x, y, Wall))
+            instance_destroy(id, false);
     }
 }
 

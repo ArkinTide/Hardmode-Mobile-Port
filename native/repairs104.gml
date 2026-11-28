@@ -169,7 +169,7 @@ function scrHMWallThemeTick() {
     if(_index>=array_length(_queue)) hm_wall_theme_queue=[];
 }
 
-function scrHMBossFreeze104() {
+function scrHMBossFreeze104(_focus=noone) {
     var _intro=noone;
     with(CustomObject) if(name=="bossintro") {_intro=id;break;}
     if(!instance_exists(_intro) || variable_instance_exists(_intro,"hm_portrait_records")) return;
@@ -184,10 +184,12 @@ function scrHMBossFreeze104() {
             if(!is_undefined(_value)) {_values[$ _key]=_value;self[$ _key]=-1;}
         }
         array_push(_records,{who:id,timers:_timers,values:_values,speed:speed,direction:direction,
-            anim:image_speed,clock_scale:timescale,anim_sprite:sprite_index,was_frozen:self[$ "frozen"]??false});
+            anim:image_speed,clock_scale:timescale,anim_sprite:sprite_index,was_frozen:self[$ "frozen"]??false,
+            frame119:image_index,cinematic_advanced119:false});
         speed=0;image_speed=0;frozen=true;hm_portrait_frozen=true;
     }
     _intro.hm_portrait_records=_records;HMWorld.hm_portrait_active=_intro;
+    _intro.hm_cinematic_focus119=_focus;
     // Explicitly retain the intro instance rather than relying on the
     // physical GML 'other' across the script/coroutine call boundary.
     with(Player) global.hm_camera_targets[index]=_intro;
@@ -205,6 +207,8 @@ function scrHMBossRestore104() {
             for(var _j=0;_j<array_length(_keys);++_j) self[$ _keys[_j]]=_record.values[$ _keys[_j]];
             speed=_record.speed*timescale/(_record[$ "clock_scale"]??timescale);direction=_record.direction;
             image_speed=_record.anim*scrHMClockAnimationRatio1117(_record[$ "anim_sprite"]??sprite_index,_record[$ "clock_scale"]??timescale,timescale);
+            if((_record[$ "cinematic_advanced119"]??false) && sprite_index==_record.anim_sprite
+                && sprite_index!=(self[$ "spr_idle"]??-1)) image_index=_record.frame119;
             frozen=_record.was_frozen;hm_portrait_frozen=false;
         }
     }
@@ -220,6 +224,7 @@ function scrHMBossRestore104() {
 
 function scrHMBossStep104() {
     var _advance=scrHMClockPresentationTicks1117();
+    scrHMBossCinematicAdvance119(_advance);
     repeat(_advance) {
     scrHMBossNativeStep1116();
     if(bosssplat<2) bosssplat=min(2,bosssplat+.4);
@@ -232,5 +237,66 @@ function scrHMBossStep104() {
         if(fadedark==1) scrHMSoundPlay(sndBossIntroOut);
         instance_destroy();return;
     }
+    }
+}
+
+function scrHMBossCinematicFocus119() {
+    var _direct = self[$ "hm_cinematic_focus119"] ?? noone;
+    var _kind = self[$ "hm_boss_kind115"] ?? "";
+    if (_kind == "") return _direct;
+    var _group = scrHMBossGroups115()[$ _kind];
+    if (is_undefined(_group)) return _direct;
+    if (self[$ "hm_boss_exit115"] ?? false) {
+        var _exit = _group.exit;
+        // Some bosses have a dedicated departure effect. Ordinary bosses use
+        // the exact CorpseActive created by their native Destroy event.
+        if (!is_undefined(_exit) && instance_exists(_exit.focus) && !instance_is(_exit.focus, Floor)) return _exit.focus;
+        var _body = _group[$ "hm_defeat_visual119"] ?? noone;
+        return instance_exists(_body) ? _body : _direct;
+    }
+    var _preferred = self[$ "hm_camera_actor119"] ?? _direct;
+    return scrHMBossLiveFocus119(_group, _preferred);
+}
+
+function scrHMBossCinematicAdvance119(_ticks) {
+    if (_ticks <= 0 || lockstep_stop || UberCont.paused) return;
+    var _actor = scrHMBossCinematicFocus119();
+    if (!instance_exists(_actor) || instance_is(_actor, Player)) return;
+    // Separate death effects and corpses already run their own animation.
+    // Leave those events in charge. Only advance a frozen actor's visual pose.
+    if (!(_actor[$ "hm_portrait_frozen"] ?? false)) return;
+    var _record = self[$ "hm_cinematic_record119"];
+    if (is_undefined(_record) || _record.who != _actor) {
+        _record = undefined;
+        var _records = hm_portrait_records;
+        for (var _i = 0; _i < array_length(_records); ++_i) {
+            if (_records[_i].who == _actor) {
+                _record = _records[_i];
+                break;
+            }
+        }
+        hm_cinematic_record119 = _record;
+    }
+    if (is_undefined(_record)) return;
+    var _exit = self[$ "hm_boss_exit115"] ?? false;
+    with (_actor) {
+        // Captain's portrait uses a separate draw counter; advancing his
+        // native Step would also release the combat gates and its alarms.
+        if (object_index == Last && (self[$ "hm_chief1102"] ?? false) && sprite_exists(drawspr)) {
+            var _draw_frames = sprite_get_number(drawspr);
+            if (_draw_frames > 1) {
+                var _next_draw = drawimg + 0.4 * _ticks;
+                drawimg = drawspr == sprLastWarpIn || _exit
+                    ? min(_next_draw, _draw_frames - 1) : _next_draw mod _draw_frames;
+            }
+            return;
+        }
+        if (_record.anim == 0 || sprite_index != _record.anim_sprite || image_number <= 1) return;
+        var _unit = sprite_get_speed_type(sprite_index) == spritespeed_framespersecond
+            ? 1 / 30 : 1 / max(0.001, _record.clock_scale);
+        var _next = image_index + _ticks * _record.anim * sprite_get_speed(sprite_index) * _unit;
+        image_index = _exit ? clamp(_next, 0, image_number - 1)
+            : ((_next mod image_number) + image_number) mod image_number;
+        _record.cinematic_advanced119 = true;
     }
 }

@@ -4457,7 +4457,7 @@ case 267: // maincode.mod.gml:1045
 scrHMTaskWithAbort(_hm);
 break;
 case 268: // maincode.mod.gml:1074
-scrHMBigDogShots105();
+// Native Big Dog Alarm 1 selects the projectile form.
 _hm.pc=266;
 break;
 case 269: // maincode.mod.gml:1054

@@ -69,6 +69,7 @@ function scrDrawSpiral() {
                 var n = 0
 				
                 with Player {
+                    if(scrHMThroneExitFalling116()) continue;
                     other.image_angle += n * 50
                     var spr_player = spr_hurt
                     draw_sprite_ext(spr_player, 1, fishx + n * 8, fishy + n * 6, (0.8 + (sin((other.image_angle / 200)) / 5)), (0.8 + (sin((other.image_angle / 200)) / 5)), ((-other.image_angle) * 2), c_white, 1)

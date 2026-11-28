@@ -40,7 +40,7 @@ function scrPlayerRaceChange(_race, _skin = -1) {
 	}
 	
     max_hp = 8
-    maxspeed = (4) * timescale
+    maxspeed = scrPlayerWalkBase119(_race) * timescale
     accuracy = 1
 	veinsthreshold = 4
 	cantoxic = true
@@ -78,8 +78,6 @@ function scrPlayerRaceChange(_race, _skin = -1) {
     if race == Race.Crystal max_hp = 10
     // Everything hurts
 	else if race == Race.Melting max_hp = 2
-	// Smart thoughts are always chasing him, but he is faster
-    else if race == Race.Plant maxspeed = (4.5) * timescale
 	// Steroids used to be a scientist
     else if race == Race.Steroids {
         if !scr_weapon_is_valid(bwep) {
@@ -97,7 +95,6 @@ function scrPlayerRaceChange(_race, _skin = -1) {
         spr_gosit = sprScrapBossWalk
         spr_sit = sprScrapBossSleep
         max_hp = 300
-        maxspeed = (2) * timescale
         spr_shadow = shd96
         mask_index = mskScrapBoss
 		scrPlayerGiveAmmo(id, Ammo.Bullets, 255)
@@ -107,7 +104,6 @@ function scrPlayerRaceChange(_race, _skin = -1) {
     }
 	// Postmortal
     else if race == Race.Skeleton {
-        maxspeed = (3) * timescale
         accuracy = 1.5
         max_hp = 4
     }
@@ -129,6 +125,11 @@ function scrPlayerRaceChange(_race, _skin = -1) {
 	if scrCrownCheck(Crown.Death) max_hp -= 1
 }
 
-
-
-
+function scrPlayerWalkBase119(_race) {
+    switch (_race) {
+        case Race.Plant: return 4.5;
+        case Race.BigDog: return 2;
+        case Race.Skeleton: return 3;
+    }
+    return 4;
+}

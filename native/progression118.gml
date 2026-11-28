@@ -103,7 +103,7 @@ function scrHMHQTankArrive118(_tank) {
         scrHMBossHealth1103();
         hm_hq_tank_unit_at118 = 240;
         hm_hq_tank_van_at118 = 1080;
-        scrHMBossGroupPresentation115("IDPD TANK", mskNone, sprBigPortrait, mskNone, id, view_height * 0.30);
+        scrHMBossGroupPresentation115("IDPD TANK", mskNone, sprBigPortrait, mskNone, id, scrHMHQTanksPortraitOffset119(view_height));
     }
 }
 
@@ -155,10 +155,43 @@ function scrHMHQUnitPortalOpen118() {
     return true;
 }
 
+function scrHMHQTanksPortraitOffset119(_h) {
+    // The HQ name splat extends 30 px below its origin. Leave it a safe edge.
+    return min(_h * 0.37, _h * 0.5 - 32);
+}
+
+function scrHMHQTanksPortraitLayout119(_x, _w, _h) {
+    // Match the visible character height of the Messenger at native scale.
+    var _reference = 1 + sprite_get_bbox_bottom(sprHMMessengerPortrait1103)
+        - sprite_get_bbox_top(sprHMMessengerPortrait1103);
+    var _title_y = _h * 0.4 + scrHMHQTanksPortraitOffset119(_h);
+    var _bottom = min(_h * 0.72, _title_y - 8);
+    var _height = min(_reference, max(1, _bottom - _h * 0.04));
+    var _scale = min(_height / 158, _w * 0.52 / 144);
+    return {left: _x - 72 * _scale, top: _bottom - 158 * _scale, scale: _scale};
+}
+
 function scrHMHQTanksPortraitDraw118(_x) {
-    // Use the identical Robot B frame used by character selection.
+    // Use the same Robot B frame and complete alpha bounds as character select.
     var _frame = scr_race_get_skin_subimage(Race.Robot, SkinLetter.B);
-    var _scale = min(view_height * 0.52 / 158, view_width * 0.54 / 144);
+    var _layout = scrHMHQTanksPortraitLayout119(_x, view_width, view_height);
     draw_sprite_part_ext(sprBigPortrait, _frame, 64, 42, 144, 158,
-        _x - 72 * _scale, view_height * 0.62 - 158 * _scale, _scale, _scale, c_white, 1);
+        _layout.left, _layout.top, _layout.scale, _layout.scale, c_white, 1);
+}
+
+function scrHMHQSideB119(_area, _sub) {
+    // HQ-4 exits custom area 206 into native HQ. Arena generation labels
+    // the initially requested subarea 3 as HQ-5.
+    return (_area == scrHMAreaResolve("HQ") && (_sub == 4 || _sub == 5))
+        || (_area == area_hq && (_sub == 3 || _sub == 5));
+}
+
+function scrHMHQMusicTrack119() {
+    if (scrHMHQSideB119(GameCont.area, GameCont.subarea)) return mus106b;
+    var _track = mus106;
+    with (Player) if (race == Race.Rogue) {
+        _track = mus106b;
+        break;
+    }
+    return _track;
 }

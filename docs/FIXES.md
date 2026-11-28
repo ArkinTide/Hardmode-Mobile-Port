@@ -1,17 +1,18 @@
-# Hardmode 1.1.8 更新明细
+# Hardmode 1.1.9 / build 23
 
-- 大鱼的中文名称用于首领立绘和血条。常规与额外 IDPD 坦克使用“IDPD坦克”。
-- 关底和额外小猎人使用相同的火焰与蓝色弹幕类型。
-- 触屏精确移动增加径向死区与渐进转向。移动辅助瞄准在目标有效时保留锁定，
-  没有目标时降低重复查询频率。自动降帧对重新探测高帧率采用更稳定的退避。
-- 同步局长从 Loop 1 起缩短技能结束后的等待时间，保留低血量加速。
-- 额外诅咒超级水晶保持独立的诅咒身份，召唤诅咒或闪电水晶，并与关底版共用
-  受地形约束的瞬移逻辑。两种超级水晶的影子对齐各自贴图底部。
-- 额外通信员复活后的血条留在头顶。关底版和它的复活形态继续使用屏幕上方血条。
-- 至高守护者、金星最终首领、通信员和 IDPD 坦克的血条分别为绿、黄、蓝、蓝。
-- 每 Loop 将普通水晶洞窟入口改道至诅咒洞窟的额外几率增加 5 个百分点。
-- 关卡生成后补刷的渡鸦与复活后的 Freak、IDPD Freak 不计入开门条件。
-- Loop 后警局生成 IDPD 坦克，并适当增大地图。
-- Loop 后 HQ3 的 IDPD 坦克首领从传送门出场，基础生命为 500。每 8 秒召唤普通
-  和精英 IDPD 的传送门，每 36 秒召唤警车传送门，每两次 Loop 增加一台坦克。
-  首领使用机器人 B 皮肤立绘和蓝色血条，拥有入退场演出。
+- HQ tank bosses use the Robot B portrait at the same relative scale as the
+  Messenger. The late HQ rooms use Side B and preserve it between rooms.
+- The Throne is placed on its authored centerline after generation. The
+  player draws once during the Throne II exit animation.
+- Cinematics follow the living boss, move to the next member of a group when
+  needed, and keep the final death camera on the death location. Boss sprites
+  and death animations advance during the presentation.
+- The Palace crown-vault route remains available in later Loops, and the
+  6-3 elevator works with or without its alternate route.
+- Scrapyards 3-4 and 3-5 avoid overlapping explosive props and place wall
+  traps only where there is wall backing.
+- Big Dog uses the desktop rotation pattern of six shot slots plus two per
+  Loop. The slots are evenly spaced and retain the native random gaps.
+- Freaks spawned by the Dog Guardian follow the original radiation-fueled
+  splitting behavior. Cursed Hyper Crystal uses its variant's aura and art.
+- Resuming a saved game restores player movement at the active frame rate.

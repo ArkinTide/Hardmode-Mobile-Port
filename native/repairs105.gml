@@ -109,17 +109,7 @@ function scrHMCarveFill105(_size) {
 }
 
 function scrHMBigDogShots105() {
-    var _boss=id;
-    with(EnemyBullet1) if(creator==_boss) {
-        var _source=id,_speed=speed,_direction=direction,_creator=creator,_team=team,_hitid=hitid;
-        var _shot=instance_create(x,y,LHBouncer);
-        with(_shot) {
-            bounce=true;hm_bigdog_bullet=true;rot=0;
-            sprite_index=sprEnemyBullet1;mask_index=mskEnemyBullet1;
-            creator=_creator;team=_team;speed=_speed;direction=_direction;hitid=_hitid;
-            image_angle=direction;image_blend=merge_color(image_blend,c_red,.2);
-            if(random(5)<1) instance_destroy();
-        }
-        with(_source) {instance_change(Wind,false);instance_destroy();}
-    }
+    bounce=true;hm_bigdog_bullet=true;rot=0;
+    sprite_index=sprEnemyBullet1;mask_index=mskEnemyBullet1;
+    damage=3;image_blend=merge_color(image_blend,c_red,.2);
 }

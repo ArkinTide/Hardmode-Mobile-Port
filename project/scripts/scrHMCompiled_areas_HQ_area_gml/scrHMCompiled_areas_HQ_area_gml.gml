@@ -160,19 +160,10 @@ subarea = 3;
 function hm_areas_HQ_area_gml_area_setup() {
 GameCont.hm_destination = "";
 ;
-scrHMSoundMusic(mus106);
+scrHMSoundMusic(scrHMHQMusicTrack119());
 ;
 scrHMSoundAmbient(amb106);
 ;
-{ var __hm_with1 = scrHMInstances(Player), __hm_break3=false;
-for (var __hm_index2=0; __hm_index2<array_length(__hm_with1); ++__hm_index2) {
-if(instance_exists(__hm_with1[__hm_index2])) with (__hm_with1[__hm_index2]) {
-if ((race == scrHMRaceResolve("rogue"))) {
-scrHMSoundMusic(mus106b);
-}
-}
-if(__hm_break3) break;
-}}
 { var __hm_with4 = scrHMInstances(GenCont), __hm_break6=false;
 for (var __hm_index5=0; __hm_index5<array_length(__hm_with4); ++__hm_index5) {
 if(instance_exists(__hm_with4[__hm_index5])) with (__hm_with4[__hm_index5]) {

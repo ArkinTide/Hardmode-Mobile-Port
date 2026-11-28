@@ -108,6 +108,16 @@ function scrHMCursedCrystalMove118(_angle,_distance,_effect) {
 }
 
 // Use the same authored rolls and attack state for the stage and extra boss.
+function scrHMCursedCrystalAura119() {
+    if (hp <= 0 || !scrHMCursedHyperCrystal118()) return;
+    var _depth = depth;
+    repeat (random(20)) with (instance_create(x + random_range(-32, 32), y + random_range(-32, 32), Curse)) {
+        if (random(3) < 1) depth = _depth - 1;
+        image_speed = choose(random_range(0.1, 1), 0.4, 0.4, 0.4, 0.4) * timescale;
+        if (random(10) < 1) sprite_index = sprCaveSparkle;
+    }
+}
+
 function scrHMCursedCrystalStep118() {
     if(hp<=0 || !scrHMCursedHyperCrystal118()) return;
     canfly=true;
@@ -237,6 +247,8 @@ function scrHMBossGroupDeath1116() {
     // Preserve that exact final position before the actor ID is invalidated.
     _group.x=x;_group.y=y;
     _group.death_x1116=x;_group.death_y1116=y;
+    _group.hm_defeat_visual119=noone;
+    return _group;
 }
 
 function scrHMBossNativeAttach1116(_intro,_index) {
