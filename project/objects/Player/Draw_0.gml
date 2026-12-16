@@ -102,7 +102,8 @@ if race == Race.Steroids && bwep != 0 && is_me {
         draw_sprite_ext(sprLaserSightPlayer, -1, x, y - 4, point_distance(x, y, lasx, lasy) / 2 + 2, 1, gunangle, c_white, 1)
     }
 
-    draw_sprite_ext(wep_sprt[bwep], 0, x + lengthdir_x(-bwkick, gunangle + (bwepangle * (1 - wkick / 20))), y - 4 + lengthdir_y(-bwkick, gunangle + (bwepangle * (1 - wkick / 20))), 1, -bwepright, gunangle + (bwepangle * (1 - wkick / 20)), c_white, 1)
+		var _off_kick121 = (scr_weapon_is_melee(bwep) && scrHMIGotGunzWeapon121(bwep)) ? bwkick : wkick
+    draw_sprite_ext(wep_sprt[bwep], 0, x + lengthdir_x(-bwkick, gunangle + (bwepangle * (1 - _off_kick121 / 20))), y - 4 + lengthdir_y(-bwkick, gunangle + (bwepangle * (1 - _off_kick121 / 20))), 1, -bwepright, gunangle + (bwepangle * (1 - _off_kick121 / 20)), c_white, 1)
 }
 
 //DRAW DA GUNZ

@@ -1,11 +1,9 @@
-# Hardmode 1.1.9 / build 23 安装
+# Installation
 
-从 [Hardmode MEGA 目录](https://mega.nz/folder/7TY3wZRB#PgQeCYQzxvrVGjfjX6YefA) 获取对应文件。
+[Download the release files and SHA-256 checksums from MEGA](https://mega.nz/folder/7TY3wZRB#PgQeCYQzxvrVGjfjX6YefA)
 
-- Android 安装包 `NuclearThrone.Hardmode-Android-1.1.9.apk`
-- iOS 安装包 `NuclearThrone.Hardmode-iOS-1.1.9.ipa`
-- NTT 模组包 `Hardmode-NTT-1.1.9.zip`
-- 校验文件 `SHA256SUMS-Hardmode-1.1.9.txt`
+- Android — NuclearThrone.Hardmode-Android-1.2.2.apk. The package ID and signing certificate match the supplied 1.2.0 build.
+- iOS — NuclearThrone.Hardmode-iOS-1.2.2.ipa. Sign with your own provisioning profile before installation.
+- NTT — Hardmode-NTT-1.2.2.zip. Extract the hardmode folder into mods and load it with Nuclear Throne Together. Desktop uses its own b25 settings.
 
-下载后核对 SHA-256。Android 安装包保留了原应用标识和升级签名。iOS 安装包需要
-重新签名。 NTT 模组需在兼容的 Nuclear Throne Together 版本中加载。
+Back up your saves before updating. Check the download against SHA256SUMS-Hardmode-1.2.2.txt.

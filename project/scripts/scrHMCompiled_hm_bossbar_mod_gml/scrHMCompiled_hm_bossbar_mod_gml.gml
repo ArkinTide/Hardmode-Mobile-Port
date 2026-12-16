@@ -20,6 +20,8 @@ if((self[$ "hm_extra_native"]??noone)==HyperCrystal)
     return scrHMCursedHyperCrystal118()?"CURSED HYPER CRYSTAL":"HYPER CRYSTAL";
 switch (hm_extra_kind) {
 case "bandit":
+
+case "snowbandit":
 return "BIG BANDIT";
 ;
 case "junglebandit":
@@ -345,7 +347,7 @@ function scrHMBossBarsTop1104() {
 if (((! hm_arkintide_mod_gml_hm_addon_enabled("bossbars")) || (! instance_exists(Player)))) {
 exit;
 }
-var _hml_row = 0;
+var _hml_row = variable_instance_get(HMWorld,"hm_native_top_rows122")??0;
 ;
 { var __hm_with1 = scrHMInstances(Nothing2), __hm_break3=false;
 for (var __hm_index2=0; __hm_index2<array_length(__hm_with1); ++__hm_index2) {

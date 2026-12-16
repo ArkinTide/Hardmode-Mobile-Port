@@ -447,7 +447,7 @@ _hml_pool = [ExploGuardian, DogGuardian, Sniper, DogGuardian, ExploGuardian, Exp
 break;
 ;
 }
-if(_hml__region==7 && GameCont.loops>=3) array_push(_hml_pool,CrownGuardian);
+if(_hml__region==7 && GameCont.loops>=1) array_push(_hml_pool,CrownGuardian);
 if ((((array_length(_hml_pool) > 0) && (random(2) < random(GameCont.loops))) && (collision_circle((x + 16), (y + 16), 12, Wall, false, true) == noone))) {
 {
 var _hml_allow = 1;
@@ -464,6 +464,9 @@ _hml_allow = 0;
 if (_hml_allow) {
 {
 var _hml_kind = _hml_pool[irandom((array_length(_hml_pool) - 1))];
+if ((_hml__region == 7) && (_hml_kind == CrownGuardian)
+    && !scrHMPalaceGuardianCandidate120(random(1)))
+    _hml_kind = _hml_pool[irandom((array_length(_hml_pool) - 2))];
 var _hml_actor = noone;
 ;
 if (((_hml__region == 5) && (_hml_kind == Bandit))) {
@@ -3590,11 +3593,15 @@ if(__hm_break3) break;
 function hm_arkintide_mod_gml_hm_extra_pool(_hml__area) {
 switch (_hml__area) {
 case 1:
-
+return ["bandit", "junglebandit", "snowbandit", "bubble", "hunter"];
+;
 case 219:
 
 case 203:
 return ["bandit", "junglebandit", "bubble", "hunter"];
+;
+case 201:
+return ["snowbandit"];
 ;
 case 218:
 return ["bubble", "mom", "crystal", "turtle", "rat"];
@@ -3616,7 +3623,7 @@ case 210:
 return ["crystal", "cursedcrystal", "junglebandit"];
 ;
 case 215:
-return ["hunter", "bandit", "tech", "rogue", "dog"];
+return ["hunter", "snowbandit", "tech", "rogue", "dog"];
 ;
 case 209:
 return ["junglebandit", "bird", "bandit", "bubble", "gator"];
@@ -3660,6 +3667,8 @@ switch (_hml__kind) {
 case "bandit":
 
 case "junglebandit":
+
+case "snowbandit":
 _hml_native = BanditBoss;
 ;
 break;
@@ -3848,6 +3857,10 @@ on_draw = scrHMContentRef1100("mod", "arkintide", "hm_extra_rat_draw");
 }
 if ((_hml__kind == "junglebandit")) {
 spr_dead = global.hm_module_vars[$ "mod:arkintide"].hm_extra_jungle_dead;
+}
+if ((_hml__kind == "snowbandit")) {
+spr_dead = scrHMSnowBigBanditSkin120(sprBanditBossDead);
+hitid = [scrHMSnowBigBanditSkin120(sprBanditBossIdle), "BIG BANDIT"];
 }
 if ((_hml__kind == "tech")) {
 {
@@ -4212,6 +4225,7 @@ sprite_index = _hml_sprite;
 
 // Source arkintide.mod.gml:0; hm_extra_skin (native content 1.1.0)
 function hm_arkintide_mod_gml_hm_extra_skin(_hml__sprite) {
+if (hm_extra_kind == "snowbandit") return scrHMSnowBigBanditSkin120(_hml__sprite);
 if ((hm_extra_kind == "junglebandit")) {
 {
 switch (_hml__sprite) {
@@ -4905,7 +4919,7 @@ corpse = 1;
 if (sprite_exists(spr_idle)) {
 sprite_index = spr_idle;
 }
-if (((_hml__kind == "bandit") || (_hml__kind == "junglebandit"))) {
+if ((((_hml__kind == "bandit") || (_hml__kind == "junglebandit")) || (_hml__kind == "snowbandit"))) {
 {
 spr_idle = sprBanditBossIdle;
 ;
@@ -5820,59 +5834,19 @@ return _hml_clear;
 
 // Source arkintide.mod.gml:0; hm_stage_bandit_tick (native content 1.1.0)
 function hm_arkintide_mod_gml_hm_stage_bandit_tick() {
-if ((((GameCont.area != scrHMAreaResolve(1)) || (GameCont.subarea != 3)) || (GameCont.loops < 1))) {
-exit;
-}
-{ var __hm_with1 = scrHMInstances(BanditBoss), __hm_break3=false;
-for (var __hm_index2=0; __hm_index2<array_length(__hm_with1); ++__hm_index2) {
-if(instance_exists(__hm_with1[__hm_index2])) with (__hm_with1[__hm_index2]) {
-{
-if ((!scrHMVariableExists(id, "hm_stage_bandit_rolled"))) {
-{
-hm_stage_bandit_rolled = 1;
-;
-hm_stage_jungle = (random(1) < 0.5);
-;
-if (hm_stage_jungle) {
-{
-hm_extra_kind = "junglebandit";
-;
-hitid = [global.hm_module_vars[$ "mod:arkintide"].hm_extra_jungle_idle, "BIG BANDIT"];
-;
-var _hml_drawer = instance_create(x, y, CustomObject);
-;
-{ var __hm_with4 = scrHMInstances(_hml_drawer), __hm_break6=false;
-for (var __hm_index5=0; __hm_index5<array_length(__hm_with4); ++__hm_index5) {
-if(instance_exists(__hm_with4[__hm_index5])) with (__hm_with4[__hm_index5]) {
-{
-var __hm_other7=scrHMOther(other);
-creator = __hm_other7;
-;
-name = "hm_stage_bandit_drawer";
-;
-sprite_visible = false;
-;
-depth = creator.depth;
-;
-on_step = scrHMContentRef1100("mod", "arkintide", "hm_stage_bandit_drawer_step");
-;
-on_draw = scrHMContentRef1100("mod", "arkintide", "hm_stage_bandit_draw");
-;
-}
-}
-if(__hm_break6) break;
-}}
-}
-}
-}
-}
-if (hm_stage_jungle) {
-image_alpha = 0;
-}
-}
-}
-if(__hm_break3) break;
-}}
+    if(GameCont.area!=scrHMAreaResolve(1) || GameCont.subarea!=3 || GameCont.loops<1
+        || (variable_instance_get(GameCont,"hm_extra_pending")??false)) return;
+    with(BanditBoss) {
+        if((self[$ "hm_stage_bandit_rolled"]??false) || variable_instance_exists(id,"hm_extra_native")) continue;
+        hm_stage_bandit_rolled=true;
+        hm_extra_kind=choose("bandit","snowbandit","junglebandit");
+        hm_stage_jungle=hm_extra_kind=="junglebandit";
+        hm_stage_variant122=hm_extra_kind!="bandit";
+        if(!hm_stage_variant122) continue;
+        // Use the real boss Draw event, even if the portrait camera freezes custom drawers.
+        spr_dead=hm_arkintide_mod_gml_hm_extra_skin(sprBanditBossDead);
+        hitid=[hm_arkintide_mod_gml_hm_extra_skin(sprBanditBossIdle),"BIG BANDIT"];
+    }
 }
 
 // Source arkintide.mod.gml:0; hm_stage_bandit_drawer_step (native content 1.1.0)

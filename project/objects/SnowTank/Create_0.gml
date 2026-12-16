@@ -1,3 +1,10 @@
+if (scrHMEnabled() && scrHMPoliceArea107(GameCont.area)) {
+    // The snow tank has not run the enemy Create event yet. Do not run Destroy.
+    instance_change(GoldSnowTank, false)
+    event_perform_object(GoldSnowTank, ev_create, 0)
+    exit
+}
+
 raddrop = 10
 max_hp = 50
 meleedamage = 0

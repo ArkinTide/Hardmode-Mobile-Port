@@ -182,6 +182,9 @@ GameCont.hm_throne_gate_wait = 90;
 GameCont.hm_throne_gate_frame = (- 1);
 ;
 GameCont.hm_followup_throne_bounds = [];
+variable_instance_set(GameCont,"hm_throne_platform120",undefined);
+variable_instance_set(GameCont,"hm_throne_two120",noone);
+variable_instance_set(GameCont,"hm_throne_exit_opened120",false);
 ;
 GameCont.hm_followup_throne_second_dead = 0;
 GameCont.hm_second_started1104=false;
@@ -200,7 +203,7 @@ if(instance_exists(__hm_with1[__hm_index2])) with (__hm_with1[__hm_index2]) {
 Player.x = x;
 Player.y = y;
 instance_create((x + 16), ((y - 1568) - (64 * min((GameCont.loops * 2), 4))), NothingInactive);
-instance_create((x + 16), (y - 1100), Carpet);
+with(instance_create((x + 16), (y - 1100), Carpet)) {depth=1;visible=true;image_alpha=1;}
 }
 }
 if(__hm_break3) break;

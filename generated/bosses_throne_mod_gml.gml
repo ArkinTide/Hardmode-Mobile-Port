@@ -255,7 +255,12 @@ case 11: // bosses/throne.mod.gml:175
 _hm.vars.__hm_repeat7--; _hm.pc=10;
 break;
 case 12: // bosses/throne.mod.gml:186
-_hm.wait_ticks=max(0,1); _hm.pc=11; return;
+_hm.vars.__hm_throne_radial_wait120=min(_hm.vars.__hm_throne_radial_spacing120,
+_hm.vars.__hm_throne_radial_duration120-_hm.vars.__hm_throne_radial_elapsed120);
+_hm.vars.__hm_throne_radial_wait120=min(_hm.vars.__hm_throne_radial_spacing120,
+_hm.vars.__hm_throne_radial_duration120-_hm.vars.__hm_throne_radial_elapsed120);
+_hm.vars.__hm_throne_radial_elapsed120+=_hm.vars.__hm_throne_radial_wait120;
+_hm.wait_ticks=max(0,_hm.vars.__hm_throne_radial_wait120); _hm.pc=11; return;
 break;
 case 13: // bosses/throne.mod.gml:177
 {
@@ -267,6 +272,9 @@ if(instance_exists(__hm_with8[__hm_index9])) with (__hm_with8[__hm_index9]) {
 scrHMMotionAdd((_hm.vars.i * (360 / 10)), 6);
 var __hm_other11=scrHMOther(other);
 team = __hm_other11.team;
+hm_throne_radial_owner120=__hm_other11.id;
+hm_throne_radial_team120=__hm_other11.team;
+hm_throne_radial_outside_since120=-1;
 }
 }
 if(__hm_break10) break;
@@ -280,7 +288,10 @@ case 10: // bosses/throne.mod.gml:175
 _hm.pc=(_hm.vars.__hm_repeat7>0)?13:9;
 break;
 case 14: // bosses/throne.mod.gml:175
-_hm.vars.__hm_repeat7=round((15 + (15 * GameCont.loops))); _hm.pc=10;
+_hm.vars.__hm_throne_radial_duration120=15+15*GameCont.loops;
+_hm.vars.__hm_throne_radial_spacing120=GameCont.loops>0?2:1;
+_hm.vars.__hm_throne_radial_elapsed120=0;
+_hm.vars.__hm_repeat7=ceil(_hm.vars.__hm_throne_radial_duration120/_hm.vars.__hm_throne_radial_spacing120); _hm.pc=10;
 break;
 case 15: // bosses/throne.mod.gml:174
 {

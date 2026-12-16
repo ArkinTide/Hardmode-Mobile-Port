@@ -18,6 +18,7 @@ for rate in (30,60):
         case('sewers',2,0,rate,65,'waterbank112',seed)
     case('junkyard',4,0,rate,160,'music112')
     case('cavesinv',3,0,rate,100,'cave112')
+case('palace',4,3,30,65,'b25sync120')
 # The pre-clock candidate's 46-case inherited regression is retained separately.
 # The final VM changes only the Windows startup clock/sleep margin; exercise
 # every new field report and the four measured regions on this exact VM.

@@ -1931,6 +1931,8 @@ case 81: // maincode.mod.gml:1762
 {
 if ((y > (portalfall + 4000))) {
 {
+variable_instance_set(GameCont,"hm_throne_exit_opened120",true);
+with(SpiralCont) if(self[$ "hm_throne_outro120"]??false) instance_destroy(id,false);
 { var __hm_with329 = scrHMInstances(instance_create(x, y, Portal)), __hm_break331=false;
 for (var __hm_index330=0; __hm_index330<array_length(__hm_with329); ++__hm_index330) {
 if(instance_exists(__hm_with329[__hm_index330])) with (__hm_with329[__hm_index330]) {
@@ -1945,8 +1947,7 @@ if(__hm_break331) break;
 }}
 spr_shadow_y = 0;
 fallenable = (- 1);
-
-;
+scrHMThroneFall107(false);
 sprite_angle = 0;
 scrHMSoundMusic(musCredits);
 }
@@ -2131,8 +2132,7 @@ if((self[$ "hm_throne_fall_tick116"]??-1)==HMWorld.logic_serial) {_hm.pc=79;brea
 hm_throne_fall_tick116=HMWorld.logic_serial;
 if (((! place_meeting(x, y, Floor)) and (distance_to_object(Portal) > 32))) {
 {
-
-;
+scrHMThroneFall107(true);
 sprite_angle += 15;
 gunangle += 15;
 y += 8;
@@ -2140,8 +2140,7 @@ spr_shadow_y = 10000;
 }
 } else {
 {
-
-;
+scrHMThroneFall107(false);
 sprite_angle = 0;
 spr_shadow_y = 0;
 }
@@ -2212,6 +2211,7 @@ if (((!scrHMVariableExists(id, "fallenable")) || (fallenable == (- 1)))) {
 fallenable = 1;
 portalfall = y;
 sprite_angle = 0;
+hm_throne_falling107=false;
 image_alpha = 1;
 scale = 1;
 }
@@ -2244,15 +2244,7 @@ break;
 case 103: // maincode.mod.gml:1628
 {
 ;
-{ var __hm_with377 = scrHMInstances(Floor), __hm_break379=false;
-for (var __hm_index378=0; __hm_index378<array_length(__hm_with377); ++__hm_index378) {
-if(instance_exists(__hm_with377[__hm_index378])) with (__hm_with377[__hm_index378]) {
-if ((distance_to_object(Player) > 300)) {
-instance_destroy();
-}
-}
-if(__hm_break379) break;
-}}
+
 { var __hm_with380 = scrHMInstances(Wall), __hm_break382=false;
 for (var __hm_index381=0; __hm_index381<array_length(__hm_with380); ++__hm_index381) {
 if(instance_exists(__hm_with380[__hm_index381])) with (__hm_with380[__hm_index381]) {
@@ -2263,13 +2255,7 @@ instance_destroy();
 }
 if(__hm_break382) break;
 }}
-{ var __hm_with383 = scrHMInstances(Carpet), __hm_break385=false;
-for (var __hm_index384=0; __hm_index384<array_length(__hm_with383); ++__hm_index384) {
-if(instance_exists(__hm_with383[__hm_index384])) with (__hm_with383[__hm_index384]) {
-instance_destroy();
-}
-if(__hm_break385) break;
-}}
+with(Carpet) {visible=true;image_alpha=1;depth=1;}
 if (instance_exists(id)) {
 {
 scrHMContentChange1100(Wind,false);
@@ -2285,7 +2271,7 @@ for (var __hm_index390=0; __hm_index390<array_length(__hm_with389); ++__hm_index
 if(instance_exists(__hm_with389[__hm_index390])) with (__hm_with389[__hm_index390]) {
 {
 noreloadplease = 1;
-depth = 10;
+depth = 12;
 }
 }
 if(__hm_break391) break;
@@ -4995,6 +4981,7 @@ gunangle = point_direction(x, y, target.x, target.y);
 spr_idle = sprBanditBossIdle;
 spr_walk = sprBanditBossWalk;
 spr_fire = sprBanditBossFire;
+scrHMApplyBanditArt122();
 _hm.vars.i2 = 0;
 { var __hm_with870 = scrHMMatching(CustomObject, "name", "bossintro"), __hm_break872=false;
 for (var __hm_index871=0; __hm_index871<array_length(__hm_with870); ++__hm_index871) {
@@ -5043,6 +5030,7 @@ alarm[4] = 5;
 spr_idle = sprBanditBossTell;
 spr_walk = sprBanditBossDash;
 spr_fire = sprBanditBossStop;
+scrHMApplyBanditArt122();
 }
 _hm.pc=332;
 break;
@@ -5053,7 +5041,7 @@ case 335: // maincode.mod.gml:548
 _hm.pc = (((UberCont.opt_bossintro == 1) || (scrHMModExists("mod", "options", "intropan") and (scrHMModGet("mod", "options", "intropan") == "1")))) ? 334 : 324;
 break;
 case 336: // maincode.mod.gml:544
-_hm.pc = ((GameCont.subarea < 3)) ? 326 : 335;
+_hm.pc = ((self[$ "hm_extra"]??false) || variable_instance_exists(id,"hm_extra_native") || object_index!=BanditBoss) ? 324 : ((GameCont.subarea<3)?326:335);
 break;
 case 337: // maincode.mod.gml:543
 scrHMTaskWithEnter(_hm,scrHMInstances(BanditBoss),336,323);

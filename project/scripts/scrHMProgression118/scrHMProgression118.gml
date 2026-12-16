@@ -1,16 +1,19 @@
 function scrHMCavesCurseChance118(_loops) {
-    return clamp(_loops * 0.05, 0, 1);
+    return clamp(_loops * 0.05, 0, .8);
 }
 
 function scrHMCavesEntrance118() {
     var _caves = scrHMAreaResolve("caves");
     if ((area != _caves && area != area_caves) || subarea != 1 || loops <= 0
         || lastarea == _caves || lastarea == area_caves || lastarea == area_vault
+        || lastarea==scrHMAreaResolve("cavesinv") || lastarea==area_cursed_caves || !instance_exists(Player)
         || (self[$ "hm_debug_pending"] ?? false) || (self[$ "hm_caves_waypoint118"] ?? -1) == waypoints) return;
 
     hm_caves_waypoint118 = waypoints;
     var _chance = scrHMCavesCurseChance118(loops);
-    if (_chance >= 1 || rng_float(RNGStates.Generation, 1) < _chance)
+    var _forced=false;
+    with(Player) if(curse || bcurse) {_forced=true;break;}
+    if (_forced || rng_float(RNGStates.Generation, 1) < _chance)
         area = scrHMAreaResolve("cavesinv");
 }
 
@@ -62,8 +65,8 @@ function scrHMHQPopulateTanks118() {
     if (!scrHMEnabled() || !instance_exists(Player) || (variable_instance_get(GameCont, "hm_hq_tank_waypoint118") ?? -1) == GameCont.waypoints) return;
     GameCont.hm_hq_tank_waypoint118 = GameCont.waypoints;
     var _boss = GameCont.subarea == 3;
-    if (!_boss && GameCont.loops <= 0) return;
-    var _count = _boss ? scrHMLoopBossCount110() : 1;
+    if (!_boss) return;
+    var _count = scrHMLoopBossCount110();
     var _sites = scrHMHQSpawnPositions118(_count);
     if (array_length(_sites) == 0) return;
 
@@ -194,4 +197,7 @@ function scrHMHQMusicTrack119() {
         break;
     }
     return _track;
+}
+function scrHMPalaceGuardianCandidate120(_roll) {
+    return _roll < .3;
 }

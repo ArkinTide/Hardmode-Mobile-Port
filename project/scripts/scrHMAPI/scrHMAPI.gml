@@ -290,6 +290,7 @@ function scrHMWeaponResolve(_weapon) {
 function scrHMWeaponList(_list,_minimum,_maximum) {
     _maximum=max(_minimum,_maximum);
     for(var _i=1;_i<=maxwep;++_i) {
+        if(!scrHMIGotGunzEnabled121() && scrHMIGotGunzWeapon121(_i)) continue;
         var _area=scr_weapon_get_area(_i);
         if(_area>=_minimum&&_area<=_maximum) ds_list_add(_list,_i);
     }

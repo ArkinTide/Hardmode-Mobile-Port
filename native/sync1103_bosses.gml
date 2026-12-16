@@ -308,3 +308,49 @@ function scrHMMessengerNativeCorpse115(_owner) {
     specialrevive="rogue";
     scrHMMessengerAutoCorpse115(_owner);
 }
+
+
+function scrHMSnowBigBanditLoad120() {
+    var _module=global.hm_module_vars[$ "mod:arkintide"];
+    _module.hm_snow_big_bandit_sprites=[sprSnowBigBanditIdle,sprSnowBigBanditWalk,
+        sprSnowBigBanditFire,sprSnowBigBanditTell,sprSnowBigBanditDash,sprSnowBigBanditStop,
+        sprSnowBigBanditHurt,sprSnowBigBanditDead];
+}
+
+function scrHMSnowBigBanditSkin120(_sprite) {
+    var _sprites=global.hm_module_vars[$ "mod:arkintide"].hm_snow_big_bandit_sprites;
+    switch(_sprite) {
+        case sprBanditBossIdle:return _sprites[0];
+        case sprBanditBossWalk:return _sprites[1];
+        case sprBanditBossFire:return _sprites[2];
+        case sprBanditBossTell:return _sprites[3];
+        case sprBanditBossDash:return _sprites[4];
+        case sprBanditBossStop:return _sprites[5];
+        case sprBanditBossHurt:return _sprites[6];
+        case sprBanditBossDead:return _sprites[7];
+    }
+    return _sprite;
+}
+
+function scrHMThroneRadialCleanup120() {
+    if(!instance_exists(GameCont) || GameCont.area!=scrHMAreaResolve("throne")) return;
+    var _floor=variable_instance_get(GameCont,"hm_followup_throne_bounds")??[];
+    if(array_length(_floor)!=4 || !instance_exists(HMWorld)) return;
+    var _camera=view_camera[0];
+    var _left=_floor[0]-camera_get_view_width(_camera)*.5-64;
+    var _right=_floor[2]+camera_get_view_width(_camera)*.5+64;
+    var _top=_floor[1]-camera_get_view_height(_camera)*.5-64;
+    var _bottom=_floor[3]+camera_get_view_height(_camera)*.5+64;
+    with(GuardianBullet) if(variable_instance_exists(id,"hm_throne_radial_owner120")) {
+        var _owner=hm_throne_radial_owner120;
+        var _far=!instance_exists(_owner) || abs(x-_owner.x)>160 || abs(y-_owner.y)>160;
+        var _leaving=(x<_left && hspeed<=0.0001) || (x>_right && hspeed>=-0.0001)
+            || (y<_top && vspeed<=0.0001) || (y>_bottom && vspeed>=-0.0001);
+        var _safe=team==hm_throne_radial_team120 && !(self[$ "deflected"]??false) && _far && _leaving;
+        if(!_safe) hm_throne_radial_outside_since120=-1;
+        else if(hm_throne_radial_outside_since120<0)
+            hm_throne_radial_outside_since120=HMWorld.logic_serial;
+        else if(HMWorld.logic_serial-hm_throne_radial_outside_since120>=90)
+            instance_destroy(id,false);
+    }
+}

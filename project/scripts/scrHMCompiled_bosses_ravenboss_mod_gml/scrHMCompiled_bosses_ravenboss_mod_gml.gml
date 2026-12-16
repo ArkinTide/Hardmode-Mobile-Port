@@ -231,7 +231,7 @@ name = "BIG BIRD";
 if ((scrHMVariableExists(GameCont, "hm_extra_pending") && GameCont.hm_extra_pending)) {
 hm_maxhealth_init = false;
 }
-scrHMMaxHealthWrite(id, 150, "=");
+scrHMMaxHealthWrite(id, 110, "=");
 ;
 friction = (0.4) * (timescale * timescale);
 hp = max_hp;

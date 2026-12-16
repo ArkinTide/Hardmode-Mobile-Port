@@ -1,3 +1,9 @@
+if(scrHMEnabled()) {
+    GameCont.hm_extra_rolled122=-1;
+    GameCont.hm_extra_arrived122=0;
+    GameCont.hm_solo_guardian122=noone;
+    GameCont.hm_gate_sent122=false;
+}
 random_set_seed(global.rng_state[RNGStates.Generation])
 instance_create(0, 0, TopCont)
 wave = 0

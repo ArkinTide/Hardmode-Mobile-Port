@@ -308,3 +308,65 @@ function scrHMMessengerNativeCorpse115(_owner) {
     specialrevive="rogue";
     scrHMMessengerAutoCorpse115(_owner);
 }
+
+
+function scrHMSnowBigBanditLoad120() {
+    var _module=global.hm_module_vars[$ "mod:arkintide"];
+    _module.hm_snow_big_bandit_sprites=[sprSnowBigBanditIdle,sprSnowBigBanditWalk,
+        sprSnowBigBanditFire,sprSnowBigBanditTell,sprSnowBigBanditDash,sprSnowBigBanditStop,
+        sprSnowBigBanditHurt,sprSnowBigBanditDead];
+}
+
+function scrHMSnowBigBanditSkin120(_sprite) {
+    var _sprites=global.hm_module_vars[$ "mod:arkintide"].hm_snow_big_bandit_sprites;
+    var _index;
+    switch(_sprite) {
+        case sprBanditBossIdle:_index=0;break;
+        case sprBanditBossWalk:_index=1;break;
+        case sprBanditBossFire:_index=2;break;
+        case sprBanditBossTell:_index=3;break;
+        case sprBanditBossDash:_index=4;break;
+        case sprBanditBossStop:_index=5;break;
+        case sprBanditBossHurt:_index=6;break;
+        case sprBanditBossDead:_index=7;break;
+        default:return _sprite;
+    }
+    return sprite_exists(_sprites[_index])?_sprites[_index]:_sprite;
+}
+
+function scrHMThroneRadialCleanup120() {
+    if(!instance_exists(GameCont) || GameCont.area!=scrHMAreaResolve("throne")) return;
+    var _floor=variable_instance_get(GameCont,"hm_followup_throne_bounds")??[];
+    if(array_length(_floor)!=4 || !instance_exists(HMWorld)) return;
+    var _camera=view_camera[0];
+    var _left=_floor[0]-camera_get_view_width(_camera)*.5-64;
+    var _right=_floor[2]+camera_get_view_width(_camera)*.5+64;
+    var _top=_floor[1]-camera_get_view_height(_camera)*.5-64;
+    var _bottom=_floor[3]+camera_get_view_height(_camera)*.5+64;
+    with(GuardianBullet) if(variable_instance_exists(id,"hm_throne_radial_owner120")) {
+        var _owner=hm_throne_radial_owner120;
+        var _far=!instance_exists(_owner) || abs(x-_owner.x)>160 || abs(y-_owner.y)>160;
+        var _leaving=(x<_left && hspeed<=0.0001) || (x>_right && hspeed>=-0.0001)
+            || (y<_top && vspeed<=0.0001) || (y>_bottom && vspeed>=-0.0001);
+        var _safe=team==hm_throne_radial_team120 && !(self[$ "deflected"]??false) && _far && _leaving;
+        if(!_safe) hm_throne_radial_outside_since120=-1;
+        else if(hm_throne_radial_outside_since120<0)
+            hm_throne_radial_outside_since120=HMWorld.logic_serial;
+        else if(HMWorld.logic_serial-hm_throne_radial_outside_since120>=90)
+            instance_destroy(id,false);
+    }
+}
+
+function scrHMApplyBanditArt122() {
+    if(!scrHMEnabled()) return;
+    var _kind=self[$ "hm_extra_kind"]??"";
+    if(_kind!="snowbandit" && _kind!="junglebandit") return;
+    spr_idle=hm_arkintide_mod_gml_hm_extra_skin(spr_idle);
+    spr_walk=hm_arkintide_mod_gml_hm_extra_skin(spr_walk);
+    spr_hurt=hm_arkintide_mod_gml_hm_extra_skin(spr_hurt);
+    spr_fire=hm_arkintide_mod_gml_hm_extra_skin(spr_fire);
+    spr_dead=self[$ "hm_extra_corpse_sprite"]??hm_arkintide_mod_gml_hm_extra_skin(spr_dead);
+    sprite_index=hm_arkintide_mod_gml_hm_extra_skin(sprite_index);
+    if(_kind=="snowbandit" && !array_contains(global.hm_module_vars[$ "mod:arkintide"].hm_snow_big_bandit_sprites,sprite_index)
+        && sprite_index!=spr_dead) sprite_index=spr_idle;
+}

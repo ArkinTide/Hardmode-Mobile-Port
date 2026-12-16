@@ -499,7 +499,7 @@ instance_create((x + 16), (y + 16), PortalClear);
 ;
 repeat (hm_arkintide_mod_gml_hm_boss_count()) scrHMModCall("mod", "gatorboss", "gatorboss_create", (x + 16), (y + 16));
 ;
-repeat ((5 * (GameCont.loops + 1))) instance_create((x + 16), (y + 16), Gator);
+scrHMSewerRetinue122(x+16,y+16,5*(GameCont.loops+1));
 }
 }
 if(__hm_break71) break;
@@ -663,7 +663,7 @@ instance_create((x + 16), (y + 16), Gator);
 }
 }
 if ((random(32) < 1)) {
-instance_create((x + 16), (y + 16), Ratking);
+instance_create(x+16,y+16,scrHMSewerKind122(Ratking));
 }
 instance_create((x + 16), (y + 16), Rat);
 ;
@@ -673,7 +673,7 @@ instance_create((x + 16), (y + 16), ToxicBarrel);
 if ((random(24) < 1)) {
 {
 if ((GameCont.loops > 0)) {
-instance_create((x + 16), (y + 16), SuperFireBaller);
+instance_create(x+16,y+16,scrHMSewerKind122(SuperFireBaller));
 } else {
 instance_create((x + 16), (y + 16), FireBaller);
 }
@@ -704,3 +704,20 @@ return hm_arkintide_mod_gml_hm_mapdata("sewers", _hml_lx, _hml_ly, _hml_lp, _hml
 ;
 }
 
+
+function scrHMSewerRetinue122(_x,_y,_count) {
+    var _sites=[],_seen={};
+    if(GameCont.loops>=3) with(Floor) {
+        var _px=x+16,_py=y+16,_d=sqr(_px-_x)+sqr(_py-_y);
+        if(_d<1024 || _d>25600 || !hm_arkintide_mod_gml_hm_throne_clear(_px,_py,mskBandit)
+            || collision_circle(_px,_py,12,enemy,false,true)!=noone) continue;
+        var _key=string(_px)+":"+string(_py);
+        if(_seen[$ _key]??false) continue;
+        _seen[$ _key]=true;array_push(_sites,[_px,_py]);
+    }
+    if(!array_length(_sites)) array_push(_sites,[_x,_y]);
+    for(var _i=0;_i<_count;++_i) {
+        var _site=_sites[_i mod array_length(_sites)];
+        instance_create(_site[0],_site[1],Gator);
+    }
+}

@@ -10,6 +10,7 @@ function hm_bosses_bossintros_mod_gml___load() {
 
 // Source bosses/bossintros.mod.gml:0; boss_trigger (native content 1.1.0)
 function hm_bosses_bossintros_mod_gml_boss_trigger() {
+if(instance_exists(argument4) && (argument4[$ "name"]??"")=="guardianboss") return;
 if(scrHMExtraPresentation1104(argument4)) return;
 if(scrHMMessengerSkipPresentation1103(argument4)) return;
 if(scrHMBossGroupPresentation115(argument0,argument1,argument2,argument3,argument4,argument5)) return;

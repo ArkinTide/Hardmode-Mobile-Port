@@ -13,3 +13,4 @@ damage = 26
 knockback_speed = 9 * timescale
 
 spr_fade = sprHeavySlugHit
+if(scrHMEnabled()) {sprite_index=sprPopoSlug;spr_fade=sprIDPDBulletHit;}

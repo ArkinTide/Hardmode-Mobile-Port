@@ -41,7 +41,8 @@ sleep(20 + size * 15)
 
 // Also cover enemies killed during their creation frame or before GameCont's step.
 scrHMRadiationSync(scrHMRadiationBelowMaximum());
-scrRadDrop(x, y, raddrop + scrPlayerCountRace(Race.Melting))
+var _bonus = object_index==RadMaggot && hp<=0 ? scrHMThroneMaggotRadiation120() : 0;
+scrRadDrop(x, y, raddrop + _bonus + scrPlayerCountRace(Race.Melting))
 
 if hp > 0 exit
 

@@ -5,16 +5,21 @@ function scrHMBossBarsOverlay1104() {
     if(instance_exists(HMWorld.hm_portrait_active)) return;
     var _font=draw_get_font(),_color=draw_get_color(),_alpha=draw_get_alpha();
     var _ha=draw_get_halign(),_va=draw_get_valign();
+    HMWorld.hm_native_top_rows122=0;
     scrHMBossBarsLocal1104();
     scrHMBossBarsTop1104();
     draw_set_font(_font);draw_set_color(_color);draw_set_alpha(_alpha);
     draw_set_halign(_ha);draw_set_valign(_va);
 }
 
+function scrHMHighStageBar122() {
+    return max_hp>1000 && !(self[$ "hm_extra"]??false)
+        && !(self[$ "hm_messenger_extra118"]??false) && hm_arkintide_mod_gml_hm_stage_boss_actor();
+}
 function scrHMBossTop1104() {
     if(scrHMExtraMessengerBar118()) return false;
     return (self[$ "hm_hq_tank_boss118"]??false) || name=="guardianboss"
-        || hm_arkintide_mod_gml_hm_bossbar_top();
+        || hm_arkintide_mod_gml_hm_bossbar_top() || scrHMHighStageBar122();
 }
 
 function scrHMExtraMessengerBar118() {
@@ -35,6 +40,12 @@ function scrHMBossBarColor118() {
 }
 
 function scrHMBossWorldBar1104(_x,_y,_width,_title,_color,_hp,_maximum) {
+    if(object_index!=CustomEnemy && object_index!=BigGenerator && scrHMHighStageBar122()) {
+        var _row=HMWorld.hm_native_top_rows122;
+        HMWorld.hm_native_top_rows122=_row+1;
+        hm_hm_bossbar_mod_gml_hm_bossbar(view_width*.5,20+26*_row,160,_title,_color,_hp,_maximum);
+        return;
+    }
     hm_hm_bossbar_mod_gml_hm_bossbar(_x-view_xview,_y-view_yview,_width,_title,_color,_hp,_maximum);
 }
 

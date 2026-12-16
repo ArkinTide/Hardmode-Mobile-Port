@@ -2,7 +2,7 @@
 // replacement constructor, native alarms and native skill choices all run.
 // No fixture writes an attack alarm, ammo, attacktype or combat sprite.
 function scrHMGameplayChief1117() {
-    if(mode!="chief117full" && mode!="chief117half") return;
+    if(mode!="chief117full" && mode!="chief117half" && mode!="chief122hq") return;
     if(ticks<20) return;
     if(!(self[$ "chief117_initialized"]??false)) {
         chief117_initialized=true;
@@ -12,7 +12,11 @@ function scrHMGameplayChief1117() {
         scrHMModSet("mod","options","bossportraits","0");
         UberCont.opt_bossintro=0;GameCont.hm_chief_seen=true;
         chief117_ratio=mode=="chief117half"?.5:1;
-        chief117_actor=scrHMChiefCreate1102(player.x+110,player.y);
+        if(mode=="chief122hq") {
+            with(LastIntro) instance_destroy(id,false);
+            with(LastCutscene) instance_destroy(id,false);
+            chief117_actor=instance_create(player.x+110,player.y,Last);
+        } else chief117_actor=scrHMChiefCreate1102(player.x+110,player.y);
         chief117_actor.hp=chief117_actor.max_hp*chief117_ratio;
         chief117_target=[player.x,player.y];
         chief117_samples=[];chief117_actions=[];
@@ -29,7 +33,7 @@ function scrHMGameplayChief1117() {
     player.speed=0;player.hp=player.max_hp;
     var _actor=chief117_actor;
     _actor.hp=_actor.max_hp*chief117_ratio;
-    if(!_actor.hm_chief_combat1115 || (_actor[$ "hm_portrait_frozen"]??false)) return;
+    if(!(_actor[$ "hm_chief_combat1115"]??false) || (_actor[$ "hm_portrait_frozen"]??false)) return;
     if(chief117_combat_at<0) chief117_combat_at=ticks;
     var _idle=_actor.drawspr==sprLastIdle;
     if(!chief117_active && !_idle) {
@@ -48,10 +52,10 @@ function scrHMGameplayChief1117() {
             chief117_rest=undefined;
         }
     }
-    if(chief117_active && _idle && _actor.alarm[1]>0) {
+    if(chief117_active && _idle && ((_actor[$ "hm_chief_clock122"]??false)?_actor.hm_chief_timers122[1]:_actor.alarm[1])>0) {
         chief117_active=false;
         chief117_rest={previous_action:chief117_action,start_logic:ticks,start_physical:age,
-            start_clock:current_frame,observed_alarm:_actor.alarm[1],health:_actor.hp/_actor.max_hp};
+            start_clock:current_frame,observed_alarm:((_actor[$ "hm_chief_clock122"]??false)?_actor.hm_chief_timers122[1]:_actor.alarm[1]),health:_actor.hp/_actor.max_hp};
     }
     if(ticks>=goal_ticks-5 && !chief117_complete) {
         chief117_complete=true;

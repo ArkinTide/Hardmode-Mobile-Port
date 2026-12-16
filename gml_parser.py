@@ -227,6 +227,13 @@ class Parser:
 
 
 def definitions(text, source):
+    # A commented #define is ordinary comment text, not a module boundary.
+    # Blank comments without changing offsets so source diagnostics stay exact.
+    visible = list(text)
+    for token in re.finditer(r'//[^\n]*|/\*[\s\S]*?\*/|"[^"]*"|\'[^\']*\'|`[^`]*`', text):
+        if token.group().startswith(("//", "/*")):
+            visible[token.start():token.end()] = ["\n" if c == "\n" else " " for c in token.group()]
+    text = "".join(visible)
     pattern = re.compile(r"^\s*#define\s+(\w+)(?:[ \t]*\(([^\r\n]*)\))?[^\S\r\n]*", re.M)
     headers = list(pattern.finditer(text))
     parts = [("__load", [], 0, headers[0].start() if headers else len(text))]

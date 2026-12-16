@@ -1,18 +1,14 @@
-# Hardmode 1.1.9 / build 23
+# Gameplay changes in 1.2.2
 
-- HQ tank bosses use the Robot B portrait at the same relative scale as the
-  Messenger. The late HQ rooms use Side B and preserve it between rooms.
-- The Throne is placed on its authored centerline after generation. The
-  player draws once during the Throne II exit animation.
-- Cinematics follow the living boss, move to the next member of a group when
-  needed, and keep the final death camera on the death location. Boss sprites
-  and death animations advance during the presentation.
-- The Palace crown-vault route remains available in later Loops, and the
-  6-3 elevator works with or without its alternate route.
-- Scrapyards 3-4 and 3-5 avoid overlapping explosive props and place wall
-  traps only where there is wall backing.
-- Big Dog uses the desktop rotation pattern of six shot slots plus two per
-  Loop. The slots are evenly spaced and retain the native random gaps.
-- Freaks spawned by the Dog Guardian follow the original radiation-fueled
-  splitting behavior. Cursed Hyper Crystal uses its variant's aura and art.
-- Resuming a saved game restores player movement at the active frame rate.
+Build 27 adds Simplified Chinese names and tips for all 68 IGOTGUNZ weapons, 13 damage labels, the settings switch and the custom group. English labels and persistent weapon IDs stay unchanged.
+
+In Hard mode, stage boss replacements begin at H2. Reflected shots can hit DA GUN GOD. Golden tanks use blue IDPD shots and an IDPD death explosion, and their attacks spare IDPD units.
+
+On mobile, the Loop 1+ Captain uses the replacement encounter's attack schedule. The HQ entrance and exit remain in place. Extra bosses gain 5% of base HP per Loop. All three Big Bandit variants aim at the player for each shot. Activated guardian pillars keep their state off screen. The throne carpet stays visible. Walking off the platform after Throne II now follows the 1.1.9 exit check while the extended floor remains.
+
+Mobile includes 68 IGOTGUNZ weapons. Test the saved gold weapon by switching the mod off, restarting, checking for the Golden Revolver, and switching it back on. Verify the original loadout separately for each character. Desktop uses the b24 platform exit check and keeps its NTT-specific chat and menu integrations.
+
+The Loop 1+ Captain uses the b25 attack clock for HQ and replacement encounters. The three stage Big Bandit variants share equal odds at 1-3 from Loop 1. Snow art uses eight native strips and a centered death animation. Defeating Titank releases the stage 5-3 exit. HQ tanks use their police skin and original rocket movement. The eight IGOTGUNZ melee swings and both lightning callbacks use the mobile engine. The NTT debug chat and GRILLSKILLS desktop interface are not part of this mobile release.
+
+
+The mobile population pass now distinguishes real stage Bandits from converted extra actors. Repeated draws use one body sprite through attack and recovery. The 0-0 and 7-5 routes, Crown Vault and HQ-5 exclude random extra bosses. The 7-5 police wave remains independent. This update also covers caster limits, minigunner spacing, HQ tank rolls, the mansion pool, Greater Guardian exclusivity, the two Hyper weapon effects and stage boss health bars over 1,000 HP. See [the area-by-area review](B25-REVIEW.zh-CN.md).

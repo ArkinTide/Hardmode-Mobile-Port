@@ -2520,6 +2520,1014 @@
       "name": "sdl2license.txt",
       "resourceType": "GMIncludedFile",
       "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "sprSnowBigBanditDash.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/resources/Enemies/SnowBigBandit",
+      "name": "sprSnowBigBanditDash.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "sprSnowBigBanditDead.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/resources/Enemies/SnowBigBandit",
+      "name": "sprSnowBigBanditDead.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "sprSnowBigBanditFire.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/resources/Enemies/SnowBigBandit",
+      "name": "sprSnowBigBanditFire.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "sprSnowBigBanditHurt.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/resources/Enemies/SnowBigBandit",
+      "name": "sprSnowBigBanditHurt.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "sprSnowBigBanditIdle.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/resources/Enemies/SnowBigBandit",
+      "name": "sprSnowBigBanditIdle.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "sprSnowBigBanditStop.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/resources/Enemies/SnowBigBandit",
+      "name": "sprSnowBigBanditStop.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "sprSnowBigBanditTell.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/resources/Enemies/SnowBigBandit",
+      "name": "sprSnowBigBanditTell.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "sprSnowBigBanditWalk.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/resources/Enemies/SnowBigBandit",
+      "name": "sprSnowBigBanditWalk.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "assault cracker.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "assault cracker.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "assaultflakcannon.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "assaultflakcannon.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "auto cracker.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "auto cracker.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "axe.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "axe.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "beamgun.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "beamgun.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "bladegun.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "bladegun.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "bladegunslash.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "bladegunslash.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "blaster.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "blaster.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "blastermachinegun.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "blastermachinegun.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "blasterrifle.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "blasterrifle.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "blastershotgun.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "blastershotgun.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "bloodbazooka.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "bloodbazooka.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "bloodspewer.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "bloodspewer.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "bomb.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "bomb.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "bombblink.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "bombblink.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "bomblauncher.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "bomblauncher.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "bouncercracker.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "bouncercracker.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "breaker.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "breaker.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "breakershot.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "breakershot.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "cracker.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "cracker.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "crackerbullet.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "crackerbullet.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "crackerbulletbouncer.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "crackerbulletbouncer.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "deleter.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "deleter.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "deltabazooka.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "deltabazooka.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "deltabullet.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "deltabullet.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "deltabullethit.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "deltabullethit.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "deltaexplosion.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "deltaexplosion.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "deltaguns.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "deltaguns.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "deltaplasma.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "deltaplasma.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "deltaplasmagun.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "deltaplasmagun.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "deltaplasmaimpact.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "deltaplasmaimpact.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "deltaplasmatrail.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "deltaplasmatrail.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "deltarifle.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "deltarifle.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "deltarocket.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "deltarocket.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "deltarocketflame.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "deltarocketflame.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "deltaslug.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "deltaslug.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "deltaslugdisappear.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "deltaslugdisappear.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "deltaslugger.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "deltaslugger.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "deltaslughit.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "deltaslughit.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "deltasmoke.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "deltasmoke.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "deltasplinter.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "deltasplinter.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "deltasplintergun.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "deltasplintergun.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "digger.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "digger.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "diggermachinegun.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "diggermachinegun.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "diggermachinegunthx.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "diggermachinegunthx.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "diggerpistol.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "diggerpistol.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "diggerpistolthx.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "diggerpistolthx.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "diggerrifle.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "diggerrifle.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "diggerriflethx.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "diggerriflethx.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "diggerthx.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "diggerthx.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "dynamitepickaxe.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "dynamitepickaxe.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "energyknifegun.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "energyknifegun.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "energyknifeshank.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "energyknifeshank.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "firingsquad.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "firingsquad.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "flameslug.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "flameslug.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "flameslugger.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "flameslugger.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "gatlingflameslugger.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "gatlingflameslugger.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "goldenblaster.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "goldenblaster.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "goldencracker.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "goldencracker.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "goldenflameslugger.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "goldenflameslugger.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "goldenknifegun.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "goldenknifegun.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "goldensuperfrogblaster.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "goldensuperfrogblaster.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "grenademinigun.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "grenademinigun.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "guardiancannon.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "guardiancannon.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "guardiangun.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "guardiangun.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "guardianrifle.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "guardianrifle.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "hatchet.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "hatchet.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "heavydisc.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "heavydisc.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "heavydiscgun.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "heavydiscgun.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "hyperflakcannon.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "hyperflakcannon.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "knifegun.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "knifegun.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "knifeshank.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "knifeshank.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "lightningaxe.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "lightningaxe.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "machinepistol.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "machinepistol.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "manic cracker.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "manic cracker.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "megaflakcannon.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "megaflakcannon.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "megaplasmacannon.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "megaplasmacannon.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "nailgun.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "nailgun.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "pickaxe.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "pickaxe.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "plasmagrenade.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "plasmagrenade.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "plasmagrenadeblink.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "plasmagrenadeblink.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "plasmalauncher.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "plasmalauncher.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "smalldeltaexplosion.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "smalldeltaexplosion.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "smallmegaplasmacannon.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "smallmegaplasmacannon.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "smartcrossbow.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "smartcrossbow.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "smartflakcannon.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "smartflakcannon.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "spread cracker.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "spread cracker.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "sprflameslug.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "sprflameslug.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "superbloodcannon.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "superbloodcannon.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "superflamecannon.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "superflamecannon.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "superfrogblaster.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "superfrogblaster.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "superlightningcannon.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "superlightningcannon.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "thxdiggerpistol.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "thxdiggerpistol.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "trowel.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "trowel.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "yaddymegaplasmacannon.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "yaddymegaplasmacannon.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "sprgoldenflameshotgun.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "sprgoldenflameshotgun.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "sprgoldenflameshotgunalt.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "sprgoldenflameshotgunalt.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "sprgoldenflare.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "sprgoldenflare.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "sprgoldenflaregun.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "sprgoldenflaregun.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "sprgoldenlightningpistol.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "sprgoldenlightningpistol.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "sprgoldenpopgun.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "sprgoldenpopgun.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "sprgoldenseeker.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "sprgoldenseeker.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "sprgoldenseekerpistol.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "sprgoldenseekerpistol.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "sprgoldenshovel.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "sprgoldenshovel.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
     }
   ],
   "isEcma": false,
@@ -30511,6 +31519,66 @@
       "id": {
         "name": "scrHMGameplayProgression118",
         "path": "scripts/scrHMGameplayProgression118/scrHMGameplayProgression118.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scrHMIGotGunz121",
+        "path": "scripts/scrHMIGotGunz121/scrHMIGotGunz121.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scrHMCompiledIGotGunz121",
+        "path": "scripts/scrHMCompiledIGotGunz121/scrHMCompiledIGotGunz121.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sprSnowBigBanditIdle",
+        "path": "sprites/sprSnowBigBanditIdle/sprSnowBigBanditIdle.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sprSnowBigBanditWalk",
+        "path": "sprites/sprSnowBigBanditWalk/sprSnowBigBanditWalk.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sprSnowBigBanditFire",
+        "path": "sprites/sprSnowBigBanditFire/sprSnowBigBanditFire.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sprSnowBigBanditTell",
+        "path": "sprites/sprSnowBigBanditTell/sprSnowBigBanditTell.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sprSnowBigBanditDash",
+        "path": "sprites/sprSnowBigBanditDash/sprSnowBigBanditDash.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sprSnowBigBanditStop",
+        "path": "sprites/sprSnowBigBanditStop/sprSnowBigBanditStop.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sprSnowBigBanditHurt",
+        "path": "sprites/sprSnowBigBanditHurt/sprSnowBigBanditHurt.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sprSnowBigBanditDead",
+        "path": "sprites/sprSnowBigBanditDead/sprSnowBigBanditDead.yy"
       }
     }
   ],

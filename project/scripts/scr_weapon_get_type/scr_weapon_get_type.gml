@@ -5,7 +5,10 @@ function scr_weapon_is_valid(_weapon) {
 
 function scr_weapon_get_name(_weapon) {
     if(scrHMEnabled()) {var _key=global.hm_weapon_keys[$ string(_weapon)];
-        if(!is_undefined(_key)) return scrHMLocalize(scrHMWeaponProperty(_key,"weapon_name",""));
+        if(!is_undefined(_key)) {
+            if(string_pos("weapon:igotgunz/",_key)==1) return scrHMIGotGunzLabel121(_key,false,wep_name[_weapon]);
+            return scrHMLocalize(scrHMWeaponProperty(_key,"weapon_name",""));
+        }
     }
 	gml_pragma("forceinline")
 	return scr_weapon_is_valid(_weapon) ? wep_name[_weapon] : ("WEAPON" + string(_weapon))
@@ -74,6 +77,7 @@ function scr_weapon_is_hyper(_weapon) {
 }
 
 function scr_weapon_get_text(_weapon) {
-	gml_pragma("forceinline")
+    if(scr_weapon_is_valid(_weapon) && scrHMIGotGunzWeapon121(_weapon))
+        return scrHMIGotGunzLabel121(scrHMIGotGunzWeaponKey121(_weapon),true,wep_text[_weapon]);
 	return scr_weapon_is_valid(_weapon) ? scrHMLocalize(wep_text[_weapon]) : ""
 }

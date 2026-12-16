@@ -240,6 +240,7 @@ function scrSavegamePlayers(_buffer, _is_load) {
 					var _logical_cap = is_numeric(_walk_cap) && _walk_cap > 0
 						? _walk_cap : scrPlayerWalkBase119(race) + 0.5 * footextra;
 					maxspeed = _logical_cap * timescale;
+                    scrHMIGotGunzApplyPlayer121();
 				}
 			}
 		}

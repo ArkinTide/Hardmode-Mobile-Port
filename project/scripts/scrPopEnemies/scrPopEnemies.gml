@@ -9,6 +9,15 @@ function scrPopEnemies() {
 
     random_set_seed(rng_next_int(RNGStates.Enemies))
 	
+    if(scrHMEnabled() && GameCont.area==area_mansion) {
+        hm_enemies_mod_gml_Molefish_create(x+16,y+16);
+        if(random(8)<1) hm_enemies_mod_gml_Molesarge_create(x+16,y+16);
+        if(random(14)<1) instance_create(x+16,y+16,Jock);
+        if(random(8)<1) instance_create(x+16,y+16,FireBaller);
+        if(random(14)<1) instance_create(x+16,y+16,SuperFireBaller);
+        if(random(32)<1) instance_create(x+16,y+16,GoldBarrel);
+        return;
+    }
     if(scrHMEnabled() && scrHMAreaHas(GameCont.area)) {scrHMAreaCall(GameCont.area,"area_pop_enemies");scrHMLoopPopulationFallback1100();return;}
 	var _loops = GameCont.loops,
 		_loop_rand = random(_loops),

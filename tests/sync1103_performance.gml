@@ -161,7 +161,7 @@ function scrHMGameplayRadiationRun1103(_optimized,_layout,_protect,_seed) {
         _enemy.raddrop=10+_i;_enemy.team=(_i==3?3:team_enemy);array_push(_enemies,_enemy);
     }
     random_set_seed(982177);
-    var _count=(_layout==0?80:(_layout==1?1:(_layout==2?20:(_layout==3?0:32))));
+    var _count=(_layout==0?80:(_layout==1?1:(_layout==2?20:(_layout==3?0:(_layout==5?264:32)))));
     for(var _i=0;_i<_count;++_i) {
         var _x=16000,_y=16000;
         if(_layout==2) _x+=_i*10000;
@@ -186,7 +186,7 @@ function scrHMGameplayRadiationRun1103(_optimized,_layout,_protect,_seed) {
     repeat(16) array_push(_random,random(1000000));
     if(!is_undefined(_owner[$ "hm_rad_grid"])) ds_map_destroy(_owner.hm_rad_grid);
     instance_destroy(_owner,false);GameCont.hm_native_controller_id=noone;
-    if(_optimized) scrHMGameplayCheck(_used==(_layout==0 || _layout==3),"dense compact and empty cases use flat path; sparse/spread/no-owner retain fallback");
+    if(_optimized) scrHMGameplayCheck(_used==(_layout==0 || _layout==3 || _layout==5),"dense compact and empty cases use flat path; sparse/spread/no-owner retain fallback");
     return [_radstate,_drops,_effects,_random];
 }
 
@@ -203,7 +203,7 @@ function scrHMGameplayPerformance1103() {
     }
     if(mode=="sync113radpass" && ticks==20) {
         var _owner=variable_instance_get(GameCont,"hm_native_controller_id")??noone;
-        for(var _layout=0;_layout<5;++_layout) for(var _protect=0;_protect<3;++_protect) {
+        for(var _layout=0;_layout<6;++_layout) for(var _protect=0;_protect<3;++_protect) {
             var _expected=scrHMGameplayRadiationRun1103(false,_layout,_protect,710318);
             var _actual=scrHMGameplayRadiationRun1103(true,_layout,_protect,710318);
             scrHMGameplayPerfEqual1103(_expected,_actual,"flat native radiation matches frozen DS-map survivor/motion/order, shared absorption/drop ownership, native RadEat order, protected Player and subsequent RNG");

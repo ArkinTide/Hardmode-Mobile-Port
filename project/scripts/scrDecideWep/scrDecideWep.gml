@@ -31,6 +31,7 @@ function scrDecideWep(_extra, _curse = false) {
 		if (scr_weapon_is_valid(_wep) && scr_weapon_get_area(_wep) >= 0
 			&& scr_weapon_get_area(_wep) >= _tier_min && scr_weapon_get_area(_wep) <= _tier_max
 		) {
+			if (!scrHMIGotGunzEnabled121() && scrHMIGotGunzWeapon121(_wep)) continue
 			if instance_exists(_target) && _target.race != Race.Steroids && scrPlayerHasWeapon(_target, _wep) {
 				continue
 			}

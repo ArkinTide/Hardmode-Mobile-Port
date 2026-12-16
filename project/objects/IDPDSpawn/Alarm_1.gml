@@ -1,3 +1,4 @@
+if(scrHMEnabled()) depth=-1;
 instance_create(x, y, PortalClear)
 if(scrHMHQUnitPortalOpen118()) exit;
 

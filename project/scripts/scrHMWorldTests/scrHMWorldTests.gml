@@ -16,14 +16,18 @@ function scrHMWorldTests() {
         if(!instance_exists(TopCont)) instance_create(0,0,TopCont);
         if(!instance_exists(MusCont)) instance_create(0,0,MusCont);
         var _world=instance_create(0,0,HMWorld);
-        scrHMWorldCheck(array_length(global.hm_module_order)==47,"all supplied enabled modules registered");
+        scrHMWorldCheck(array_length(global.hm_module_order)==116,"all supplied enabled modules registered");
         var _weapons=variable_struct_get_names(global.hm_weapon_keys);
-        scrHMWorldCheck(array_length(_weapons)==11&&maxwep==139,"all eleven secret weapons registered");
+        scrHMWorldCheck(array_length(_weapons)==79&&maxwep==207,"all Hardmode and IGOTGUNZ weapons registered");
+        var _igotgunz_count=0;
         for(var _i=0;_i<array_length(_weapons);++_i) {
             var _weapon=real(_weapons[_i]);
+            if(scrHMIGotGunzWeapon121(_weapon)) _igotgunz_count++;
             scrHMWorldCheck(scr_weapon_is_valid(_weapon)&&sprite_exists(scr_weapon_get_sprite(_weapon)),"weapon native metadata "+string(_weapon));
         }
+        scrHMWorldCheck(_igotgunz_count==68,"all 68 IGOTGUNZ weapons retain valid sprites");
         for(var _rate=30;_rate<=60;_rate+=30) {
+            UberCont.opt_framerate=_rate;UberCont.opt_hm_autoframerate=false;
             game_set_speed(_rate,gamespeed_fps);global.time_scale=30/_rate;
             with(_world) {logic_accumulator=0;logic_tick=false;}
             var _draw_probe=instance_create(0,0,HMTestProbe);

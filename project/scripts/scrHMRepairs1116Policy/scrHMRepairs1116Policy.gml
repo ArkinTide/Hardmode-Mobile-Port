@@ -30,7 +30,7 @@ function scrHMStageBanditCreate1116() {
 }
 
 function scrHMSnowPopulation1116() {
-    if(GameCont.loops<1 || !array_contains([scrHMAreaResolve(1),scrHMAreaResolve("jungle")],GameCont.area)) return;
+    if(GameCont.loops<1 || !array_contains([1,scrHMAreaResolve("nightdesert"),scrHMAreaResolve("scorpionboss"),scrHMAreaResolve("jungle")],GameCont.area)) return;
     var _candidates=[];
     with(Floor) {
         var _px=x+16,_py=y+16;
@@ -43,13 +43,18 @@ function scrHMSnowPopulation1116() {
         var _index=irandom(array_length(_candidates)-1),_tile=_candidates[_index];
         array_delete(_candidates,_index,1);
         if(!instance_exists(_tile)) continue;
-        var _actor=hm_enemies_mod_gml_elitebandit_create(_tile.x+16,_tile.y+16,0);
-        if(instance_exists(_actor)) with(_actor) {
-            hm_snow_bandit1116=true;
-            spr_idle=sprSnowBanditIdle;spr_walk=sprSnowBanditWalk;
-            spr_hurt=sprSnowBanditHurt;spr_dead=sprSnowBanditDead;
-            sprite_index=spr_idle;hitid=[sprSnowBanditIdle,"Bandit"];
-        }
+        scrHMSpawnSnowBandit120(_tile.x+16,_tile.y+16);
+    }
+}
+
+function scrHMSpawnSnowBandit120(_x,_y) {
+    var _actor=hm_enemies_mod_gml_elitebandit_create(_x,_y,0);
+    if(instance_exists(_actor)) with(_actor) {
+        hm_snow_bandit1116=true;
+        spr_idle=sprSnowBanditIdle;spr_walk=sprSnowBanditWalk;
+        spr_hurt=sprSnowBanditHurt;spr_dead=sprSnowBanditDead;
+        sprite_index=spr_idle;hitid=[sprSnowBanditIdle,"Bandit"];
+        active=true;alrm1=30;
     }
 }
 

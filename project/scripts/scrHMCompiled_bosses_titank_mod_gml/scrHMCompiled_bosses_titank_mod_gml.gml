@@ -282,7 +282,7 @@ break;
 
 case 7: // bosses/titank.mod.gml:138
 
-_hm.pc = (((instance_number(enemy) < ((enemies / 6) * 5)) && instance_exists(Player))) ? 6 : 0;
+_hm.pc = (((instance_number(enemy) < max(1,((enemies / 6) * 5))) && instance_exists(Player))) ? 6 : 0;
 
 break;
 
@@ -2611,6 +2611,8 @@ break;
 case 329: // bosses/titank.mod.gml:206
 {
 name = "titank";
+// The live enemy now guards the exit instead of the delayed entrance.
+if(instance_exists(HMWorld)) HMWorld.hm_titank_entering=false;
 team = 1;
 ;
 legs = (4 + (GameCont.loops * 2));

@@ -23,6 +23,7 @@ scrHMMaxHealthWrite(id, 0.5, "*=");
 hp = max_hp;
 scrHMBossHealth1103();
 spr_idle = sprNothing2Idle;
+variable_instance_set(GameCont,"hm_throne_two120",id);
 snd_hurt = sndNothing2Hurt;
 mask_index = mskNothing2;
 scrHMSoundMusic(musBoss4B);

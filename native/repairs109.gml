@@ -152,8 +152,9 @@ function scrHMEmptyExit109() {
     // can disappear after every earlier corpse alarm has already expired.
     // Rearm the stock exit event only after the real encounter is empty;
     // never remove wall inhabitants, flight actors or pending bosses.
-    if(!instance_exists(GameCont) || GameCont.area!=scrHMAreaResolve("nightdesert")
-        || instance_exists(GenCont) || !instance_exists(Player)
+    if(!instance_exists(GameCont) || (GameCont.area!=scrHMAreaResolve("nightdesert")
+    && !(GameCont.area==scrHMAreaResolve("city") && GameCont.subarea==3))
+    || instance_exists(GenCont) || !instance_exists(Player)
         || instance_exists(Portal) || instance_exists(SpiralCont)
         || scr_check_enemies() || array_contains([scrHMAreaResolve("venuz"),
             scrHMAreaResolve("throne"),scrHMAreaResolve("end"),scrHMAreaResolve("HQ")],GameCont.area)) {

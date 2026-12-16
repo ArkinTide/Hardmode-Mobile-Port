@@ -418,15 +418,7 @@ function hm_bosses_guardianboss_mod_gml_GuardianStatue_step() {
 
 if ((distance_to_object(Player) < 100)) {
 
-rot += rdir;
-
-} else {
-
-if ((rot > 0)) {
-
-rot -= 1;
-
-}
+rot += rdir; // Persist charge when the player or camera leaves the pillar.
 
 }
 

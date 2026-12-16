@@ -4,6 +4,9 @@ for(var i = 0; i < group_count; ++i) {
 	if (i == hm_group_index) {
 		group_names[i] = scrHMLocalize("HARDMODE")
 	}
+	else if (i == igotgunz_group_index) {
+		group_names[i] = scrHMLocalize("IGOTGUNZ")
+	}
 	else if (i > 0) {
 		group_names[i] = loc("Ammo:Type", i - 1, typ_name[i - 1])
 	}
@@ -18,8 +21,11 @@ var _current_weapon_key = get_weapon_key(),
 	_current_weapon = scrCustomParam(_current_weapon_key)
 
 for(var _weapon_id = 1; _weapon_id <= maxwep; ++_weapon_id) {
-	// Secret/contextual MOD weapons intentionally have no ordinary drop tier.
-	// Their custom-loadout availability must not change the natural drop table.
+	// IGOTGUNZ and Hardmode each have an independent custom weapon group.
+	if (scrHMIGotGunzWeapon121(_weapon_id)) {
+		if (igotgunz_group_index >= 0) array_push(groups[igotgunz_group_index], _weapon_id)
+		continue
+	}
 	if (hm_group_index >= 0 && !is_undefined(global.hm_weapon_keys[$ string(_weapon_id)])) {
 		array_push(groups[hm_group_index], _weapon_id)
 		continue
@@ -63,7 +69,10 @@ array_foreach(groups, function(_group) {
 
 if (scr_weapon_is_valid(_current_weapon)) {
 	var _group_index = scr_weapon_get_type(_current_weapon) + 1
-	if (hm_group_index >= 0 && !is_undefined(global.hm_weapon_keys[$ string(_current_weapon)])) {
+	if (scrHMIGotGunzWeapon121(_current_weapon) && igotgunz_group_index >= 0) {
+		_group_index = igotgunz_group_index
+	}
+	else if (hm_group_index >= 0 && !is_undefined(global.hm_weapon_keys[$ string(_current_weapon)])) {
 		_group_index = hm_group_index
 	}
 	else if (scr_weapon_is_melee(_current_weapon) || _current_weapon == wep_jackhammer) {

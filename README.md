@@ -1,16 +1,11 @@
-# Hardmode Mobile Port 1.1.9
+# Hardmode Mobile Port 1.2.2
 
-Hardmode b24 mobile adaptation, build 23. This update fixes boss cinematics,
-Throne and vault transitions, several boss attacks, and movement after save
-resume. See [the change list](docs/FIXES.md) and
-[installation instructions](docs/INSTALL.md). The source build steps are in
-[BUILDING.md](BUILDING.md).
+Build 27 adds Simplified Chinese names and tips for all 68 IGOTGUNZ weapons, 13 damage labels, the settings switch and the custom group. English labels and persistent weapon IDs stay unchanged.
 
-The build passed 28 scenarios with 349 checks on the Windows host
-VM. Android and iOS game resources were compiled and checked inside their
-respective packages. Physical-device performance and playability are untested.
-The iOS IPA uses a compatible retained native runner and requires re-signing.
+This repository contains the text sources for the Android and iOS port. [Installation and downloads](docs/INSTALL.md) cover both mobile builds and the NTT mod. See [release notes](docs/RELEASE-NOTES.md), [gameplay changes](docs/FIXES.md), and [build requirements](BUILDING.md).
 
-GitHub contains the text source and project metadata. Installers, the NTT mod,
-and SHA-256 checksums are distributed through the existing Hardmode MEGA
-folder. Follow the package-specific instructions before installing.
+IGOTGUNZ is enabled by default under Settings → Game. Switch it off to use a Golden Revolver in place of a saved IGOTGUNZ gold weapon. Switch it on again to restore the saved weapon for each character, including after restarting the game.
+
+The Windows runner passed 83 test cases with 1,804 assertions. Android and iOS package contents were verified separately. Physical phone testing remains pending.
+
+The Loop 1+ Captain uses the b25 attack clock for HQ and replacement encounters. The three stage Big Bandit variants share equal odds at 1-3 from Loop 1. Snow art uses eight native strips and a centered death animation. Defeating Titank releases the stage 5-3 exit. HQ tanks use their police skin and original rocket movement. The eight IGOTGUNZ melee swings and both lightning callbacks use the mobile engine. The NTT debug chat and GRILLSKILLS desktop interface are not part of this mobile release.

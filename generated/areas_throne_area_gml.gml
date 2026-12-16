@@ -1,47 +1,122 @@
 // Source areas/throne.area.gml:1; __load
+
 function hm_areas_throne_area_gml___load() {
 
+
+
 }
+
+
 
 // Source areas/throne.area.gml:1; area_name
+
 function hm_areas_throne_area_gml_area_name() {
+
 return "throne";
+
 ;
+
 }
+
+
 
 // Source areas/throne.area.gml:4; area_sprite
+
 function hm_areas_throne_area_gml_area_sprite(_hml_q) {
+
 switch (_hml_q) {
+
 case sprFloor1:
+
 return sprFloor7;
+
 ;
+
 case sprFloor1B:
+
 return sprFloor7;
+
 ;
+
 case sprFloor1Explo:
+
 return sprFloor7Explo;
+
 ;
+
 case sprWall1Trans:
+
 return sprWall7Trans;
+
 ;
+
 case sprWall1Bot:
+
 return sprWall7Bot;
+
 ;
+
 case sprWall1Out:
+
 return sprWall7Out;
+
 ;
+
 case sprWall1Top:
+
 return sprWall7Top;
+
 ;
+
 case sprDebris1:
+
 return sprDebris7;
+
 ;
-}
+
 }
 
-// Source areas/throne.area.gml:16; area_transit
+}
+
+
+
+// Source areas/throne.area.gml:0; area_transit (native content 1.1.0)
 function hm_areas_throne_area_gml_area_transit() {
-if (((lastarea == scrHMAreaResolve("palace")) and (lastsubarea == 4))) {
+if ((scrHMVariableExists(GameCont, "hm_debug_pending") && GameCont.hm_debug_pending)) {
+{
+area = scrHMAreaResolve(GameCont.hm_debug_area);
+;
+subarea = GameCont.hm_debug_sub;
+;
+return;
+;
+}
+}
+scrHMCrownWatch1103();
+if (((scrHMVariableExists(GameCont, "hm_crown_exit_ready") && GameCont.hm_crown_exit_ready) && (area != scrHMAreaResolve(100)))) {
+{
+area = scrHMAreaResolve("throne");
+;
+subarea = 1;
+;
+GameCont.hm_destination = "throne";
+;
+return;
+;
+}
+}
+if ((area == scrHMAreaResolve(100))) {
+return;
+}
+if ((scrHMVariableExists(GameCont, "hm_destination") && (GameCont.hm_destination != ""))) {
+{
+area = scrHMAreaResolve(GameCont.hm_destination);
+;
+return;
+;
+}
+}
+if ((((lastarea == scrHMAreaResolve("palace")) and (lastsubarea == 4)) && (area != scrHMAreaResolve(100)))) {
 {
 area = scrHMAreaResolve("throne");
 ;
@@ -49,8 +124,18 @@ area = scrHMAreaResolve("throne");
 }
 }
 
-// Source areas/throne.area.gml:21; area_finish
+// Source areas/throne.area.gml:0; area_finish (native content 1.1.0)
 function hm_areas_throne_area_gml_area_finish() {
+if ((scrHMVariableExists(GameCont, "hm_debug_pending") && GameCont.hm_debug_pending)) {
+{
+area = scrHMAreaResolve(GameCont.hm_debug_area);
+;
+subarea = GameCont.hm_debug_sub;
+;
+return;
+;
+}
+}
 area = scrHMAreaResolve("end");
 ;
 subarea = 0;
@@ -60,9 +145,10 @@ loops += 1;
 hard += 10;
 }
 
-// Source areas/throne.area.gml:28; area_setup
+// Source areas/throne.area.gml:0; area_setup (native content 1.1.0)
 function hm_areas_throne_area_gml_area_setup() {
-scrHMSoundMusic(mus7);
+HMWorld.hm_throne_anchor111=[10000,10000];
+scrHMSoundMusic(mus7b);
 goal = (480 + (64 * min((GameCont.loops * 2), 4)));
 background_set_colour(make_color_rgb(97, 29, 36));
 ;
@@ -77,11 +163,37 @@ if(__hm_break3) break;
 scrHMSpriteReplace(sprBackFloor, sprHM_areas_throne_area_35);
 scrHMSpriteReplace(sprBackFloor2, sprHM_areas_throne_area_36);
 scrHMSpriteReplace(sprBackFloorSmall, sprHM_areas_throne_area_37);
+GameCont.hm_destination = "";
+;
+GameCont.novans = 1;
+;
+GameCont.hm_crown_route = 0;
+;
+GameCont.hm_crown_return = 0;
+;
+GameCont.hm_crown_vault_seen = 0;
+;
+GameCont.hm_crown_exit_ready = 0;
+;
+GameCont.hm_palace_crown_floor = noone;
+;
+GameCont.hm_throne_gate_wait = 90;
+;
+GameCont.hm_throne_gate_frame = (- 1);
+;
+GameCont.hm_followup_throne_bounds = [];
+variable_instance_set(GameCont,"hm_throne_platform120",undefined);
+variable_instance_set(GameCont,"hm_throne_two120",noone);
+variable_instance_set(GameCont,"hm_throne_exit_opened120",false);
+;
+GameCont.hm_followup_throne_second_dead = 0;
+GameCont.hm_second_started1104=false;
+;
 }
 
-// Source areas/throne.area.gml:38; area_start
+// Source areas/throne.area.gml:0; area_start (native content 1.1.0)
 function hm_areas_throne_area_gml_area_start() {
-scrHMThroneSeed106();
+scrHMThroneSeed111();
 Player.x = 10016;
 Player.y = 10516;
 { var __hm_with1 = scrHMMatching(Floor, "nokill", 1), __hm_break3=false;
@@ -91,7 +203,7 @@ if(instance_exists(__hm_with1[__hm_index2])) with (__hm_with1[__hm_index2]) {
 Player.x = x;
 Player.y = y;
 instance_create((x + 16), ((y - 1568) - (64 * min((GameCont.loops * 2), 4))), NothingInactive);
-instance_create((x + 16), (y - 1100), Carpet);
+with(instance_create((x + 16), (y - 1100), Carpet)) {depth=1;visible=true;image_alpha=1;}
 }
 }
 if(__hm_break3) break;
@@ -130,7 +242,7 @@ if(__hm_break12) break;
 }}
 }
 
-// Source areas/throne.area.gml:60; area_make_floor
+// Source areas/throne.area.gml:0; area_make_floor (native content 1.1.0)
 function hm_areas_throne_area_gml_area_make_floor() {
 if ((instance_number(Floor) <= 1)) {
 { var __hm_with1 = scrHMInstances(instance_create(x, y, Floor)), __hm_break3=false;
@@ -239,17 +351,28 @@ direction = 90;
 }
 
 // Source areas/throne.area.gml:113; area_pop_enemies
+
 function hm_areas_throne_area_gml_area_pop_enemies() {
 
+
+
 }
+
+
 
 // Source areas/throne.area.gml:116; area_pop_props
+
 function hm_areas_throne_area_gml_area_pop_props() {
 
+
+
 }
 
-// Source areas/throne.area.gml:119; area_mapdata
+
+
+// Source areas/throne.area.gml:0; area_mapdata (native content 1.1.0)
 function hm_areas_throne_area_gml_area_mapdata(_hml_lx, _hml_ly, _hml_lp, _hml_ls, _hml_ws, _hml_ll) {
-return [(_hml_lx + 9), 0];
+return hm_arkintide_mod_gml_hm_mapdata("throne", _hml_lx, _hml_ly, _hml_lp, _hml_ls, _hml_ws, _hml_ll);
 ;
 }
+

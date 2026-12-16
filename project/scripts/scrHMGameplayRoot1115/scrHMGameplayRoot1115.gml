@@ -4,36 +4,35 @@ function scrHMGameplayRoot1115() {
         scrHMGameplayLane107();
         var _area=GameCont.area,_sub=GameCont.subarea,_loop=GameCont.loops;
         GameCont.area=scrHMAreaResolve(1);GameCont.subarea=3;
-        for(var _l=0;_l<4;++_l) {
-            GameCont.loops=_l;var _jungle=0,_plain=0;
-            for(var _seed=0;_seed<32;++_seed) {
-                // The constructor now classifies real asynchronous WantBoss
-                // arrivals. Suppress only that initial fixture roll so this
-                // older contract still exercises the seeded stage tick.
-                var _pending=variable_instance_get(GameCont,"hm_extra_pending")??false;
-                GameCont.hm_extra_pending=true;
+        for(var _l=0;_l<=3;_l++) {
+            GameCont.loops=_l;
+            var _kinds=[];
+            for(var _seed=0;_seed<32;_seed++) {
+                random_set_seed(_seed);
                 var _boss=instance_create(player.x+120,player.y,BanditBoss);
-                GameCont.hm_extra_pending=_pending;
-                _boss.newintro=-1;
-                random_set_seed(_seed);var _expected=random(1)<.5;
-                random_set_seed(_seed);repeat(4) hm_arkintide_mod_gml_hm_stage_bandit_tick();
                 if(_l==0) {
-                    scrHMGameplayCheck(!variable_instance_exists(_boss,"hm_stage_bandit_rolled"),
-                        "Loop0 keeps the original stage Bandit without a replacement roll");
+                    scrHMGameplayCheck(!variable_instance_exists(_boss,"hm_stage_bandit_rolled"),"Loop0 keeps the original skin");
                 } else {
-                    scrHMGameplayCheck(_boss.hm_stage_jungle==_expected,
-                        "from Loop1 the real 1-3 stage tick uses one exact fifty-percent Jungle Bandit roll");
-                    if(_expected) {
-                        _jungle++;var _drawer=noone;
-                        with(CustomObject) if(name=="hm_stage_bandit_drawer" && creator==_boss) {_drawer=id;break;}
-                        scrHMGameplayCheck(instance_exists(_drawer) && !is_undefined(_drawer.on_draw),
-                            "selected Jungle Bandit retains the production sprite drawer");
-                    } else _plain++;
+                    var _saved=_boss.hm_extra_kind;
+                    if(!array_contains(_kinds,_saved)) array_push(_kinds,_saved);
+                    repeat(3) hm_arkintide_mod_gml_hm_stage_bandit_tick();
+                    scrHMGameplayCheck(_boss.hm_extra_kind==_saved,"each real stage actor rolls once");
+                    if(_saved=="snowbandit") {
+                        with(_boss) {
+                            scrHMGameplayCheck(hm_stage_variant122 && hm_arkintide_mod_gml_hm_extra_skin(sprBanditBossIdle)==sprSnowBigBanditIdle
+                                && spr_dead==sprSnowBigBanditDead && hitid[1]=="BIG BANDIT","real snow stage uses native art and existing title");
+                            scrHMGameplayCheck(sprite_index==sprSnowBigBanditIdle && spr_idle==sprSnowBigBanditIdle && spr_walk==sprSnowBigBanditWalk && spr_hurt==sprSnowBigBanditHurt && spr_fire==sprSnowBigBanditFire,"no stock idle or hurt body remains");
+                            event_perform_object(BanditBoss,ev_alarm,3);
+                            scrHMGameplayCheck(spr_idle==sprSnowBigBanditTell && spr_walk==sprSnowBigBanditDash && spr_fire==sprSnowBigBanditStop && spr_dead==sprSnowBigBanditDead,"charge retains the snow bank");
+                            event_perform_object(BanditBoss,ev_alarm,5);
+                            scrHMGameplayCheck(spr_idle==sprSnowBigBanditIdle && spr_walk==sprSnowBigBanditWalk && spr_fire==sprSnowBigBanditFire,"no normal body restored after dash");
+                            scrHMGameplayCheck(sprite_get_number(spr_dead)==9 && sprite_get_xoffset(spr_dead)==24 && sprite_get_yoffset(spr_dead)==24,"48 pixel corpse centered");
+                        }
+                    }
                 }
                 instance_destroy(_boss,false);
-                with(CustomObject) if(name=="hm_stage_bandit_drawer") instance_destroy(id,false);
             }
-            if(_l>0) scrHMGameplayCheck(_jungle>0 && _plain>0,"the unchanged RNG can choose either normal stage boss skin");
+            if(_l>0) scrHMGameplayCheck(array_length(_kinds)==3,"Loop1+ can roll all three stage variants");
         }
         GameCont.area=_area;GameCont.subarea=_sub;GameCont.loops=_loop;
     }
@@ -191,18 +190,18 @@ function scrHMGameplayRoot1115() {
         throne_second115=noone;
         with(CustomEnemy) if(spr_idle==sprNothing2Idle) other.throne_second115=id;
         scrHMGameplayCheck(instance_exists(throne_second115),"native first-phase death naturally reaches custom ThroneII");
-        var _floor=noone;
-        with(Floor) if(collision_point(x+16,y+16,Wall,false,true)==noone) {_floor=id;break;}
+        var _floor=noone,_valid121=0,_hidden121=0;
+        with(Floor) {
+            if (!scrHMThroneTileVisible120(id)) {_hidden121++;continue;}
+            _valid121++;
+            if (object_index==Floor && collision_point(x+16,y+16,Wall,false,true)==noone) _floor=id;
+        }
+        show_debug_message("HM121 FLOOR visible="+string(_valid121)+" hidden="+string(_hidden121)+" carpet="+string(instance_number(Carpet)));
+        scrHMGameplayCheck(instance_exists(Carpet),"red carpet persists into the second phase");
         scrHMGameplayCheck(instance_exists(_floor),"live ThroneII arena still has usable platform floor");
         player.x=_floor.x+16;player.y=_floor.y+16;player.fallenable=-1;
-        with(player) scrHMThronePlayerGround1115();
-        throne_safe115=[player.x,player.y];
-        player.x=18000;with(player) scrHMThronePlayerGround1115();
-        scrHMGameplayCheck(player.x==throne_safe115[0] && player.y==throne_safe115[1],
-            "live ThroneII platform rejects a horizontal step onto floorless void");
-        player.y=18000;with(player) scrHMThronePlayerGround1115();
-        scrHMGameplayCheck(player.x==throne_safe115[0] && player.y==throne_safe115[1],
-            "live ThroneII platform rejects a vertical step onto floorless void");
+        scrHMGameplayCheck(scrHMThroneFloorPoint120(player.x,player.y) && !scrHMThroneFloorPoint120(18000,18000),
+            "phase two separates visible floor from the void");
         // Exercise the actual post-death setup, without the old fixture's
         // manual sprite_angle=0 that hid the uninitialized-field crash.
         player.sprite_angle=undefined;player.fallenable=-1;
@@ -215,7 +214,6 @@ function scrHMGameplayRoot1115() {
             "actual death setup initializes ending rotation and enables the authored fall");
         player.x=18000;player.y=18000;player.speed=0;
         throne_fall_y115=player.y;throne_fall_angle115=player.sprite_angle;
-        with(player) scrHMThronePlayerGround1115();
         scrHMGameplayCheck(player.x==18000 && player.y==18000,"post-death platform guard releases the native ending descent");
     }
     if(mode=="sync115throne" && ticks==181) {

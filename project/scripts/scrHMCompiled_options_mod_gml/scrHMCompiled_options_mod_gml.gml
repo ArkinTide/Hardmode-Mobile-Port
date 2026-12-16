@@ -22,9 +22,9 @@ global.hm_module_vars[$ "mod:options"].throneballs = "1";
 ;
 global.hm_module_vars[$ "mod:options"].ratrevive = "1";
 ;
-global.hm_module_vars[$ "mod:options"].bossbars = "1";
+global.hm_module_vars[$ "mod:options"].bossbars = "0";
 ;
-global.hm_module_vars[$ "mod:options"].grillskills = "1";
+global.hm_module_vars[$ "mod:options"].grillskills = "0";
 ;
 global.hm_module_vars[$ "mod:options"].hm_settings_cooldown = 0;
 ;
@@ -52,12 +52,12 @@ scrHMWeaponSetName(46, "CHICKEN SWORD");
 #macro savefile "hardsave.txt"
 }
 
-// Source options.mod.gml:23; game_start
-function hm_options_mod_gml_game_start() {
-hm_options_mod_gml_basicsave();
-;
-}
-
+// Source options.mod.gml:23; game_start
+function hm_options_mod_gml_game_start() {
+hm_options_mod_gml_basicsave();
+;
+}
+
 // Source options.mod.gml:0; basicload (native content 1.1.0)
 function hm_options_mod_gml_basicload() {
 var _args = [];

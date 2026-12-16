@@ -4,6 +4,11 @@ from pathlib import PurePosixPath
 
 def module_key(source):
     path = PurePosixPath(source)
+    lowered = source.lower().replace("\\", "/")
+    if lowered.startswith("igotgunz/") and path.name.lower().endswith(".wep.gml"):
+        return "weapon:igotgunz/" + path.name[:-8].lower()
+    if lowered.startswith("igotgunz/") and path.name.lower().endswith(".mod.gml"):
+        return "mod:igotgunz/" + path.name[:-8].lower()
     if source.startswith("areas/"):
         return "area:" + path.name.removesuffix(".area.gml")
     if source.startswith("weapons/"):
@@ -21,6 +26,7 @@ API = {
     "mod_variable_exists": "scrHMModExists",
     "script_ref_create": "scrHMScriptRef",
     "script_bind_draw": "scrHMBindDraw",
+    "script_bind_step": "scrHMBindStep1100",
     "script_bind_end_step": "scrHMBindEndStep",
     "instances_matching": "scrHMMatching",
     "instances_matching_ne": "scrHMMatchingNE",
@@ -42,8 +48,12 @@ API = {
     "sound_stop_all": "scrHMSoundStopAll",
     "sprite_restore": "scrHMSpriteRestore",
     "weapon_get_name": "scrHMWeaponName",
+    "weapon_get_sprite": "scrHMWeaponSprite",
     "weapon_get_sprt": "scrHMWeaponSprite",
     "weapon_get_type": "scrHMWeaponType",
+    "sprite_add_weapon": "scrHMIGotGunzSpriteWeapon121",
+    "sprite_add": "scrHMIGotGunzSprite121",
+    "projectile_hit": "scrHMIGotGunzProjectileHit121",
     "weapon_get_list": "scrHMWeaponList",
     "weapon_set_name": "scrHMWeaponSetName",
     "weapon_set_area": "scrHMWeaponSetArea",
@@ -70,6 +80,7 @@ API = {
     "move_towards_point": "scrHMMoveTowardsPoint",
     "draw_sprite_ext": "scrHMDrawSpriteExt",
     "draw_sprite": "scrHMDrawSprite",
+    "view_shake_at": "scrHMIGotGunzShake121",
 }
 
 
@@ -86,7 +97,8 @@ FIELD_ALIASES = {
     "force":"knockback_speed",
     "CrystalProp":"Crystal", "EatRad":"RadEat", "EnemyHorror":"HostileHorror",
     "BigCursedChest":"CursedBigChest", "Crown":"CrownObject", "Generator":"BigGenerator",
-    "HeavyNade":"HeavyGrenade", "EFlakBullet":"EnemyFlak", "RoguePickup":"RogueAmmo",
+    "MiniNade":"SmallGrenade", "sprExploGuardianBullet":"sprBigGuardianBullet",
+    "mskSuperFlakBullet":"mskFlakBullet", "HeavyNade":"HeavyGrenade", "EFlakBullet":"EnemyFlak", "RoguePickup":"RogueAmmo",
     "FireBall":"Fireball", "FrogQueenDie":"FrogQueenDeath", "AssassinNotice":"HitWarning",
     "MineExplosion":"WaterMineExplode", "RogueStrike":"PortalStrike",
     "mutbutton":"SkillIcon",

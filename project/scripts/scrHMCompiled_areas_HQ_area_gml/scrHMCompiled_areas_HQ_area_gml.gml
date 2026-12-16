@@ -400,6 +400,13 @@ instance_destroy();
 
 // Source areas/HQ.area.gml:0; area_pop_enemies (native content 1.1.0)
 function hm_areas_HQ_area_gml_area_pop_enemies() {
+var _px=x+16,_py=y+16;
+if(random(1)<.18+.02*clamp(GameCont.loops,0,3) && point_distance(_px,_py,10016,10016)>64
+   && hm_arkintide_mod_gml_hm_throne_clear(_px,_py,mskSnowTank)
+   && collision_circle(_px,_py,24,[enemy,Player,prop],false,true)==noone) {
+    instance_create(_px,_py,GoldSnowTank);
+    return;
+}
 if ((random(4) < 1)) {
 instance_create((x + 16), (y + 16), Grunt);
 }
@@ -418,6 +425,8 @@ instance_create((x + 16), (y + 16), EliteInspector);
 if ((random((500 / GameCont.subarea)) < 1)) {
 instance_create((x + 16), (y + 16), EliteShielder);
 }
+if(GameCont.loops>=1 && random(72)<1 && collision_circle(_px,_py,20,[Wall,InvisiWall,enemy],false,true)==noone)
+    scrHMTankPortal108(_px,_py,random(360));
 if (((GameCont.loops >= 3) && (random(48) < 1))) {
 instance_create((x + 16), (y + 16), PopoFreak);
 }

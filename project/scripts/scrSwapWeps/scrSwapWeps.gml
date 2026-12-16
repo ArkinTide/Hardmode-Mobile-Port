@@ -13,6 +13,15 @@ function scrSwapWeps(_swap_extra = true) {
 	    _t_wepangle = wepangle,
 	    _t_can_shoot = can_shoot
 	
+    // Fallback ownership follows its actual weapon through a swap.
+    if ((self[$ "hm_igotgunz_fallback_primary121"] ?? false) || (self[$ "hm_igotgunz_fallback_secondary121"] ?? false)) {
+        var _flag121=self[$ "hm_igotgunz_fallback_primary121"] ?? false,
+            _id121=self[$ "hm_igotgunz_saved_primary121"] ?? 0;
+        hm_igotgunz_fallback_primary121=self[$ "hm_igotgunz_fallback_secondary121"] ?? false;
+        hm_igotgunz_saved_primary121=self[$ "hm_igotgunz_saved_secondary121"] ?? 0;
+        hm_igotgunz_fallback_secondary121=_flag121;
+        hm_igotgunz_saved_secondary121=_id121;
+    }
     wep = bwep
     curse = bcurse
     reload = breload

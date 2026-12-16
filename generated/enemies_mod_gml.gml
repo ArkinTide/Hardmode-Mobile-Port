@@ -269,31 +269,6 @@ depth = (__hm_other21.depth - 0.1);
 }
 if(__hm_break19) break;
 }}
-if ((((hp < (max_hp / 2)) and (wantdist != 25)) and (!scrHMVariableExists(id, "hlfhp")))) {
-{
-wantdist = 25;
-alarm[1] = 1;
-repeat ((2 + GameCont.loops)) { var __hm_with22 = scrHMInstances(instance_create(x, y, HyperCrystal)), __hm_break24=false;
-for (var __hm_index23=0; __hm_index23<array_length(__hm_with22); ++__hm_index23) {
-if(instance_exists(__hm_with22[__hm_index23])) with (__hm_with22[__hm_index23]) {
-{
-intro = 1;
-var __hm_other25=scrHMOther(other);
-scrHMMaxHealthWrite(id, (__hm_other25.hp / 2), "=");
-var __hm_other26=scrHMOther(other);
-hp = (__hm_other26.hp / 2);
-hlfhp = 1;
-intro = (- 2);
-newintro = (- 1);
-scrHMMotionAdd(random(360), 6);
-instance_create(x, y, PortalClear);
-}
-}
-if(__hm_break24) break;
-}}
-hlfhp = 1;
-}
-}
 if ((fastspin > 0)) {
 image_speed += (0.05) * timescale;
 } else {

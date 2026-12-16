@@ -2,8 +2,10 @@ image_index = 1
 image_speed = 0
 
 repeat (3) {
-    with instance_create(x, y, Smoke)
-    motion_add(random_angle, (random(2)) * timescale)
+    with instance_create(x, y, Smoke) {
+        if(scrHMEnabled()) image_blend=make_color_rgb(76,166,255);
+        motion_add(random_angle, (random(2)) * timescale)
+    }
 }
 
 for(var _iteration = 0; _iteration < 100; ++_iteration) {
@@ -22,6 +24,7 @@ for(var _iteration = 0; _iteration < 100; ++_iteration) {
     }
 	else if !irandom(2) {
         with instance_create(x, y, Smoke) {
+            if(scrHMEnabled()) image_blend=make_color_rgb(76,166,255);
             motion_add(random_angle, (random(2)) * timescale)
         }
     }

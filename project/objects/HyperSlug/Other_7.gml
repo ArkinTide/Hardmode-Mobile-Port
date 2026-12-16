@@ -1,4 +1,4 @@
-if sprite_index == sprSlugBullet {
+if sprite_index == sprSlugBullet || sprite_index == sprPopoSlug {
     image_speed = 0
     image_index = 1
 }

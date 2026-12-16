@@ -390,7 +390,7 @@ function hm_bosses_gungod_mod_gml_GunGod_hurt(_hml_damage) {
 if (hm_gungod_departed) {
 exit;
 }
-if (((((instance_exists((scrHMOther(other))) && scrHMVariableExists((scrHMOther(other)), "hitid")) && is_array((scrHMOther(other)).hitid)) && (array_length((scrHMOther(other)).hitid) > 2)) && ((scrHMOther(other)).hitid[2] == id))) {
+if (((((instance_exists((scrHMOther(other))) && scrHMVariableExists((scrHMOther(other)), "hitid")) && is_array((scrHMOther(other)).hitid)) && (array_length((scrHMOther(other)).hitid) > 2)) && ((scrHMOther(other)).hitid[2] == id)) && !scrHMReflected121(scrHMOther(other))) {
 exit;
 }
 hp -= _hml_damage;

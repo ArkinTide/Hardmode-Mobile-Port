@@ -221,6 +221,7 @@ scrOptionsMenuCreateElements(
 	{ type: "switch", name: L("PlayTutorial", "PLAY TUTORIAL"), key: "game_tutorial", ingame: false },
 	{ type: "switch", name: L("Timer", "SHOW TIMER"), key: "visual_timer" },
 	{ type: "switch", name: L("Area", "SHOW AREA"), key: "visual_area" },
+	{ type: "switch", name: scrHMChinese() ? scrHMLocalize("IGOTGUNZ PACK") : "IGOTGUNZ", key: "game_hm_igotgunz" },
 	//{
 	/// @loc:token [GameOptions] NativeCursor "NATIVE CURSOR"
 	//	type: "switch", name: "CURSOR", desktop_only: true, key: "options_cursor",

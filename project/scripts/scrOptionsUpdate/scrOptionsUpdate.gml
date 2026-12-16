@@ -33,6 +33,10 @@ function scrOptionsUpdate() {
 		// 帧率选项（30 / 60），默认 60
 		opt_framerate = save_get_option("options", "framerate", 60)
         opt_hm_autoframerate = save_get_option("visual", "hm_autoframerate", true)
+		// IGOTGUNZ content remains enabled by default. Its saved golden weapon
+		// identity is retained separately, so disabling the content only changes
+		// the effective loadout to Golden Revolver.
+		opt_hm_igotgunz = save_get_option("game", "hm_igotgunz", true)
 		opt_cursor = save_get_option("options", "cursor", false)
 		opt_mouselock = save_get_option("options", "mouselock", false)
         opt_autopause = save_get_option("options", "autopause", true)
@@ -204,6 +208,7 @@ function scrOptionsUpdate() {
 		scrKeymapsSetup()
 		
 		scrOptionsLoadKeymaps()
+		if (variable_global_exists("hm_weapon_ids")) scrHMIGotGunzSyncSaved121()
 		
 		if is_struct(my_player) {
 			my_player.update_cprefs()

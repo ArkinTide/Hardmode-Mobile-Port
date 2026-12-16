@@ -63,7 +63,11 @@ function scrHMExplosionSource1115(_source) {
     var _messenger=_source[$ "hm_messenger_owner1116"]??noone;
     if(_owner==noone && _messenger==noone) return;
     // Ownership survives deflection, secondary explosions and owner death.
-    if(_owner!=noone) hm_rocket_owner1115=_owner;
+    if(_owner!=noone) {
+        hm_rocket_owner1115=_owner;
+        hm_reflected121=(_source[$ "hm_reflected121"]??false) || (instance_exists(_owner) && (_owner[$ "name"]??"")=="GunGod" && scrHMReflected121(_source));
+        if(hm_reflected121) team=team_player;
+    }
     if(_messenger!=noone) hm_messenger_owner1116=_messenger;
     hm_rocket_nochain1116=_source[$ "hm_rocket_nochain1116"]??false;
     creator=_source[$ "creator"]??noone;
@@ -72,7 +76,8 @@ function scrHMExplosionSource1115(_source) {
 
 function scrHMSelfRocketImmune1115(_target,_source) {
     if(!scrHMEnabled() || !instance_exists(_target) || !instance_exists(_source)) return false;
-    if((_source[$ "hm_rocket_owner1115"]??noone)==_target) return true;
+    if((_source[$ "hitid"]??HitId.None)==HitId.GoldenSnowTank && (_target[$ "team"]??team_none)==team_popo) return true;
+    if((_source[$ "hm_rocket_owner1115"]??noone)==_target) return (_target[$ "name"]??"")!="GunGod" || !scrHMReflected121(_source);
     if((_source[$ "hm_messenger_owner1116"]??noone)==_target) return true;
     // Delayed source callbacks can carry the immutable owner solely in HitId.
     var _hitid=_source[$ "hitid"]??HitId.None;
@@ -131,6 +136,8 @@ function scrHMGameplayExtra1115() {
         extra_actor1115=hm_arkintide_mod_gml_hm_extra_spawn(_kind,player.x+180,player.y);
         scrHMGameplayCheck(instance_exists(extra_actor1115),"extra fixture uses the production factory: "+_kind);
         extra_max1115=extra_actor1115.max_hp;
+        scrHMGameplayCheck(abs(extra_max1115-extra_actor1115.hm_extra_base_hp121*(1+.05*GameCont.loops))<.001,"extra receives one additive 5% per loop");
+        scrHMGameplayCheck(extra_actor1115.hm_extra_attack_at==GameCont.hm_extra_room_started+90,"three seconds before extra attacks");
         extra_spawn_frame1115=current_frame;
         extra_start1115={x:extra_actor1115.x,y:extra_actor1115.y,angle:extra_actor1115[$ "angle"]??0};
     }
@@ -141,7 +148,7 @@ function scrHMGameplayExtra1115() {
         scrHMGameplayCheck(!scrHMCursedCrystalMove118(0,500,1) && x==_before_x && y==_before_y,
             "real cursed blink cannot land outside floor");
     }
-    if((_kind=="bandit"||_kind=="junglebandit") && ticks==40) {
+    if((_kind=="bandit"||_kind=="junglebandit"||_kind=="snowbandit") && ticks==40) {
         with(extra_actor1115) {
             hm_arkintide_mod_gml_hm_extra_event(ev_alarm,5);
             hm_bosses_bossintros_mod_gml_boss_trigger("",mskNone,mskNone,mskNone,target,0);
@@ -208,9 +215,9 @@ function scrHMGameplayExtra1115() {
             "extra Hunter death creates no normal boss outro or normal corpse marker");
         extra_complete1115=true;
     }
-    if((_kind=="bandit"||_kind=="junglebandit") && ticks==60)
+    if((_kind=="bandit"||_kind=="junglebandit"||_kind=="snowbandit") && ticks==60)
         scr_hit(extra_actor1115,extra_actor1115.hp+100,HitId.Player);
-    if((_kind=="bandit"||_kind=="junglebandit") && ticks==90) {
+    if((_kind=="bandit"||_kind=="junglebandit"||_kind=="snowbandit") && ticks==90) {
         scrHMGameplayCheck(!instance_exists(extra_actor1115),"actual extra bandit completes death before outro observation");
         scrHMGameplayCheck(!UberCont.bossintro && !instance_exists(HMWorld.hm_portrait_active),
             "extra bandit death does not play an outro");
@@ -252,8 +259,8 @@ function scrHMGameplayRocket1115() {
     with(JockRocket) if((self[$ "hm_rocket_owner1115"]??noone)==_boss.id) _rocket=id;
     scrHMGameplayCheck(instance_exists(_rocket),"real boss attack emits a rocket with its immutable launcher");
     var _owner=_boss.id,_before=_boss.hp;
-    // A reflected rocket retains the original launcher's immunity.
-    _rocket.creator=player.id;_rocket.team=player.team;_rocket.x=_boss.x;_rocket.y=_boss.y;
+    // Native, unreflected rockets retain the original launcher immunity.
+    _rocket.x=_boss.x;_rocket.y=_boss.y;
     with(Explosion) instance_destroy(id,false);
     instance_destroy(_rocket);
     var _blasts=[];
@@ -362,4 +369,9 @@ function scrHMGameplayBoss1116() {
         scrHMGameplayCheck(_boss.hp==_hp-1,"Messenger continues to take external explosion damage");
         show_debug_message("HARDMODE BOSS1116 PASS "+json_stringify({yv_shots:4,half_turn:2,full_turn:4,dog_bouncers:_bouncers}));
     }
+}
+
+function scrHMReflected121(_source) {
+    return instance_exists(_source) && ((_source[$ "hm_reflected121"]??false)
+        || (_source[$ "deflected"]??false) || (_source[$ "team"]??team_none)==team_player);
 }

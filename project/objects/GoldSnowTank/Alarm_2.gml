@@ -1,11 +1,14 @@
 if ammo {
     if ammo == 16 {
-        with instance_create(x, y, JockRocket) {
+        with instance_create(x, y, IDPDRocket) {
             hitid = other.hitid
+            hm_gold_tank_rocket122=true
+            accel=0.3
+            maxspeed=5*timescale
             motion_add(other.gunangle, (2) * timescale)
-            sprite_index = sprGoldRocket
             image_angle = direction
-            team = other.team
+            team = team_popo
+            creator = other.id
         }
 
         snd_play_hit_big(sndGoldTankPreShoot, 0.2)
@@ -13,16 +16,22 @@ if ammo {
 
     snd_play_hit_big(sndGoldTankShoot, 0.2)
 
-    with instance_create(x, y, EnemyBullet4) {
+    with instance_create(x, y, IDPDBullet) {
         motion_add(other.gunangle + sin(other.wave) * 15, (12) * timescale)
-        team = other.team
+        team = team_popo
+        creator = other.id
+        sprite_index = sprIDPDBullet
+        spr_fade = sprIDPDBulletHit
         hitid = other.hitid
         image_angle = direction
     }
 
-    with instance_create(x, y, EnemyBullet4) {
+    with instance_create(x, y, IDPDBullet) {
         motion_add(other.gunangle - sin(other.wave) * 15, (12) * timescale)
-        team = other.team
+        team = team_popo
+        creator = other.id
+        sprite_index = sprIDPDBullet
+        spr_fade = sprIDPDBulletHit
         hitid = other.hitid
         image_angle = direction
     }

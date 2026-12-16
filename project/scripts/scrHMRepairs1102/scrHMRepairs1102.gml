@@ -63,7 +63,7 @@ function scrHMReplacementActor1102() {
 }
 function scrHMReplacementTick1102() {
     if(!instance_exists(GameCont)||instance_exists(GenCont)||!instance_exists(Player)
-       ||GameCont.loops<1||!scrHMReplacementArea1102()) return;
+       ||GameCont.loops<1+UberCont.hardmode||!scrHMReplacementArea1102()) return;
     if((self[$ "hm_gungod_rolled"]??false) && !hm_gungod_replaced) return;
     var _original=noone;
     with(enemy) if(hm_arkintide_mod_gml_hm_stage_boss_actor() && !scrHMReplacementActor1102()) {_original=id;break;}
@@ -111,7 +111,16 @@ function scrHMChiefCreate1102(_x,_y) {
     return _actor;
 }
 function scrHMChiefStep1102() {
-    if(!(self[$ "hm_chief1102"]??false)) return false;
+    if(!(self[$ "hm_chief1102"]??false)) {
+        if(GameCont.loops>=1 && !(self[$ "hm_chief_hq121"]??false) && intro>0 && hp>0
+            && !instance_exists(LastIntro) && !instance_exists(LastCutscene) && drawspr!=sprLastWarpIn
+            && alarm[6]<0 && alarm[7]<0 && !lockstep_stop && !UberCont.paused && !UberCont.bossintro
+            && !(self[$ "hm_portrait_frozen"]??false)) {
+            scrHMChiefCombatStart121(true);
+            return true;
+        }
+        return false;
+    }
     if(lockstep_stop || UberCont.paused || (self[$ "hm_portrait_frozen"]??false)) return true;
     if(hp<=0) {instance_destroy();return true;}
     if(hm_chief_arrival1102>0) {
@@ -135,14 +144,14 @@ function scrHMChiefStep1102() {
         scrHMBossCamera1101(id,false);
         if(instance_exists(HMWorld.hm_portrait_active) || (self[$ "hm_portrait_frozen"]??false)) return true;
         hm_chief_combat1115=true;
-        alarm[1]=10;
+        scrHMChiefCombatStart121(false);
         return true;
     }
     scrHMBossCamera1101(id,false);
     return self[$ "hm_portrait_frozen"]??false;
 }
 function scrHMChiefAlarm1115() {
-    if(!scrHMEnabled() || !(self[$ "hm_chief1102"]??false)) return false;
+    if(!scrHMEnabled() || !((self[$ "hm_chief1102"]??false) || (self[$ "hm_chief_clock122"]??false))) return false;
     return !(self[$ "hm_chief_combat1115"]??false) || lockstep_stop || UberCont.paused
         || UberCont.bossintro || (self[$ "hm_portrait_frozen"]??false);
 }
@@ -152,13 +161,30 @@ function scrHMChiefSpeed1115() {
     return 1;
 }
 function scrHMChiefAction1115() {
-    // Native alarms already advance once at the host's selected frame rate.
-    // Advancing them again here changed desktop cadence and could duplicate
-    // an attack during the same frame.
-    return;
+    // NTT b25 runs alarms 1..5 in order, advancing once per physical Step.
+    // Restore the full alarm table during dispatch so Alarm 2 can delay Alarm 5.
+    if(!(self[$ "hm_chief_clock122"]??false)) return;
+    if(lockstep_stop || UberCont.paused || UberCont.bossintro || hp<=0
+        || (self[$ "hm_portrait_frozen"]??false)) return;
+    for(var _i=1;_i<=5;_i++) {
+        if(hm_chief_timers122[_i]<0) continue;
+        hm_chief_timers122[_i]-=timescale;
+        if(hm_chief_timers122[_i]>0) continue;
+        hm_chief_timers122[_i]=-1;
+        for(var _k=1;_k<=5;_k++) alarm[_k]=hm_chief_timers122[_k];
+        event_perform(ev_alarm,_i);
+        if(!instance_exists(id)) return;
+        for(var _k=1;_k<=5;_k++) {
+            hm_chief_timers122[_k]=alarm[_k];
+            alarm[_k]=-1;
+        }
+        // Combat must never schedule a second entrance.
+        alarm[6]=-1;alarm[7]=-1;
+    }
 }
+
 function scrHMChiefSummon1115() {
-    if(!(self[$ "hm_chief1102"]??false) || scrHMChiefAlarm1115() || hp<=0) return;
+    if(!((self[$ "hm_chief1102"]??false) || (self[$ "hm_chief_hq121"]??false)) || scrHMChiefAlarm1115() || hp<=0) return;
     // The replacement encounter needs the HQ reinforcement gate as well as
     // the Captain's own teleport attack. Reuse the ordinary animated gate.
     var _gate=instance_create(x,y,IDPDSpawn);
@@ -225,38 +251,10 @@ function scrHMPoliceGroup1115() {
     }
 }
 
-function scrHMThronePlayerGround1115() {
-    if(!scrHMEnabled() || !instance_exists(GameCont) || instance_exists(GenCont)
-       || GameCont.area!=scrHMAreaResolve("throne") || !scrHMThroneSecond1104()
-       || (self[$ "fallenable"]??-1)==1 || (variable_instance_get(GameCont, "hm_followup_throne_second_dead")??false)) return;
-    // Phase two removes the hall's walls. Its surviving Floor cells, rather
-    // than an obsolete wall mask, define the platform the player can walk on.
-    var _valid=position_meeting(x,y,Floor) && !place_meeting(x,y,Wall);
-    if(_valid) {hm_platform_x1115=x;hm_platform_y1115=y;return;}
-    var _sx=self[$ "hm_platform_x1115"]??xprevious;
-    var _sy=self[$ "hm_platform_y1115"]??yprevious;
-    if(position_meeting(_sx,_sy,Floor) && !place_meeting(_sx,_sy,Wall)) {
-        var _nx=x,_ny=y;
-        if(!position_meeting(_nx,_sy,Floor) || place_meeting(_nx,_sy,Wall)) {_nx=_sx;hspeed=0;}
-        if(!position_meeting(_nx,_ny,Floor) || place_meeting(_nx,_ny,Wall)) {_ny=_sy;vspeed=0;}
-        x=_nx;y=_ny;
-    } else {
-        var _floor=noone,_best=infinity;
-        with(Floor) {
-            var _dx=x+16-other.x,_dy=y+16-other.y,_d=_dx*_dx+_dy*_dy;
-            if(_d>=_best) continue;
-            with(other) if(!place_meeting(other.x+16,other.y+16,Wall)) {_floor=other.id;_best=_d;}
-        }
-        if(instance_exists(_floor)) {x=_floor.x+16;y=_floor.y+16;speed=0;}
-    }
-    xprevious=x;yprevious=y;hm_platform_x1115=x;hm_platform_y1115=y;
-}
 function scrHMChiefBallBurst1102() {
 if(!scrHMEnabled()||!instance_exists(GameCont)) return false;
-    // Own the complete burst: appending Loop beams to the native ten leaves
-    // uneven gaps. One native random draw anchors every speed layer, while
-    // the complete ten-plus-Loop beam count divides the same full circle.
-    var _beams=10+max(0,floor(GameCont.loops)),_angle=random_angle,_velocity=4;
+    // The large balls fan out at launch. Each always splits into ten beams.
+    var _beams=10,_angle=random_angle,_velocity=4;
     var _spacing=360/_beams,_source=self[$ "creator"]??noone;
     repeat(8) {
         for(var _beam=0;_beam<_beams;++_beam) {
@@ -267,4 +265,17 @@ if(!scrHMEnabled()||!instance_exists(GameCont)) return false;
         _velocity+=.6;
     }
     return true;
+}
+
+function scrHMChiefCombatStart121(_native) {
+    // Only combat is shared. Native LastDie and the HQ portal retain ownership.
+    hm_chief_hq121=_native;hm_chief_combat1115=true;hm_chief_summons1115=0;
+    team=team_popo;intro=1;speed=0;walk=0;ammo=0;charge=0;attacktype=0;introcharge=0;
+    drawspr=sprLastIdle;drawimg=0;
+    for(var _a=1;_a<=7;_a++) alarm[_a]=-1;
+    hm_chief_clock122=GameCont.loops>=1;
+    if(hm_chief_clock122) {
+        hm_chief_timers122=array_create(6,-1);
+        hm_chief_timers122[1]=10;
+    } else alarm[1]=10;
 }

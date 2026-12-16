@@ -1,23 +1,7 @@
-# Building Hardmode 1.1.9 / build 23
+# Hardmode 1.2.2 (build 27)
 
-Use the maintained GameMaker project at `project/nuclearthronemobile.yyp`
-and the release settings in `release_config.py`. Supply a compatible
-GameMaker toolchain, the original game and Hardmode b24 resources, the native
-runners and your private signing files separately.
+Open project/nuclearthronemobile.yyp with the compatible GameMaker toolchain. Supply the matching game resources, Hardmode b25 and IGOTGUNZ v9 inputs, platform runners and signing identity privately. The repository contains text sources only.
 
-```powershell
-pwsh -File build_local.ps1 -Target windows
-pwsh -File build_local.ps1 -Target android
-python -B package_mobile.py android
-python -B patch_android109.py
-pwsh -File assemble_android.ps1
-python -B validate_android.py
-pwsh -File build_local.ps1 -Target ios
-python -B package_mobile.py ios
-```
+Use build_local.ps1 for the Windows, Android and iOS targets. package_mobile121.py accepts the target, the supplied 1.2.0 runner package and an output path. Adapt the local toolchain and signing paths before building. Validate the package ID, build number and Android certificate. Sign the iOS package before device testing.
 
-The Windows host verifies generation, boss behavior and save/resume at 30
-and 60 FPS through private, muted test runs. Android and iOS packages are
-verified against their freshly compiled game resources. The IPA uses a
-compatible retained runner and requires re-signing. Phone performance and
-playability require separate device testing.
+Run bake_snow122.py after supplying the eight original Snow Big Bandit sprite strips. This builds their frame textures. Rerun the weapon integration if updating IGOTGUNZ. The supplied runner packages provide the native extensions.

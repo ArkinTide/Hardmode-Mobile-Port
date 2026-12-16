@@ -71,6 +71,11 @@ function scrFire(_wep, _consume_ammo = true) {
 			GameCont.hasfiredshots = true
 		}
 	}
+	else if (scrHMIGotGunzWeapon121(_wep)) {
+		// All eight IGOTGUNZ melee callbacks already reverse the swing.
+		// A fresh pickup or a just-swapped offhand can still start at zero.
+		if (wepangle == 0) wepangle = 120
+	}
 	else wepangle *= -1
 	
 	switch (_wep) {

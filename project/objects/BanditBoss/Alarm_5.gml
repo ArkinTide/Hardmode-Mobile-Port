@@ -3,6 +3,7 @@ spr_walk = sprBanditBossWalk
 spr_hurt = sprBanditBossHurt
 spr_dead = sprBanditBossDead
 spr_fire = sprBanditBossFire
+scrHMApplyBanditArt122();
 charge = 0
 
 alarm[1] = 45 + random(30)

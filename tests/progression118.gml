@@ -7,8 +7,8 @@ function scrHMGameplayProgression118() {
     if (string_pos("hqmusic119", mode) == 1) scrHMGameplayHQMusic119();
     if (mode != "clear118") return;
     if (ticks == 20) {
-        var _chance = [0, 5, 10, 15, 100, 100];
-        var _loops = [0, 1, 2, 3, 20, 40];
+        var _chance = [0, 5, 10, 15, 80, 80, 80];
+        var _loops = [0, 1, 2, 3, 16, 20, 40];
         for (var _i = 0; _i < array_length(_loops); ++_i)
             scrHMGameplayCheck(round(scrHMCavesCurseChance118(_loops[_i]) * 100) == _chance[_i],
                 "crystal entrance probability uses five percentage points per loop");

@@ -92,59 +92,85 @@ function scrHMSewerTick1103() {
 function scrHMRadiationFlat1103() {
     var _count=instance_number(Rad);
     if(_count==0) return true;
-    if(_count<16 || !variable_instance_exists(GameCont,"hm_native_controller_id")) return false;
+    if(_count<16 || !variable_instance_exists(GameCont,"hm_native_controller_id")
+        || !instance_exists(Player)) return false;
     var _owner=GameCont.hm_native_controller_id;
     if(!instance_exists(_owner)) return false;
-    // Retain precisely the same snapshot enumeration used by the compiled
-    // adapter, including Rad children and stable global order.
-    var _rads=scrHMInstances(Rad);
-    var _minx=1000000000000000000000000000000,_miny=1000000000000000000000000000000,_maxx=-1000000000000000000000000000000,_maxy=-1000000000000000000000000000000;
-    for(var _i=0;_i<array_length(_rads);++_i) with(_rads[_i]) {
-        var _gx=floor(x/64),_gy=floor(y/64);
+
+    // Exclude pickups already within the player's collection radius before
+    // building the pass-local floor grid. Enemy checks do not move these Rad.
+    var _all=scrHMInstances(Rad),_eligible=[];
+    var _minx=1000000000000000000000000000000,_miny=1000000000000000000000000000000;
+    var _maxx=-1000000000000000000000000000000,_maxy=-1000000000000000000000000000000;
+    for(var _i=0;_i<array_length(_all);++_i) {
+        var _rad=_all[_i];
+        if(!instance_exists(_rad)) continue;
+        if(point_distance(_rad.x,_rad.y,Player.x,Player.y)<=32) continue;
+        array_push(_eligible,_rad);
+        var _gx=floor(_rad.x/64),_gy=floor(_rad.y/64);
         _minx=min(_minx,_gx);_maxx=max(_maxx,_gx);
         _miny=min(_miny,_gy);_maxy=max(_maxy,_gy);
     }
+    var _rad_count=array_length(_eligible);
+    if(_rad_count==0) return true;
     var _width=_maxx-_minx+1,_height=_maxy-_miny+1,_cells=_width*_height;
-    if(_width<=0 || _height<=0 || _cells>65536 || _cells>max(256,_count*8)) return false;
-    var _grid=array_create(_cells,0),_order=0;
-    for(var _i=0;_i<array_length(_rads);++_i) with(_rads[_i]) {
-        hm_rad_order=_order++;
-        var _index=floor(x/64)-_minx+(floor(y/64)-_miny)*_width;
-        var _items=_grid[_index];if(!is_array(_items)) _items=[];
-        array_push(_items,id);_grid[_index]=_items;
+    if(_width<=0 || _height<=0 || _cells>65536 || _cells>max(256,_rad_count*8)) return false;
+
+    // Cell-linked lists retain the original instance ordering. A Rad consumed
+    // by an earlier enemy still links directly to the next item in its cell.
+    var _heads=array_create(_cells,-1),_tails=array_create(_cells,-1);
+    var _links=array_create(_rad_count,-1);
+    for(var _i=0;_i<_rad_count;++_i) {
+        var _rad=_eligible[_i];
+        var _cell=floor(_rad.x/64)-_minx+(floor(_rad.y/64)-_miny)*_width;
+        var _tail=_tails[_cell];
+        if(_tail<0) _heads[_cell]=_i;
+        else _links[_tail]=_i;
+        _tails[_cell]=_i;
+        _rad.hm_rad_order=_i;
     }
+    var _skip_gold=scrHMTankNoRadiation1116();
     var _enemies=scrHMInstances(enemy);
-    for(var _i=0;_i<array_length(_enemies);++_i) if(instance_exists(_enemies[_i])) with(_enemies[_i]) if(team!=3) {
-        var _source=id,_candidates=[];
-        var _x0=max(0,floor((x-32)/64)-_minx),_x1=min(_width-1,floor((x+32)/64)-_minx);
-        var _y0=max(0,floor((y-32)/64)-_miny),_y1=min(_height-1,floor((y+32)/64)-_miny);
+    for(var _i=0;_i<array_length(_enemies);++_i) {
+        var _source=_enemies[_i];
+        if(!instance_exists(_source) || _source.team==3) continue;
+        if(_skip_gold && _source.object_index==GoldSnowTank) continue;
+        var _cursors=[];
+        var _x0=max(0,floor((_source.x-32)/64)-_minx);
+        var _x1=min(_width-1,floor((_source.x+32)/64)-_minx);
+        var _y0=max(0,floor((_source.y-32)/64)-_miny);
+        var _y1=min(_height-1,floor((_source.y+32)/64)-_miny);
         for(var _cy=_y0;_cy<=_y1;++_cy) for(var _cx=_x0;_cx<=_x1;++_cx) {
-            var _items=_grid[_cx+_cy*_width];if(!is_array(_items)) continue;
-            for(var _j=0;_j<array_length(_items);++_j) {
-                var _rad=_items[_j];if(!instance_exists(_rad)) continue;
-                var _dx=x-_rad.x,_dy=y-_rad.y;
-                if(_dx*_dx+_dy*_dy>1024) continue;
-                array_push(_candidates,_rad);
+            var _head=_heads[_cx+_cy*_width];
+            if(_head>=0) array_push(_cursors,_head);
+        }
+        var _cursor_count=array_length(_cursors);
+        while(_cursor_count>0) {
+            var _index=_rad_count,_selected=-1;
+            for(var _j=0;_j<_cursor_count;++_j) {
+                if(_cursors[_j]>=0 && _cursors[_j]<_index) {
+                    _index=_cursors[_j];
+                    _selected=_j;
+                }
             }
-        }
-        for(var _j=1;_j<array_length(_candidates);++_j) {
-            var _value=_candidates[_j],_k=_j-1;
-            while(_k>=0) {if(_candidates[_k].hm_rad_order<=_value.hm_rad_order) break;_candidates[_k+1]=_candidates[_k];_k--;}
-            _candidates[_k+1]=_value;
-        }
-        for(var _j=0;_j<array_length(_candidates);++_j) {
-            var _rad=_candidates[_j];if(!instance_exists(_rad)) continue;
-            with(_rad) if(distance_to_object(_source)<32 && distance_to_object(Player)>32) {
-                scrHMMotionAdd(point_direction(x,y,_source.x,_source.y),.5);
-                if(place_meeting(x,y,_source)) {
-                    instance_create(x,y,RadEat);_source.raddrop+=1;instance_destroy();
+            if(_selected<0) break;
+            _cursors[_selected]=_links[_index];
+            var _rad=_eligible[_index];
+            if(!instance_exists(_rad)) continue;
+            var _dx=_source.x-_rad.x,_dy=_source.y-_rad.y;
+            if(_dx*_dx+_dy*_dy>1024) continue;
+            if(point_distance(_rad.x,_rad.y,_source.x,_source.y)<32) {
+                scrHMMotionAdd(point_direction(_rad.x,_rad.y,_source.x,_source.y),.5);
+                if(place_meeting(_rad.x,_rad.y,_source)) {
+                    instance_create(_rad.x,_rad.y,RadEat);
+                    _source.raddrop+=1;
+                    instance_destroy(_rad);
                 }
             }
         }
     }
     return true;
 }
-
 
 // Oasis presentation-only bubbles keep a bounded visible budget. Combat
 // entities, random draws, and the restored released water queries remain intact.

@@ -159,6 +159,7 @@ function scrHMFilter(_target, _field, _values, _operation) {
         if(_field=="race") _expected=scrHMRaceResolve(_expected);
         _values[_j]=_expected;
     }
+    if(!is_array(_target)) return scrHMFilterOne108(_target,_field,_values,_operation);
     var _found=[],_items=scrHMInstances(_target);
     for(var _i=0;_i<array_length(_items);++_i) {
         var _item=_items[_i],_value=undefined,_match=false;
@@ -248,6 +249,7 @@ function scrHMSoundMusic(_sound) {
             music_sound=snd_play_music(song,true);
         }
         hm_music_desired=_next;
+        hm_music_area112=instance_exists(GameCont)?GameCont.area:area_campfire;
         alarm[0]=-1;
         alarm[1]=-1;alarm[3]=-1;
     }
@@ -266,10 +268,11 @@ function scrHMSoundAmbient(_sound) {
 function scrHMSpriteReplace(_target,_replacement) {
     var _key=string(_target);
     if(!variable_struct_exists(global.hm_sprite_backups,_key)) global.hm_sprite_backups[$ _key]=sprite_duplicate(_target);
-    sprite_assign(_target,_replacement);
+    sprite_assign(_target,_replacement);scrHMWallPaletteReplace106(_target,_replacement);
     return _target;
 }
 function scrHMSpriteRestore(_target) {
+    scrHMWallPaletteRestore106(_target);
     var _key=string(_target);
     if(variable_struct_exists(global.hm_sprite_backups,_key)) sprite_assign(_target,global.hm_sprite_backups[$ _key]);
 }
@@ -285,7 +288,9 @@ function scrHMWeaponResolve(_weapon) {
     return global.hm_weapon_ids[$ _weapon];
 }
 function scrHMWeaponList(_list,_minimum,_maximum) {
+    _maximum=max(_minimum,_maximum);
     for(var _i=1;_i<=maxwep;++_i) {
+        if(!scrHMIGotGunzEnabled121() && scrHMIGotGunzWeapon121(_i)) continue;
         var _area=scr_weapon_get_area(_i);
         if(_area>=_minimum&&_area<=_maximum) ds_list_add(_list,_i);
     }

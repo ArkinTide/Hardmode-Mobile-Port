@@ -9,8 +9,8 @@ function scrHMGameplay1103Bosses() {
             hm_bosses_ravenboss_mod_gml_ravenboss_create(player.x+140,player.y);
             var _bird=noone;with(CustomEnemy) if(name=="BIG BIRD") {_bird=id;break;}
             scrHMGameplayCheck(instance_exists(_bird),"real asynchronous Bird constructor creates its native MOD actor immediately");
-            var _birdbase=round(150*(1+_loop/20));
-            scrHMGameplayCheck(abs(_bird.max_hp-_birdbase*(_loop>0?1.3:1))<.001,"normal Bird has 150 baseline before native scaling and one L1 bonus");
+            var _birdbase=round(110*(1+_loop/20));
+            scrHMGameplayCheck(abs(_bird.max_hp-_birdbase*(_loop>0?1.3:1))<.001,"normal Bird retains mobile scaling after the b25 40-point reduction");
             scrHMGameplayCheck(_bird.hp==_bird.max_hp,"Bird starts at its complete scaled health budget");
             var _gator=hm_bosses_gatorboss_mod_gml_gatorboss_create(player.x+100,player.y);
             var _base=round(120*(1+_loop/20));

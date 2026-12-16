@@ -27,7 +27,10 @@ function scrHMHook(_hook) {
         }
         global.hm_hook_cache[$ _hook]=_codes;
     }
-    for(var _i=0;_i<array_length(_codes);++_i) scrHMInvokeHere(_codes[_i],_args);
+    for(var _i=0;_i<array_length(_codes);++_i) {
+        if(_hook=="step" && _codes[_i]==scrHMScriptRef(hm_IGotGunz_secretweps_mod_gml_step) && !scrHMIGotGunzEnabled121()) continue;
+        scrHMInvokeHere(_codes[_i],_args);
+    }
 }
 
 function scrHMWorldInit() {
@@ -39,9 +42,11 @@ function scrHMWorldInit() {
         var _key=global.hm_module_order[_i];
         scrHMInvokeHere(scrHMScriptRef(global.hm_module_scripts[$ _key].__load),[]);
     }
+    scrHMSnowBigBanditLoad120();
     scrHMHook("init");
     scrHMReportAssets1103();
     scrHMWeaponsInit();
+    scrHMIGotGunzSyncSaved121();
 }
 
 function scrHMWorldBegin() {
@@ -64,9 +69,9 @@ function scrHMWorldStep() {
     // execute immediately and first resume on the following 30 Hz tick.
     // HMWorld can step before the first GameCont Step or a continued run.
     scrHMContentInit1100();
-    scrHMRouteTick1103();scrHML2UltraTick1103();
+    scrHMRouteTick1103();scrHML2UltraTick1103();scrHMThronePlatformTick120();
     scrHMTasksTick(1);
-    if(instance_exists(GameCont)) {scrHMHook("step");scrHMNativeBossHealth1103();}
+    if(instance_exists(GameCont)) {scrHMHook("step");scrHMNativeBossHealth1103();scrHMThroneRadialCleanup120();}
     if(!instance_exists(HMWorld.hm_portrait_active)) with(YVBoss) if(hp>0 && image_alpha>0) scrHMBossCamera1101(id,false);
     if(!instance_exists(HMWorld.hm_portrait_active)) scrHMBossGroupTick115();
 }
@@ -181,6 +186,9 @@ function scrHMWeaponsInit() {
         var _name=string_delete(_key,1,7),_weapon=++maxwep;
         global.hm_weapon_ids[$ _name]=_weapon;
         global.hm_weapon_ids[$ "weapons/"+_name]=_weapon;
+        global.hm_weapon_ids[$ "weapon:"+_name]=_weapon;
+        global.hm_weapon_ids[$ string_lower(_name)]=_weapon;
+        global.hm_weapon_ids[$ string_lower(string_upper(scrHMWeaponProperty(_key,"weapon_name",_name)))]=_weapon;
         global.hm_weapon_keys[$ string(_weapon)]=_key;
         wep_name[_weapon]=string_upper(scrHMWeaponProperty(_key,"weapon_name",_name));
         wep_type[_weapon]=scrHMWeaponProperty(_key,"weapon_type",0);
@@ -208,6 +216,7 @@ function scrHMWeaponFire(_weapon) {
     if(!scrHMEnabled()) return false;
     var _key=global.hm_weapon_keys[$ string(_weapon)];
     if(is_undefined(_key)) return false;
+    if(!scrHMIGotGunzEnabled121() && scrHMIGotGunzWeapon121(_weapon)) return true;
     // NTT dispatches the weapon event on its carrier; top-level other is the
     // carrier too. Do not inherit an unrelated native helper's calling scope.
     with(id) scrHMInvokeHere(scrHMScriptRef(global.hm_module_scripts[$ _key].weapon_fire),[_weapon]);

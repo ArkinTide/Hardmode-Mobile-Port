@@ -3,6 +3,7 @@ if(scrHMEnabled() && (self[$ "hm_portrait_frozen"]??false)) exit;
 if lockstep_stop
 	exit
 
+scrHMIGotGunzApplyPlayer121();
 scrHMWeaponStep();
 var _is_local = scr_player_is_local(index)
 
@@ -536,7 +537,8 @@ if reload > 0 || (breload > 0 && race == Race.Steroids) {
 		if (breload <= 0) {
 			scrPlayerGunReloadFX(bwep)
 			
-			wepflip *= -1
+			if (scr_weapon_is_melee(bwep) && scrHMIGotGunzWeapon121(bwep)) bwepflip *= -1
+			else wepflip *= -1
 			bcan_shoot = true
 			breload = 0
 		}

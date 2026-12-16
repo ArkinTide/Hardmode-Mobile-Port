@@ -105,6 +105,7 @@ function scrHMGameplayTestStep() {
     if(HMWorld.logic_tick) {
         ticks++;
         scrHMGameplayProgression118();
+        if(string_pos("audit122",mode)==1) scrHMAudit122();
         if(string_pos("sync",mode)==1) scrHMGameplaySync1100();
         if(string_pos("sync111",mode)==1) scrHMGameplay1101();
         if(string_pos("sync112",mode)==1) scrHMGameplay1102();
@@ -143,6 +144,8 @@ function scrHMGameplayTestStep() {
         if(mode=="save" || mode=="continue") scrHMGameplaySave();
         if(mode=="boss") scrHMGameplayBoss();
         if(mode=="titank") scrHMGameplayTitank();
+        if(mode=="igotgunz121" && ticks==10) { scrHMCheckIGotGunzChinese121(); scrHMGameplayIGotGunz121(); }
+        if(string_pos("b121",mode)==1) scrHMB121Checks();
         if(mode=="throne") scrHMGameplayThrone();
         if(mode=="hq") scrHMGameplayHQ();
         if(mode=="guardian" || mode=="throne2") scrHMGameplaySpecialBoss();
@@ -197,6 +200,88 @@ function scrHMGameplayRoute() {
         GameCont.can_advance_stage=true;GameCont.is_level_ended=true;
         room_restart();
     }
+}
+
+function scrHMGameplayIGotGunz121() {
+    var _weapon = global.hm_weapon_ids[$ "golden blaster"];
+    scrHMGameplayCheck(scr_weapon_is_valid(_weapon) && scr_weapon_is_golden(_weapon),
+        "IGOTGUNZ golden weapon is registered as a golden weapon");
+    var _stable = scrHMIGotGunzWeaponKey121(_weapon),
+        _race = player.race,
+        _old_stored = UberCont.cwep[_race],
+        _old_start = save_get_value("cswep", _race, scrRaceGetStarterWeapon(_race)),
+        _old_stored_key = save_get_value("hm_cwep", _race, ""),
+        _old_start_key = save_get_value("hm_cswep", _race, ""),
+        _old_toggle = UberCont.opt_hm_igotgunz,
+        _old_primary = player.wep,
+        _old_secondary = player.bwep;
+    scr_loadout_race_set_stored_weapon(_race, _weapon);
+    scr_loadout_race_set_start_weapon(_race, _weapon);
+    UberCont.opt_hm_igotgunz = false;
+    scrHMIGotGunzSyncSaved121();
+    scrHMGameplayCheck(scr_loadout_race_get_stored_weapon(_race) == wep_golden_revolver,
+        "disabled IGOTGUNZ stored gold weapon displays Golden Revolver");
+    scrHMGameplayCheck(scr_loadout_race_get_start_weapon(_race) == wep_golden_revolver,
+        "disabled IGOTGUNZ starting weapon displays Golden Revolver");
+    scrHMGameplayCheck(UberCont.cwep[_race] == wep_golden_revolver
+        && save_get_value("cwep", _race, -1) == wep_golden_revolver
+        && save_get_value("hm_cwep", _race, "") == _stable
+        && save_get_value("hm_cswep", _race, "") == _stable,
+        "fallback keeps the original saved weapon and stable identity");
+    scr_loadout_race_set_stored_weapon(_race, wep_golden_revolver);
+    scrHMGameplayCheck(UberCont.cwep[_race] == wep_golden_revolver
+        && save_get_value("cswep", _race, -1) == wep_golden_revolver
+        && save_get_value("hm_cwep", _race, "") == _stable
+        && save_get_value("hm_cswep", _race, "") == _stable,
+        "saving the disabled fallback keeps the original weapon recoverable");
+    // Pass through the same map serialization and options update as a cold boot.
+    var _original_map=UberCont.saveData;
+    save_set_value("game","hm_igotgunz",false);
+    UberCont.saveData=json_decode(json_encode(_original_map));
+    UberCont.cwep[_race]=save_get_value("cwep",_race,0);
+    scrOptionsUpdate();
+    scrHMGameplayCheck(!scrHMIGotGunzEnabled121() && UberCont.cwep[_race]==wep_golden_revolver
+        && save_get_value("hm_cswep",_race,"")==_stable,"disabled save survives a JSON round trip");
+    save_set_value("game","hm_igotgunz",true);
+    scrOptionsUpdate();
+    scrHMGameplayCheck(scr_loadout_race_get_stored_weapon(_race) == _weapon
+        && scr_loadout_race_get_start_weapon(_race) == _weapon
+        && UberCont.cwep[_race] == _weapon
+        && save_get_value("cswep", _race, -1) == _weapon,
+        "reenabling IGOTGUNZ restores the original saved golden weapon");
+    ds_map_destroy(UberCont.saveData);
+    UberCont.saveData=_original_map;
+    save_set_value("game","hm_igotgunz",_old_toggle);
+    player.wep = _weapon;
+    player.bwep = _weapon;
+    UberCont.opt_hm_igotgunz = false;
+    with(player) scrHMIGotGunzApplyPlayer121();
+    scrHMGameplayCheck(player.wep == wep_golden_revolver && player.bwep == wep_golden_revolver,
+        "equipped IGOTGUNZ weapons safely fall back while disabled");
+    UberCont.opt_hm_igotgunz = true;
+    with(player) scrHMIGotGunzApplyPlayer121();
+    scrHMGameplayCheck(player.wep == _weapon && player.bwep == _weapon,
+        "reenabling IGOTGUNZ restores both equipped weapon slots");
+    var _tested=0;
+    for(var _id121=1;_id121<=maxwep;_id121++) if(scrHMIGotGunzWeapon121(_id121) && scr_weapon_is_golden(_id121)) {
+        scr_loadout_race_set_stored_weapon(_race,_id121);
+        UberCont.opt_hm_igotgunz=false;
+        scrHMIGotGunzSyncSaved121();
+        scrHMGameplayCheck(scr_loadout_race_get_stored_weapon(_race)==wep_golden_revolver && scr_loadout_race_get_start_weapon(_race)==wep_golden_revolver,"disabled gold "+string(_id121));
+        UberCont.opt_hm_igotgunz=true;
+        scrHMIGotGunzSyncSaved121();
+        scrHMGameplayCheck(UberCont.cwep[_race]==_id121 && scr_loadout_race_get_start_weapon(_race)==_id121,"restored gold "+string(_id121));
+        _tested++;
+    }
+    scrHMGameplayCheck(_tested==11,"all eleven golden weapons round-trip");
+    player.wep = _old_primary;
+    player.bwep = _old_secondary;
+    UberCont.opt_hm_igotgunz = _old_toggle;
+    UberCont.cwep[_race] = _old_stored;
+    save_set_value("cwep", _race, _old_stored);
+    save_set_value("cswep", _race, _old_start);
+    save_set_value("hm_cwep", _race, _old_stored_key);
+    save_set_value("hm_cswep", _race, _old_start_key);
 }
 
 function scrHMGameplayIsBoss() {
@@ -302,6 +387,7 @@ function scrHMGameplayTitank() {
             else if(!can_die) _feet++;
         }
         scrHMGameplayCheck(instance_exists(_tank),"Titank naturally spawned after city kills");
+        scrHMGameplayCheck(!HMWorld.hm_titank_entering,"live tank releases the entrance blocker");
         scrHMGameplayCheck(_feet==_tank.legs,"all Titank leg damage receivers exist");
         scrHMGameplayCheck(!instance_exists(Portal),"no exit before Titank is defeated");
         player.x=_tank.x+80;player.y=_tank.y+100;
@@ -3941,4 +4027,319 @@ function scrHMGameplayControl1108() {
     repeat(60) _budget=scrHMClockBudget1117(_budget,60,60,.1,true,true);
     scrHMGameplayCheck(!_budget.limited && !_budget.probe && _budget.retry==5,
         "a healthy 60 Hz recovery clears the backoff");
+}
+
+function scrHMB121Checks() {
+    if(mode=="b121swing") {
+        if(ticks==1) scrHMGameplayLane107();
+        if(ticks==5) {
+            var _melees=0;
+            for (var _n=1;_n<=maxwep;++_n) {
+                if(!scrHMIGotGunzWeapon121(_n) || !scr_weapon_is_melee(_n)) continue;
+                _melees++;
+                with(player) {
+                    wep=_n;wepangle=120;gunangle=0;infammo=true;
+                    scrFire(wep,false);
+                    scrHMGameplayCheck(wepangle==-120,"mod melee swings forward: "+string(_n));
+                    scrFire(wep,false);
+                    scrHMGameplayCheck(wepangle==120,"mod melee swings back: "+string(_n));
+                    wep=wep_revolver;wepangle=0;bwep=_n;bwepangle=0;
+                    scrSwapWeps(false);scrFire(wep,false);scrSwapWeps(false);
+                    scrHMGameplayCheck(wepangle==0 && abs(bwepangle)==120,"offhand swing from zero: "+string(_n));
+                    speed=0;
+                }
+            }
+            scrHMGameplayCheck(_melees==8,"all eight melee weapons exercised");
+            with(player) {
+                wep=wep_wrench;wepangle=120;scrFire(wep,false);
+                scrHMGameplayCheck(wepangle==-120,"stock wrench keeps one swing");
+                wep=wep_revolver;wepangle=0;bwep=wep_none;speed=0;
+            }
+        }
+        if(ticks==15) {
+            with(Lightning) instance_destroy(id,false);
+            with(player) {
+                wep=global.hm_weapon_ids[$ "golden lightning pistol"];
+                infammo=false;ammo[Ammo.Energy]=2;gunangle=0;accuracy=0;reload=0;can_shoot=true;
+                var _pressed=KeyCont.press_fire[index];
+                KeyCont.press_fire[index]=true;
+                scrPlayerFiring();
+                KeyCont.press_fire[index]=_pressed;
+                scrHMGameplayCheck(ammo[Ammo.Energy]==1 && reload==11,"gold lightning pistol fires through player input");
+            }
+            var _far=0, _slice=noone, _owned=0;
+            with(Lightning) if(team==team_player && creator==other.player.id) {
+                ++_owned;
+                var _dist=point_distance(x,y,other.player.x,other.player.y);
+                if(_dist>_far) {_far=_dist;_slice=id;}
+            }
+            scrHMGameplayCheck(_owned>=16 && _far>48,"gold pistol produces an extended player-owned arc");
+            igg_target=instance_create(_slice.x,_slice.y,Bandit);
+            igg_before_kills=GameCont.kills;
+        }
+        if(ticks==19) scrHMGameplayCheck(!instance_exists(igg_target) && GameCont.kills>igg_before_kills,"lightning kills a distant bandit through normal collision");
+        return;
+    }
+    if(mode=="b121skin") {
+        if(ticks==5) {
+            scrHMGameplayLane107();
+            scrHMGameplayCheck(scrHMPoliceArea107(GameCont.area),"real HQ area");
+            for(var _j=0;_j<2;_j++) {
+                var _t=instance_create(player.x+128,player.y,_j?SnowTank:GoldSnowTank);
+                scrHMGameplayCheck(_t.object_index==GoldSnowTank && _t.sprite_index==sprHM_areas_city_area_49
+                    && _t.spr_idle==sprHM_areas_city_area_49 && _t.spr_walk==sprHM_areas_city_area_50
+                    && _t.spr_hurt==sprHM_areas_city_area_52 && _t.spr_dead==sprHM_areas_city_area_51,
+                    "HQ native and converted tanks have the full police skin");
+                scrHMGameplayCheck(_t.team==team_popo && (GameCont.loops>=3 || _t.raddrop==0),"HQ skin preserves police team and early drops");
+                instance_destroy(_t);
+                var _fx=instance_nearest(player.x+128,player.y,SnowTankExplode);
+                scrHMGameplayCheck(instance_exists(_fx) && _fx.sprite_index==sprHM_areas_city_area_53,"police explosion strip");
+                with(_fx) event_perform(ev_alarm,1);
+                var _wrecks=0;
+                with(Corpse) {
+
+                    if(sprite_index==sprHM_areas_city_area_51) _wrecks++;
+                }
+                scrHMGameplayCheck(_wrecks==_j+1,"one police wreck per tank");
+                scrHMGameplayCheck(instance_exists(PopoExplosion),"police blast");
+            }
+        }
+        return;
+    }
+
+    if(mode=="b121weapons") {
+        if(ticks==1) {
+            scrHMGameplayLane107(); igg_list=[];
+            for(var _i=1;_i<=maxwep;_i++) if(scrHMIGotGunzWeapon121(_i)) array_push(igg_list,_i);
+            scrHMGameplayCheck(array_length(igg_list)==68,"all weapons enumerated");
+        }
+        if(ticks>=5 && ticks<=5+67*5 && (ticks-5) mod 5==0) {
+            var _id=igg_list[(ticks-5) div 5];
+            show_debug_message("IGG121 FIRE "+string(_id)+" "+scrHMIGotGunzWeaponKey121(_id));
+            with(player) {
+                wep=_id;bwep=wep_revolver;reload=0;breload=0;infammo=true;gunangle=0;
+                scrFire(_id,false);
+            }
+            shots++;
+        }
+        if(ticks==380) scrHMGameplayCheck(shots==68 && instance_exists(player),"all IGOTGUNZ fire events completed");
+        return;
+    }
+    if(ticks!=10) return;
+    var _race=player.race,_gold=global.hm_weapon_ids[$ "golden blaster"],_second=global.hm_weapon_ids[$ "golden cracker"];
+    if(mode=="b121write") {
+        save_set_value("game","hm_igotgunz",true);scrOptionsUpdate();
+        scr_loadout_race_set_stored_weapon(_race,_gold);
+        scr_loadout_race_set_stored_weapon(Race.Crystal,_second);
+        save_set_value("game","hm_igotgunz",false);scrOptionsUpdate();
+        scrHMGameplayCheck(UberCont.cwep[_race]==wep_golden_revolver && UberCont.cwep[Race.Crystal]==wep_golden_revolver,"gold save disabled");
+        scrSave();
+        return;
+    }
+    if(mode=="b121read") {
+        scrHMGameplayCheck(!scrHMIGotGunzEnabled121() && UberCont.cwep[_race]==wep_golden_revolver && scr_loadout_race_get_start_weapon(_race)==wep_golden_revolver,"fallback loaded after restart");
+        save_set_value("game","hm_igotgunz",true);scrOptionsUpdate();
+        scrHMGameplayCheck(UberCont.cwep[_race]==_gold && UberCont.cwep[Race.Crystal]==_second && scr_loadout_race_get_start_weapon(_race)==_gold && scr_loadout_race_get_start_weapon(Race.Crystal)==_second,"two independent gold saves restored");
+        scrSave();
+        return;
+    }
+    if(mode=="b121verify") {
+        scrHMGameplayCheck(scrHMIGotGunzEnabled121() && UberCont.cwep[_race]==_gold && UberCont.cwep[Race.Crystal]==_second,"restored gold persists through a second restart");
+        return;
+    }
+    scrHMGameplayLane107();
+    UberCont.opt_bossintro=0;scrHMModSet("mod","options","intropan","0");
+    var _px=player.x+120,_py=player.y;
+    if(mode=="b121fight") {
+        var _boss=hm_bosses_gungod_mod_gml_GunGod_create(_px,_py);
+        var _shot=instance_create(_px,_py,Bullet1),_hp=_boss.hp;
+        _shot.team=team_enemy;_shot.hitid=_boss.hitid;_shot.creator=_boss.id;
+        with(_shot) scr_projectile_hit(_boss,2);
+        scrHMGameplayCheck(_boss.hp==_hp,"boss immune to own unreflected fire");
+        _shot.team=team_player;_shot.deflected=true;
+        with(_shot) scr_projectile_hit(_boss,2);
+        scrHMGameplayCheck(_boss.hp==_hp-2,"reflected Gun God bullet deals damage");
+        instance_destroy(_boss,false);instance_destroy(_shot,false);
+        var _tank=instance_create(_px,_py,GoldSnowTank),_grunt=instance_create(_px+55,_py,Grunt);
+        scrHMGameplayCheck(_tank.spr_idle==sprGoldTankIdle,"non-HQ keeps the regular gold skin");
+        _tank.ammo=16;
+        with(_tank) repeat(16) event_perform(ev_alarm,2);
+        var _blue=0,_red=0,_rocket=0;
+        with(IDPDBullet) if((self[$ "creator"]??noone)==_tank.id) {
+            if(team==team_popo && sprite_index==sprIDPDBullet && !scr_can_hit(_grunt,false)) _blue++;
+            instance_destroy(id,false);
+        }
+        with(EnemyBullet4) if((self[$ "creator"]??noone)==_tank.id) _red++;
+        with(IDPDRocket) if((self[$ "creator"]??noone)==_tank.id) {
+            if(team==team_popo && !scr_can_hit(_grunt,false) && hm_gold_tank_rocket122 && accel==.3 && maxspeed==5*timescale && abs(speed-2*timescale)<.01) _rocket++;
+            instance_destroy(id,false);
+        }
+        show_debug_message("HM121 TANK "+json_stringify({blue:_blue,red:_red,rocket:_rocket,grunt:_grunt.team}));
+        scrHMGameplayCheck(_blue==32 && _red==0 && _rocket==1,"all 16 gold tank volleys exclude IDPD");
+        instance_destroy(_tank);
+        with(SnowTankExplode) if(sprite_index==sprGoldTankExplode) event_perform(ev_alarm,1);
+        var _popo=false;
+        with(PopoExplosion) if(hitid==HitId.GoldenSnowTank) _popo=team==team_popo && !scr_can_hit(_grunt,false);
+        scrHMGameplayCheck(_popo,"IDPD blast on death");
+        hm_bosses_guardianboss_mod_gml_GuardianStatue_create(_px+800,_py);
+        var _held=false;
+        with(CustomObject) if(name=="guardianstatue") {
+            rot=55;repeat(20) hm_bosses_guardianboss_mod_gml_GuardianStatue_step();
+            _held=rot==55;
+        }
+        scrHMGameplayCheck(_held,"offscreen pillar retains its charge");
+        return;
+    }
+    if(mode=="b121chief") {
+        var _chief=instance_create(_px,_py,Last);
+        with(_chief) {
+            intro=1;alarm[6]=-1;alarm[7]=-1;drawspr=sprLastIdle;
+            scrHMChiefStep1102();
+            scrHMGameplayCheck(hm_chief_hq121 && hm_chief_timers122[1]==10 && alarm[1]==-1 && !(self[$ "hm_chief1102"]??false),"native HQ entrance and death retained");
+            drawspr=sprLastWarpIn;target=other.player;
+            event_perform(ev_alarm,5);
+            scrHMGameplayCheck(alarm[1]==max(1,round((10+hp/max_hp*15)*.8)) && hm_chief_summons1115==1,"shared native attack cooldown and gate");
+        }
+        var _angles=[];
+        with(LastBall) if((self[$ "creator"]??noone)==_chief.id) array_push(_angles,direction);
+        scrHMGameplayCheck(array_length(_angles)==GameCont.loops && abs(angle_difference(_angles[0],_angles[1]))>0,"loop ball count and fan");
+        instance_destroy(_chief,false);
+        return;
+    }
+    if(mode=="b121h2") {
+        var _roller=instance_create(0,0,CustomObject),_boss=instance_create(_px,_py,BanditBoss);
+        _boss.newintro=-1;
+        UberCont.hardmode=true;GameCont.loops=1;
+        with(_roller) scrHMReplacementTick1102();
+        scrHMGameplayCheck(!variable_instance_exists(_roller,"hm_gungod_rolled") && instance_exists(_boss),"no H1 replacement");
+        GameCont.loops=2;
+        with(_roller) scrHMReplacementTick1102();
+        scrHMGameplayCheck(variable_instance_exists(_roller,"hm_gungod_rolled"),"H2 rolls normally");
+    }
+}
+
+function scrHMCheckIGotGunzChinese121() {
+    var _previous = UberCont.opt_language;
+    scrLanguageSet("Simplified Chinese");
+    var _seen=0, _distinct={};
+    for (var _id=1;_id<=maxwep;++_id) {
+        if (!scrHMIGotGunzWeapon121(_id)) continue;
+        var _k=scrHMIGotGunzWeaponKey121(_id);
+        var _label=loc("Weapons",_id,"Name",scr_weapon_get_name(_id));
+        var _hint=loc("Weapons",_id,"Tip",scr_weapon_get_text(_id));
+        var _entry=scrHMLocalizationCatalog();
+        scrHMGameplayCheck(_label==_entry[$ string_upper(_k)+":NAME"] && _label!=wep_name[_id] && !(_distinct[$ _label]??false),"IGG Chinese name "+_k);
+        scrHMGameplayCheck(_hint==_entry[$ string_upper(_k)+":TIP"] && _hint!=wep_text[_id],"IGG Chinese text "+_k);
+        _distinct[$ _label]=true;
+        ++_seen;
+    }
+    scrHMGameplayCheck(_seen==68 && scrHMLocalize("IGOTGUNZ")=="枪械扩展" && scrHMLocalize("Golden Seeker")=="黄金追踪弹","IGG Chinese group and hit labels");
+    scrLanguageSet("English");
+    for (var _w=1;_w<=maxwep;++_w) {
+        if (!scrHMIGotGunzWeapon121(_w)) continue;
+        scrHMGameplayCheck(scr_weapon_get_name(_w)==wep_name[_w] && scr_weapon_get_text(_w)==wep_text[_w],"original English "+string(_w));
+    }
+    scrLanguageSet(_previous);
+}
+
+function scrHMAudit122() {
+    if(ticks==8 && mode=="audit122extra") {
+        var _want=variable_instance_get(GameCont,"hm_extra_rolled122")??-1;
+        var _got=variable_instance_get(GameCont,"hm_extra_arrived122")??0;
+        var _real=0;
+        with(enemy) if(self[$ "hm_natural_extra122"]??false) {
+            _real++;
+            scrHMGameplayCheck(hm_extra && hp>0,"living extra was created by natural room population");
+            if(hm_extra_kind=="snowbandit") {
+                scrHMGameplayCheck(spr_idle==sprSnowBigBanditIdle && spr_walk==sprSnowBigBanditWalk && spr_fire==sprSnowBigBanditFire && spr_hurt==sprSnowBigBanditHurt,"snow extra uses its own base frames");
+                event_perform_object(BanditBoss,ev_alarm,3);
+                scrHMGameplayCheck(spr_idle==sprSnowBigBanditTell && spr_walk==sprSnowBigBanditDash,"snow extra keeps charge frames");
+                event_perform_object(BanditBoss,ev_alarm,5);
+                scrHMGameplayCheck(spr_idle==sprSnowBigBanditIdle && spr_walk==sprSnowBigBanditWalk,"snow extra recovers into snow art");
+            }
+        }
+        show_debug_message("AUDIT122 room="+string(GameCont.area)+" rolled="+string(_want)+" spawned="+string(_got)+" alive="+string(_real));
+        scrHMGameplayCheck(_want>=0 && _want<=hm_arkintide_mod_gml_hm_extra_limit(GameCont.loops),"the real room generator rolled exactly once");
+        scrHMGameplayCheck(_got==_real && (_want==0 || _real>0),"positive natural roll produced enemies");
+        repeat(4) scrHMExtraPopulation1103();
+        scrHMGameplayCheck(GameCont.hm_extra_rolled122==_want && GameCont.hm_extra_arrived122==_got,"no rerolls during room step");
+        var _old=GameCont.area,_sub=GameCont.subarea;
+        for(var _i=0;_i<6;_i++) {
+            GameCont.area=[0,scrHMAreaResolve("end"),scrHMAreaResolve("throne"),area_vault,scrHMAreaResolve("palace"),scrHMAreaResolve("HQ")][_i];
+            GameCont.subarea=_i<4?1:5;
+            scrHMGameplayCheck(scrHMExtraBlocked122(),"excluded area rejects random extra bosses");
+        }
+        GameCont.area=_old;GameCont.subarea=_sub;
+    }
+    if(ticks==8 && mode=="audit122bars") {
+        var _boss=instance_create(player.x+160,player.y,BanditBoss);
+        with(_boss) {
+            max_hp=1000;
+            scrHMGameplayCheck(!scrHMHighStageBar122(),"1000 is not over the threshold");
+            max_hp=1001;
+            scrHMGameplayCheck(scrHMHighStageBar122(),"1001 stage HP moves the bar to the HUD");
+            hm_extra=true;
+            scrHMGameplayCheck(!scrHMHighStageBar122(),"extras stay above their bodies");
+        }
+        instance_destroy(_boss,false);
+        var _custom=instance_create(player.x+160,player.y,CustomEnemy);
+        with(_custom) {
+            name="BIG BIRD";hp=1001;max_hp=1001;team=1;
+            scrHMGameplayCheck(scrHMBossTop1104(),"custom stage boss over 1000 moves to the HUD");
+            hm_extra=true;
+            scrHMGameplayCheck(!scrHMHighStageBar122(),"high HP custom extra is excluded");
+        }
+        instance_destroy(_custom,false);
+    }
+    if(ticks==8 && mode=="audit122mansion") {
+        var _moles=0;
+        with(CustomEnemy) if(name=="Molefish" || name=="Molesarge") _moles++;
+        scrHMGameplayCheck(GameCont.area==area_mansion && _moles>0,"mansion uses custom mole population");
+    }
+    if(ticks==12 && mode=="audit122spacing") {
+        scrHMGameplayLane107();
+        scrHMGunnerSpawn122(14160,14160);
+        scrHMGunnerSpawn122(14160,14160);
+        var _pair=scrHMMatching(CustomEnemy,"name","Minigunner");
+        scrHMGameplayCheck(array_length(_pair)>=2,"nearby minigun spawn keeps both rolls");
+        scrHMGameplayCheck(point_distance(_pair[0].x,_pair[0].y,_pair[1].x,_pair[1].y)>=96,"minigunners are separated");
+    }
+    if(ticks==12 && mode=="audit122sewer") {
+        repeat(4) {instance_create(player.x+90,player.y,Ratking);instance_create(player.x+130,player.y,SuperFireBaller);}
+        scrHMGameplayCheck(scrHMSewerKind122(Ratking)==Rat && scrHMSewerKind122(SuperFireBaller)==FireBaller && scrHMSewerKind122(Gator)==Gator,"sewer caster cap retains the population slot");
+    }
+    if(ticks==12 && mode=="audit122guard") {
+        var _boss=instance_create(player.x+96,player.y,CustomEnemy);
+        GameCont.hm_solo_guardian122=_boss;
+        repeat(3) {
+            instance_create(player.x+64,player.y,Bandit);
+            instance_create(player.x+64,player.y,IDPDSpawn);
+            scrHMGuardianSweep122();
+            scrHMGameplayCheck(instance_number(enemy)==1 && instance_exists(_boss) && !instance_exists(IDPDSpawn) && scrHMExtraBlocked122(),"only Greater Guardian remains after reinforcements");
+        }
+        instance_destroy(_boss,false);
+        scrHMGameplayCheck(!scrHMGuardianOnly122(),"room releases after boss disappears");
+    }
+    if(mode=="audit122gates" && ticks==110) {
+        var _count=0;
+        with(IDPDSpawn) if(self[$ "hm_throne_arrival122"]??false) {
+            _count++;var _d=scrHMExtraPlayerDistance21103(x,y);
+            scrHMGameplayCheck(_d>=5184 && _d<=50176 && visible && !hm_throne_gate_deferred1103,"visible gate remains in the safe ring");
+        }
+        scrHMGameplayCheck(_count==1+3*GameCont.loops,"7-5 uses exactly the NTT police wave size");
+        scrHMGameplayCheck(scrHMExtraBlocked122(),"Throne excludes extra bosses");
+    }
+    if(mode=="audit122hyper" && ticks==3) {
+        var _slug=instance_create(player.x+36,player.y,HyperSlug);
+        scrHMGameplayCheck(_slug.sprite_index==sprPopoSlug && _slug.spr_fade==sprIDPDBulletHit,"blue slug and blue impact");
+        with(_slug) {speed=0;event_perform_object(HyperSlug,ev_step,ev_step_normal);event_perform_object(HyperSlug,ev_other,7);}
+        scrHMGameplayCheck(!instance_exists(_slug),"blue slug expires through native event");
+        var _plain=instance_create(player.x+120,player.y,Explosion);
+        instance_destroy(instance_create(player.x+128,player.y,HyperGrenade));
+        var _changed=0;
+        with(Explosion) if(self[$ "hm_hyper_art122"]??false) {
+            _changed++;scrHMGameplayCheck(mask_index==_plain.mask_index && damage==_plain.damage && sprite_index==_plain.sprite_index,"launcher changes only the draw path");
+        }
+        scrHMGameplayCheck(_changed==1 && _plain.visible,"ordinary explosions remain unchanged");
+    }
 }

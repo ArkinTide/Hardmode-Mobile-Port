@@ -1,5 +1,5 @@
 function scrHMCavesCurseChance118(_loops) {
-    return clamp(_loops * 0.05, 0, 1);
+    return clamp(_loops * 0.05, 0, .8);
 }
 
 function scrHMCavesEntrance118() {
@@ -194,4 +194,9 @@ function scrHMHQMusicTrack119() {
         break;
     }
     return _track;
+}
+
+
+function scrHMPalaceGuardianCandidate120(_roll) {
+    return _roll < .3;
 }

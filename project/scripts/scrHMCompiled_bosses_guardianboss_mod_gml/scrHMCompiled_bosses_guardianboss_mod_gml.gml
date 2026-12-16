@@ -418,15 +418,7 @@ function hm_bosses_guardianboss_mod_gml_GuardianStatue_step() {
 
 if ((distance_to_object(Player) < 100)) {
 
-rot += rdir;
-
-} else {
-
-if ((rot > 0)) {
-
-rot -= 1;
-
-}
+rot += rdir; // Persist charge when the player or camera leaves the pillar.
 
 }
 
@@ -546,6 +538,8 @@ break;
 case 6: // bosses/guardianboss.mod.gml:188
 {
 name = "guardianboss";
+GameCont.hm_solo_guardian122=id;
+scrHMGuardianSweep122();
 ;
 scrHMMaxHealthWrite(id, 420, "=");
 scrHMMaxHealthWrite(id, ((max_hp / 2) * instance_number(Player)), "+=");
@@ -688,7 +682,7 @@ _hm.vars.nearestfloor = instance_nearest(_hm.args[0], _hm.args[1], Floor);
 { var __hm_with16 = scrHMInstances(enemy), __hm_break18=false;
 for (var __hm_index17=0; __hm_index17<array_length(__hm_with16); ++__hm_index17) {
 if(instance_exists(__hm_with16[__hm_index17])) with (__hm_with16[__hm_index17]) {
-hp = 0;
+instance_destroy(id,false);
 }
 if(__hm_break18) break;
 }}
@@ -828,6 +822,7 @@ for (var __hm_index11=0; __hm_index11<array_length(__hm_with10); ++__hm_index11)
 if(instance_exists(__hm_with10[__hm_index11])) with (__hm_with10[__hm_index11]) {
 
 nompportal = 1;
+hm_guardian_victory122=true;
 
 }
 

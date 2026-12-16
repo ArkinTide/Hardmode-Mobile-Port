@@ -123,7 +123,7 @@ break;
 case 12: // bosses/ravenboss.mod.gml:46
 {
 name = "BIG BIRD";
-scrHMMaxHealthWrite(id, 250, "=");
+scrHMMaxHealthWrite(id, 210, "=");
 scrHMMaxHealthWrite(id, ((max_hp / 2) * instance_number(Player)), "+=");
 scrHMMaxHealthWrite(id, ((max_hp / 3) * GameCont.loops), "+=");
 friction = (0.4) * (timescale * timescale);

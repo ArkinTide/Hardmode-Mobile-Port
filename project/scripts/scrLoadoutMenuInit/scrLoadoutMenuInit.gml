@@ -45,7 +45,8 @@ function scr_loadout_race_get_stored_weapon(_race_id) {
 			return race_swep[_race_id]
 		}
 		
-		return _cwep
+		_cwep = scrHMIGotGunzRestore121("cwep", _race_id, _cwep)
+		return scrHMIGotGunzLoadout121(_cwep)
 	}
 	
 	return wep_none
@@ -57,6 +58,8 @@ function scr_loadout_race_set_stored_weapon(_race_id, _weapon_id) {
 	with UberCont {
 		scr_loadout_race_set_start_weapon(_race_id, _weapon_id)
 		cwep[_race_id] = _weapon_id
+		save_set_value("cwep", _race_id, _weapon_id)
+		scrHMIGotGunzRemember121("cwep", _race_id, _weapon_id)
 	}
 }
 
@@ -64,7 +67,9 @@ function scr_loadout_race_set_stored_weapon(_race_id, _weapon_id) {
 /// @praam {Real|Enum.Race} race_id
 function scr_loadout_race_get_start_weapon(_race_id) {
 	with UberCont {
-		return save_get_value("cswep", _race_id, scrRaceGetStarterWeapon(_race_id))
+		var _weapon = save_get_value("cswep", _race_id, scrRaceGetStarterWeapon(_race_id))
+		_weapon = scrHMIGotGunzRestore121("cswep", _race_id, _weapon)
+		return scrHMIGotGunzLoadout121(_weapon)
 	}
 	
 	return wep_none
@@ -82,6 +87,7 @@ function scr_loadout_race_set_start_weapon(_race_id, _weapon_id) {
 		}
 		
 		save_set_value("cswep", _race_id, _weapon_id)
+		scrHMIGotGunzRemember121("cswep", _race_id, _weapon_id)
 	}
 }
 

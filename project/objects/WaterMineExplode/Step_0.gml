@@ -6,6 +6,28 @@ if image_index >= 3 && image_speed > 0 {
 }
 
 if image_index >= 9 && !explode {
+	explode = true
+	if (scrHMEnabled()) {
+		with (instance_create(x, y - 12, Explosion)) hitid = HitId.Mine
+
+		// Desktop Hardmode's MineExplosion uses ten neutral AllyBullets.
+		var _angle = random_angle
+		var _speed = (scr_skill_get(mut_euphoria) ? 6.4 : 8) * timescale
+		repeat (10) {
+			with (instance_create(x, y - 6, AllyBullet)) {
+				motion_add(_angle, _speed)
+				image_angle = direction
+				team = other.mine_team
+				hitid = HitId.Mine
+				sprite_index = sprFireBall
+			}
+			_angle += 36
+		}
+		snd_play(sndOasisExplosion)
+		instance_destroy()
+		exit
+	}
+
 	instance_create(x + orandom(3), y + orandom(3) - 8, Explosion)
 	
 	repeat (12) instance_create(x, y, Bubble)

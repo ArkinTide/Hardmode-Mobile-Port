@@ -281,7 +281,7 @@ function scrPlayerTryUnlockGoldenWeapons(_player) {
 			
 			scr_loadout_race_set_stored_weapon(race, _store)
 			
-			var _name = loc("Weapons", _store, "Name", wep_name[_store])
+			var _name = loc("Weapons", _store, "Name", scr_weapon_get_name(_store))
 	        scrShowUnlockPopup(loc_fmt("Unlock:GoldWeapon:1", "@w%", _name), loc("Unlock:GoldWeapon:2", "@sSTORED"))
 			
 			scrAchievementUnlock(Achievement.GOOD_FIND)

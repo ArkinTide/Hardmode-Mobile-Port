@@ -1,4 +1,5 @@
 function scrHMGameplayProgression118() {
+    if (mode == "b25sync120") scrHMGameplayB25Sync120();
     if (mode == "progression118") scrHMGameplayHQTanks118();
     if (mode == "tankportrait119") scrHMGameplayHQTankPortrait119();
     if (mode == "bossanim119") scrHMGameplayBossAnimation119();
@@ -7,8 +8,8 @@ function scrHMGameplayProgression118() {
     if (string_pos("hqmusic119", mode) == 1) scrHMGameplayHQMusic119();
     if (mode != "clear118") return;
     if (ticks == 20) {
-        var _chance = [0, 5, 10, 15, 100, 100];
-        var _loops = [0, 1, 2, 3, 20, 40];
+        var _chance = [0, 5, 10, 15, 80, 80, 80];
+        var _loops = [0, 1, 2, 3, 16, 20, 40];
         for (var _i = 0; _i < array_length(_loops); ++_i)
             scrHMGameplayCheck(round(scrHMCavesCurseChance118(_loops[_i]) * 100) == _chance[_i],
                 "crystal entrance probability uses five percentage points per loop");
@@ -454,4 +455,17 @@ function scrHMGameplayCrystalAura119() {
         scrHMGameplayCheck(_cursed_count > 0 && _sparkles > 0 && _normal_count == 0,
             "the cursed extra emits the original Curse and sparkle particles while the ordinary variant does not");
     }
+}
+
+
+function scrHMGameplayB25Sync120() {
+    scrHMGameplayCheck(scrHMPalaceGuardianCandidate120(.299) && !scrHMPalaceGuardianCandidate120(.3) && !scrHMPalaceGuardianCandidate120(.301),
+        "Palace Crown Guardians have no count cap and use the 30 percent candidate roll");
+    scrHMGameplayCheck(scrHMCavesCurseChance118(15)==.75 && scrHMCavesCurseChance118(16)==.8
+        && scrHMCavesCurseChance118(40)==.8,
+        "cursed caves entry chance caps at 80 percent");
+}
+
+function scrHMThroneMaggotRadiation120() {
+    return scrHMThroneTwoAlive120()?10:0;
 }
