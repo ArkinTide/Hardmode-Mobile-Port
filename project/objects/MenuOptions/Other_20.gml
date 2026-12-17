@@ -560,6 +560,9 @@ scrOptionsMenuCreateElements(
 	/// @loc:note [ControlOptions] Force player aim crosshair to be always visible
 	/// @loc:token [ControlOptions] FixedSight "FIXED SIGHT"
 	{ type: "switch", name: L("FixedSight", "FIXED SIGHT"),      key: "controls_fixsight",     mobile_only: true },
+	/// @loc:note [ControlOptions] Toggle whether joystick travel distance scales movement speed. Both modes keep 360-degree movement.
+	/// @loc:token [ControlOptions] PreciseMove "PRECISE MOVE"
+	{ type: "switch", name: L("PreciseMove", "PRECISE MOVE"), key: "controls_hm_precisemove", mobile_only: true },
 	
 	/// @loc:token [ControlOptions] TouchControlScale "SIZE SCALE"
 	{ type: "slider", name: L("TouchControlScale", "SIZE SCALE"), key: "controls_scale", mobile_only: true },

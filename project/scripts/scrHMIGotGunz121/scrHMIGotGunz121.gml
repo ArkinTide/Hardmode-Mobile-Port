@@ -145,10 +145,39 @@ function scrHMIGotGunzShake121(_x, _y, _amount) {
     }
 }
 
-/// Translate at display time. Two IGOTGUNZ modules have identical English
-/// labels, so the module ID is the key. Saves and lookups stay language-neutral.
+/// Translate by stable module ID. Saves and lookups stay language-neutral.
 function scrHMIGotGunzLabel121(_key, _tip, _fallback) {
     if (!scrHMChinese()) return _fallback;
     var _catalog = scrHMLocalizationCatalog();
     return _catalog[$ string_upper(_key) + (_tip ? ":TIP" : ":NAME")] ?? _fallback;
+}
+
+// v9 ships two ordinary weapon icons and a duplicate Smart Crossbow script.
+// Use native creation so hit attribution, team, aim, and projectile speed match the carrier.
+function scrHMHyperWrench122() {
+    var _arms = scr_skill_get(mut_long_arms);
+    scrHMSoundPitchVolume(sndWrench, 1.3, 1);
+    scrHMWeaponPost(0, 4, 12);
+    with (scr_projectile_create(x, y, Slash, gunangle, 4)) {
+        scr_projectile_spread(1);
+        damage = 12;
+        scr_projectile_long_arms(_arms);
+    }
+    wepangle = -wepangle;
+    scrHMMotionAdd(gunangle, 3.5);
+}
+
+function scrHMBurstPistol122() {
+    scrHMWeaponPost(4, -1, 1);
+    snd_play_gun(sndMachinegun);
+    if (irandom(5) == 1) scrBulletShotShellFX(Shell);
+    with (scr_projectile_create(x, y, Bullet1, gunangle, 16)) scr_projectile_spread(2);
+}
+
+function scrHMSplinterWaveGun122() {
+    snd_play_gun(sndWaveGun);
+    with (scr_damage_create(x, y, WaveBurst)) {
+        hm_splinter_wave122 = true;
+        event_perform(ev_alarm, 0);
+    }
 }

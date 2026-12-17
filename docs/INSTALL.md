@@ -1,9 +1,9 @@
 # Installation
 
-[Download the release files and SHA-256 checksums from MEGA](https://mega.nz/folder/7TY3wZRB#PgQeCYQzxvrVGjfjX6YefA)
+[Download build 29 from MEGA](https://mega.nz/folder/7TY3wZRB#PgQeCYQzxvrVGjfjX6YefA)
 
-- Android — NuclearThrone.Hardmode-Android-1.2.2.apk. The package ID and signing certificate match the supplied 1.2.0 build.
-- iOS — NuclearThrone.Hardmode-iOS-1.2.2.ipa. Sign with your own provisioning profile before installation.
-- NTT — Hardmode-NTT-1.2.2.zip. Extract the hardmode folder into mods and load it with Nuclear Throne Together. Desktop uses its own b25 settings.
+- ANDROID — `NuclearThrone.Hardmode-Android-1.2.2-build29.apk`
+- IOS — `NuclearThrone.Hardmode-iOS-1.2.2-build29.ipa`
+- NTT — `Hardmode-NTT-1.2.2-build29.zip`
 
-Back up your saves before updating. Check the download against SHA256SUMS-Hardmode-1.2.2.txt.
+Verify the files against `SHA256SUMS-Hardmode-1.2.2-build29.txt`. The Android package uses the original application ID and signing certificate. The iOS package needs re-signing. Extract the NTT ZIP into the game's mods directory and load it with Nuclear Throne Together.

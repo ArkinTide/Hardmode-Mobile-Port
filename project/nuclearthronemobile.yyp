@@ -3528,6 +3528,33 @@
       "name": "sprgoldenshovel.png",
       "resourceType": "GMIncludedFile",
       "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "hyperwrench.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "hyperwrench.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "burstpistol.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "burstpistol.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "splinterwavegun.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles/hardmode/igotgunz",
+      "name": "splinterwavegun.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
     }
   ],
   "isEcma": false,

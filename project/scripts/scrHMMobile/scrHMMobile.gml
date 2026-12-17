@@ -53,6 +53,10 @@ function scrHMTouchStrength1108(_distance, _radius) {
     return clamp((_distance / max(1, _radius) - 0.12) / 0.88, 0, 1);
 }
 
+function scrHMTouchMoveStrength1117(_stick_strength, _distance_scaling) {
+    return _distance_scaling ? _stick_strength : 1;
+}
+
 function scrHMTouchSteer1108(_limit, _acceleration, _strength, _heading) {
     if (_limit <= 0 || speed > _limit) return;
     var _wanted = min(_limit, _limit * _strength + friction);

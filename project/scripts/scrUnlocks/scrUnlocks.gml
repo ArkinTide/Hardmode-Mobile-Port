@@ -30,7 +30,7 @@ function scrUnlocksArea() {
 		return false
 	}
 	
-	switch scrHMUnlockArea(GameCont.area) {
+	switch scrHMUnlockArea(GameCont.area, GameCont.subarea) {
 		case area_sewers:
 			scrRaceUnlock(Race.Eyes)
 			if (UberCont.hardmode) {
@@ -44,7 +44,10 @@ function scrUnlocksArea() {
 			scrRaceUnlock(Race.Plant)
 			break
 		case area_mansion:
-			scrRaceUnlock(Race.Venuz)
+			if (!scr_race_is_unlocked(Race.Venuz)) {
+				scrRaceUnlock(Race.Venuz)
+				scrSave()
+			}
 			break
 		case area_cursed_caves:
 			try_unlock_skin(Race.Crystal, SkinLetter.B)

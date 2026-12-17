@@ -54,7 +54,7 @@ function scrHMGameplayChief1117() {
     }
     if(chief117_active && _idle && ((_actor[$ "hm_chief_clock122"]??false)?_actor.hm_chief_timers122[1]:_actor.alarm[1])>0) {
         chief117_active=false;
-        chief117_rest={previous_action:chief117_action,start_logic:ticks,start_physical:age,
+        chief117_rest={previous_action:chief117_action,pattern:_actor.attacktype,start_logic:ticks,start_physical:age,
             start_clock:current_frame,observed_alarm:((_actor[$ "hm_chief_clock122"]??false)?_actor.hm_chief_timers122[1]:_actor.alarm[1]),health:_actor.hp/_actor.max_hp};
     }
     if(ticks>=goal_ticks-5 && !chief117_complete) {
@@ -62,6 +62,7 @@ function scrHMGameplayChief1117() {
         var _count=array_length(chief117_samples);
         var _nominal=(chief117_ratio==1?25:17.5)*(GameCont.loops>0?.8:1);
         var _sum=0,_min=infinity,_max=0;
+        var _elapsed=GameCont.loops>0?round(_nominal)*.8:_nominal;
         scrHMGameplayCheck(_count>=8,"Captain completes at least eight naturally chosen skill-to-skill rests");
         scrHMGameplayCheck(array_length(chief117_actions)>=2,
             "the observer follows multiple naturally selected native skill families");
@@ -70,9 +71,23 @@ function scrHMGameplayChief1117() {
             _sum+=_logical;_min=min(_min,_logical);_max=max(_max,_logical);
             scrHMGameplayCheck(abs(_sample.observed_alarm-_nominal)<=1,
                 "natural skill completion assigns the expected health- and Loop-dependent decision pause");
-            scrHMGameplayCheck(abs(_logical-_nominal)<=2,
+            scrHMGameplayCheck(abs(_logical-_elapsed)<=1.1,
                 "natural next skill starts after the same logical pause at thirty and sixty callbacks");
         }
+        var _cycles=[];
+        for(var _j=1;_j<_count;++_j) {
+            var _previous=chief117_samples[_j-1],_now=chief117_samples[_j];
+            var _cycle=(_now.end_physical-_previous.end_physical)*30/rate;
+            // b25 processes a newly set higher-numbered alarm in the same tick.
+            // Dash 9+10+11, teleport 16+19, spin 46 (+30 extended spiral ticks).
+            var _attack=(_now.previous_action=="sprLastDashStart")?30:
+                ((_now.previous_action=="sprLastWarpOut")?35:(_now.pattern==1?76:46));
+            var _expect=(_attack+round(chief117_ratio==1?20:14))*.8;
+            if(GameCont.loops>=1) scrHMGameplayCheck(abs(_cycle-_expect)<=1.1,
+                "Captain start-to-start "+_now.previous_action+" measured "+string(_cycle)+" expected "+string(_expect));
+            array_push(_cycles,[_now.previous_action,_cycle,_expect]);
+        }
+        show_debug_message("CAPTAIN CYCLES "+json_stringify(_cycles));
         show_debug_message("HARDMODE CHIEF1117 NATURAL "+json_stringify({rate:rate,loop:GameCont.loops,
             health:chief117_ratio,combat_at:chief117_combat_at,nominal_logic:_nominal,
             mean_logic:_count>0?_sum/_count:0,min_logic:_min,max_logic:_max,

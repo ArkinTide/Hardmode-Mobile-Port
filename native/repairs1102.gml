@@ -161,25 +161,35 @@ function scrHMChiefSpeed1115() {
     return 1;
 }
 function scrHMChiefAction1115() {
-    // NTT b25 runs alarms 1..5 in order, advancing once per physical Step.
-    // Restore the full alarm table during dispatch so Alarm 2 can delay Alarm 5.
     if(!(self[$ "hm_chief_clock122"]??false)) return;
     if(lockstep_stop || UberCont.paused || UberCont.bossintro || hp<=0
-        || (self[$ "hm_portrait_frozen"]??false)) return;
-    for(var _i=1;_i<=5;_i++) {
-        if(hm_chief_timers122[_i]<0) continue;
-        hm_chief_timers122[_i]-=timescale;
-        if(hm_chief_timers122[_i]>0) continue;
-        hm_chief_timers122[_i]=-1;
-        for(var _k=1;_k<=5;_k++) alarm[_k]=hm_chief_timers122[_k];
-        event_perform(ev_alarm,_i);
-        if(!instance_exists(id)) return;
-        for(var _k=1;_k<=5;_k++) {
-            hm_chief_timers122[_k]=alarm[_k];
-            alarm[_k]=-1;
+        || (self[$ "frozen"]??false) || (self[$ "hm_portrait_frozen"]??false)) return;
+    // One clock for HQ and replacement encounters. Advance the complete b25
+    // attack cycle in 80% of its previous time, including in-pattern delays.
+    // Keep fractional time across actions. Never shorten the entrance or exit.
+    hm_chief_phase28 = (self[$ "hm_chief_phase28"] ?? 0) + timescale * 1.25;
+    while(hm_chief_phase28 >= 1) {
+        hm_chief_phase28 -= 1;
+        for(var _i=1;_i<=5;_i++) {
+            if(hm_chief_timers122[_i]<0) continue;
+            hm_chief_timers122[_i]--;
+            if(hm_chief_timers122[_i]>0) continue;
+            hm_chief_timers122[_i]=-1;
+            // Alarm 2 extends 5 during the spiral. Keep the entire table live
+            // while dispatching, and leave no duplicate engine alarms behind.
+            for(var _k=1;_k<=5;_k++) alarm[_k]=hm_chief_timers122[_k];
+            event_perform(ev_alarm,_i);
+            if(!instance_exists(id)) return;
+            for(var _k=1;_k<=5;_k++) {
+                hm_chief_timers122[_k]=alarm[_k];
+                alarm[_k]=-1;
+            }
+            alarm[6]=-1;alarm[7]=-1;
         }
-        // Combat must never schedule a second entrance.
-        alarm[6]=-1;alarm[7]=-1;
+        // If the target vanished during selection, retry instead of stalling.
+        if(hm_chief_timers122[1]<0 && hm_chief_timers122[2]<0
+            && hm_chief_timers122[3]<0 && hm_chief_timers122[4]<0 && hm_chief_timers122[5]<0)
+            hm_chief_timers122[1]=1;
     }
 }
 
@@ -275,6 +285,7 @@ function scrHMChiefCombatStart121(_native) {
     for(var _a=1;_a<=7;_a++) alarm[_a]=-1;
     hm_chief_clock122=GameCont.loops>=1;
     if(hm_chief_clock122) {
+        hm_chief_phase28=0;
         hm_chief_timers122=array_create(6,-1);
         hm_chief_timers122[1]=10;
     } else alarm[1]=10;

@@ -11,12 +11,15 @@ function scrHMTitankHealth() {
     hp=_alive;
 }
 
-function scrHMUnlockArea(_area) {
+function scrHMUnlockArea(_area, _subarea = 0) {
     if(!scrHMEnabled()) return _area;
     switch(scrHMAreaKey(_area)) {
         case "area:sewers": return area_sewers;
         case "area:turtles": return area_pizza_sewers;
         case "area:ravenboss": case "area:junkyard": return area_scrapyards;
+        case "area:venuz":
+            if (_subarea >= 1) return area_mansion;
+            break;
         case "area:caves": return area_caves;
         case "area:cavesinv": return area_cursed_caves;
         case "area:city": return area_city;

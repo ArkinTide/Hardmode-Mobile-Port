@@ -62,6 +62,9 @@ function scrOptionsUpdate() {
 		
         opt_controls_scale = save_get_option("controls", "scale", 0.5)
 		opt_splitfire = save_get_option("controls", "splitfire", false)
+		// Toggle analog stick-speed scaling. Both modes retain radial 360-degree
+		// movement, and the default preserves the b25 analog response.
+		opt_hm_precisemove = save_get_option("controls", "hm_precisemove", true)
 		
 		if (opt_aimbot) opt_splitfire = false
 		

@@ -36,7 +36,13 @@ function scrHMGameplayTests() {
     save_set_value("options","fullscreen",false);
     UberCont.opt_autopause=false;
     var _parts=string_split(_scenario,",");
-    if(array_length(_parts)>7) {
+    if(array_length(_parts)>6 && _parts[6]=="yvunlock") {
+        scr_race_set_unlocked(Race.Venuz,false);
+        save_set_value("achievement",string(Achievement.Y_V_UNLOCKED),false);
+        UberCont.custom=array_length(_parts)>7 && _parts[7]=="custom";
+        if(UberCont.custom) UberCont.custom_options=new CustomModeOptions("Y.V. unlock regression");
+    }
+    if(array_length(_parts)>7 && _parts[7]!="custom") {
         scrLanguageSet(_parts[7]);UberCont.opt_language=_parts[7];
     }
     var _rate=real(_parts[3]);
@@ -172,7 +178,46 @@ function scrHMGameplayTestStep() {
             scrHMGameplayCheck(audio_exists(MusCont.song)&&audio_is_playing(MusCont.song),"disk continue restarts custom room music");
         }
     }
+    if(mode=="topgap29" && ticks==8) {
+        // Level-up and debug travel leave GameCont alive while TopCont is absent.
+        var _old=GameCont.area,_sub=GameCont.subarea,_top=instance_find(TopCont,0);
+        scrHMGameplayCheck(instance_exists(_top),"room renderer exists");
+        instance_deactivate_object(TopCont);
+        scrHMGameplayCheck(!instance_exists(TopCont),"transition has no renderer");
+        var _areas=[scrHMAreaResolve("HQ"),106];
+        for(var _i=0;_i<2;_i++) {
+            GameCont.area=_areas[_i]; GameCont.subarea=_i==0?1:5;
+            with(HMWorld) hm_maincode_mod_gml_step();
+            scrHMGameplayCheck(GameCont.subarea==(_i==0?1:5),"transition preserves HQ destination");
+        }
+        instance_activate_object(TopCont);
+        GameCont.area=_old;GameCont.subarea=_sub;
+    }
+    if(mode=="topgap29" && ticks==12) {
+        scrHMGameplayCheck(instance_exists(TopCont),"renderer returns");
+        TopCont.darkness=GameCont.loops<3;
+        with(HMWorld) hm_maincode_mod_gml_step();
+        scrHMGameplayCheck(TopCont.darkness==(GameCont.loops>=3),"HQ lighting follows loop after transition");
+    }
     if(ticks>=goal_ticks) {
+        if(mode=="iosaspect29") {
+            var _phone=scr_display_landscape_aspect_ratio(2532,1170);
+            var _view_width=floor(game_screen_height*_phone);
+            scrHMGameplayCheck(_view_width+(_view_width mod 2)==520,"landscape iPhone uses a 520 by 240 viewport");
+            scrHMGameplayCheck(scr_display_landscape_aspect_ratio(1170,2532)==_phone,"portrait startup dimensions give the same landscape view");
+            scrHMGameplayCheck(scr_display_landscape_aspect_ratio(1536,2048)==4/3,"iPad 4:3 proportions are preserved");
+            scrHMGameplayCheck(scr_display_landscape_aspect_ratio(0,0)==game_screen_width/game_screen_height,"unavailable dimensions have a safe default");
+        }
+        if(mode=="yvunlock") {
+            scrHMGameplayCheck(scrHMUnlockArea(scrHMAreaResolve("venuz"),0)!=area_mansion,"Y.V. stays locked during the golden car transition");
+            scrHMGameplayCheck(scrHMVanillaLoopArea111(scrHMAreaResolve("venuz"))==scrHMAreaResolve("venuz"),"unlock translation leaves the Venus loop spawn lookup unchanged");
+            var _should_unlock=GameCont.area==scrHMAreaResolve("venuz") && !scrGameIsCustomMode();
+            scrHMGameplayCheck(scr_race_is_unlocked(Race.Venuz)==_should_unlock,"Y.V. unlocks on Venus in a normal run only");
+            scrHMGameplayCheck(scrAchievementIsUnlocked(Achievement.Y_V_UNLOCKED)==_should_unlock,"Y.V. achievement matches the character unlock");
+            if(!_should_unlock) scrSave();
+            var _saved=json_parse(file_read(game_directory+"NuclearThrone.sav"));
+            scrHMGameplayCheck(_saved[$ "cgot_"+string(Race.Venuz)]==_should_unlock,"Y.V. unlock is written to the save");
+        }
         show_debug_message("HARDMODE GAMEPLAY RESULT "+json_stringify({status:"PASS",scenario:scenario,
             ticks:ticks,floors:last_floors,enemies:last_enemies,remaining:instance_number(enemy),
             custom_actors:instance_number(CustomEnemy),tasks:array_length(global.hm_tasks),checks:checks,shots:shots,rooms:route_rooms}));
@@ -3961,6 +4006,9 @@ function scrHMGameplayControl1108() {
         "radial dead zone suppresses touch jitter");
     scrHMGameplayCheck(abs(scrHMTouchStrength1108(17.92,32)-.5)<.0001
         && scrHMTouchStrength1108(80,32)==1, "touch response uses the whole analog range");
+    scrHMGameplayCheck(scrHMTouchMoveStrength1117(.5,true)==.5
+        && scrHMTouchMoveStrength1117(.5,false)==1,
+        "precise-move option scales speed only when enabled and retains 360-degree steering strength");
 
     var _saved = [UberCont.opt_keyboard, UberCont.opt_gamepad];
     UberCont.opt_keyboard=false; UberCont.opt_gamepad=false;
@@ -3989,6 +4037,10 @@ function scrHMGameplayControl1108() {
         scrHMTouchSteer1108(3,9,.5,204);
         scrHMGameplayCheck(abs(speed-1.5)<.001 && abs(angle_difference(direction,204))<.001,
             "touch player can reverse the analog vector");
+        hspeed=0; vspeed=0; friction=0;
+        scrHMTouchSteer1108(3,9,scrHMTouchMoveStrength1117(.5,false),204);
+        scrHMGameplayCheck(abs(speed-3)<.001 && abs(angle_difference(direction,204))<.001,
+            "disabled precise move keeps analog direction and uses full movement speed");
         hspeed=8; vspeed=0;
         scrHMTouchSteer1108(3,9,.5,204);
         scrHMGameplayCheck(hspeed==8 && vspeed==0,"analog input preserves high external impulses");
@@ -4030,6 +4082,7 @@ function scrHMGameplayControl1108() {
 }
 
 function scrHMB121Checks() {
+    if(mode=="b121guns28") {scrHMCheckWeapons28();return;}
     if(mode=="b121swing") {
         if(ticks==1) scrHMGameplayLane107();
         if(ticks==5) {
@@ -4341,5 +4394,80 @@ function scrHMAudit122() {
             _changed++;scrHMGameplayCheck(mask_index==_plain.mask_index && damage==_plain.damage && sprite_index==_plain.sprite_index,"launcher changes only the draw path");
         }
         scrHMGameplayCheck(_changed==1 && _plain.visible,"ordinary explosions remain unchanged");
+    }
+}
+
+function scrHMCheckWeapons28() {
+    if(ticks==1) {
+        scrHMGameplayLane107();
+        var _keys=["hyper wrench","burst pistol","splinter wave gun","smart crossbow"];
+        var _sprites=[sprWrench,sprRevolver,sprCrossbow,sprWaveGun];
+        for(var _i=0;_i<4;++_i) {
+            var _id=scrHMIGotGunzWeaponId121("weapon:igotgunz/"+_keys[_i]);
+            var _spr=scr_weapon_get_sprite(_id);
+            scrHMGameplayCheck(scr_weapon_is_valid(_id) && sprite_exists(_spr) && !array_contains(_sprites,_spr),"unique valid weapon art "+_keys[_i]);
+            array_push(_sprites,_spr);
+            scrHMGameplayCheck(global.hm_weapon_ids[$ _keys[_i]]==_id,"lookup by name "+_keys[_i]);
+        }
+        with(player) {
+            infammo=false;clicked=false;gunangle=0;accuracy=1;
+            wep=global.hm_weapon_ids[$ "burst pistol"];reload=0;can_shoot=true;
+            ammo[Ammo.Bullets]=4;
+        }
+    }
+    if(ticks>=4 && ticks<=8) {
+        with(player) {
+            var _press=KeyCont.press_fire[index],_hold=KeyCont.hold_fire[index];
+            KeyCont.press_fire[index]=(other.ticks==4);KeyCont.hold_fire[index]=true;
+            gunangle=0;accuracy=1;
+            var _before=ammo[Ammo.Bullets],_num=instance_number(Bullet1);
+            scrPlayerFiring();
+            KeyCont.press_fire[index]=_press;KeyCont.hold_fire[index]=_hold;
+            scrHMGameplayCheck(ammo[Ammo.Bullets]==max(0,_before-1),"one bullet per loaded tick "+string(other.ticks)+" before="+string(_before)+" now="+string(ammo[Ammo.Bullets]));
+            scrHMGameplayCheck(instance_number(Bullet1)==_num+(_before>0),"no dry-fire or missing bullet");
+        }
+    }
+    if(ticks==9) {
+        scrHMGameplayCheck(player.ammo[Ammo.Bullets]==0,"held pistol uses all four rounds");
+        with(Bullet1) scrHMGameplayCheck(creator==other.player && team==other.player.team && speed>0,"pistol attribution");
+    }
+    if(ticks==12 || ticks==28 || ticks==46) {
+        with(player) {
+            var _press=KeyCont.press_fire[index],_hold=KeyCont.hold_fire[index],_wave=other.ticks==46;
+            KeyCont.press_fire[index]=true;KeyCont.hold_fire[index]=false;
+            wep=global.hm_weapon_ids[$ (_wave?"splinter wave gun":"hyper wrench")];
+            accuracy=1;gunangle=0;infammo=false;speed=0;
+            if(other.ticks==12) {wepangle=0;reload=0;can_shoot=true;}
+            if(_wave) ammo[Ammo.Bolts]=1;
+            else scr_skill_set(mut_long_arms,other.ticks==28?1:0);
+            scrPlayerFiring();
+            KeyCont.press_fire[index]=_press;KeyCont.hold_fire[index]=_hold;
+            if(_wave) {
+                scrHMGameplayCheck(reload==26 && ammo[Ammo.Bolts]==0,"wave consumes one bolt");
+                scrHMGameplayCheck(instance_number(Splinter)==2 && !instance_exists(Bolt),"pair of splinters on first wave");
+            } else {
+                var _slash=instance_find(Slash,0);
+                scrHMGameplayCheck(reload==11 && instance_exists(_slash) && _slash.damage==12 && _slash.creator==id && _slash.team==team,"wrench hit and owner");
+                scrHMGameplayCheck(_slash.longarms==(other.ticks==28?1:0) && (other.ticks!=28 || _slash.x-x>=19),"long arms reach");
+                scrHMGameplayCheck(abs(wepangle)>0 && hspeed>0,"wrench swing and forward impulse");
+            }
+        }
+    }
+    if(ticks==51) {
+        var _n=0,_left=false,_right=false;
+        with(Splinter) {
+            if(creator==other.player && team==other.player.team) _n++;
+            if(vspeed>0) _left=true;
+            if(vspeed<0) _right=true;
+        }
+        scrHMGameplayCheck(_n>=6 && _left && _right && !instance_exists(Bolt),"follow-up wave angles and ownership "+string(_n));
+    }
+    if(ticks==62) {
+        with(projectile) instance_destroy(id,false);
+        with(player) {
+            gunangle=0;wep=wep_wave_gun;
+            scrFire(wep,false);
+        }
+        scrHMGameplayCheck(instance_number(Bullet2)==2 && instance_number(Splinter)==0,"normal Wave Gun still fires shells");
     }
 }

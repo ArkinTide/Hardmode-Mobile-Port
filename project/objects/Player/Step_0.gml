@@ -124,11 +124,15 @@ if (!roll) {
 			}
 		}
 		
-		if (KeyCont.touch[index] && KeyCont.precisemovement[index]) {
-            scrHMTouchSteer1108(_maxspeed, _movspeed * timescale, KeyCont.moving[index], KeyCont.dir_move[index]);
+		var _hm_precise_move = KeyCont.precisemovement[index]
+		if (KeyCont.touch[index] && _hm_precise_move) {
+			// Both modes keep full 360-degree steering. The option only toggles
+			// whether joystick travel controls speed or movement stays at full speed.
+			var _move_strength = scrHMTouchMoveStrength1117(KeyCont.moving[index], UberCont.opt_hm_precisemove)
+			scrHMTouchSteer1108(_maxspeed, _movspeed * timescale, _move_strength, KeyCont.dir_move[index])
         }
         else if (speed < _maxspeed) {
-			if (KeyCont.precisemovement[index]) {
+			if (_hm_precise_move) {
 				var _m = _movspeed * KeyCont.moving[index]
 				hspeed += (ldrx(_m, KeyCont.dir_move[index])) * timescale
 				vspeed += (ldry(_m, KeyCont.dir_move[index])) * timescale

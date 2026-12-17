@@ -2254,8 +2254,7 @@ function hm_IGotGunz_Burst_Pistol_wep_gml___load() {
 
 // IGotGunz/Burst Pistol.wep.gml::init
 function hm_IGotGunz_Burst_Pistol_wep_gml_init() {
-global.hm_module_vars[$ "weapon:igotgunz/burst pistol"].sprite = sprRevolver;
-;
+    global.hm_module_vars[$ "weapon:igotgunz/burst pistol"].sprite = scrHMIGotGunzSpriteWeapon121("burstpistol.png", 2, 4);
 }
 
 // IGotGunz/Burst Pistol.wep.gml::weapon_name
@@ -2284,8 +2283,7 @@ return true;
 
 // IGotGunz/Burst Pistol.wep.gml::weapon_load
 function hm_IGotGunz_Burst_Pistol_wep_gml_weapon_load() {
-return 0;
-;
+    return 1;
 }
 
 // IGotGunz/Burst Pistol.wep.gml::weapon_cost
@@ -2314,44 +2312,7 @@ return "ALL AT ONCE";
 
 // IGotGunz/Burst Pistol.wep.gml::weapon_fire
 function hm_IGotGunz_Burst_Pistol_wep_gml_weapon_fire() {
-scrHMWeaponPost(4, (- 1), 1);
-;
-scrHMSoundPlay(sndMachinegun);
-;
-if ((irandom(5) == 1)) {
-{ var __hm_with1 = scrHMInstances(instance_create(x, y, Shell)), __hm_break3=false;
-for (var __hm_index2=0; __hm_index2<array_length(__hm_with1); ++__hm_index2) {
-if(instance_exists(__hm_with1[__hm_index2])) with (__hm_with1[__hm_index2]) {
-{
-var __hm_other4=scrHMOther(other);
-scrHMMotionAdd(((__hm_other4.gunangle + (__hm_other4.right * 90)) + random_range((- 40), 40)), random_range(2, 4));
-;
-}
-}
-if(__hm_break3) break;
-}}
-}
-{ var __hm_with5 = scrHMInstances(instance_create(x, y, Bullet1)), __hm_break7=false;
-for (var __hm_index6=0; __hm_index6<array_length(__hm_with5); ++__hm_index6) {
-if(instance_exists(__hm_with5[__hm_index6])) with (__hm_with5[__hm_index6]) {
-{
-var __hm_other8=scrHMOther(other);
-direction = (__hm_other8.gunangle + (random_range((- 2), 2) * __hm_other8.accuracy));
-;
-image_angle = direction;
-;
-speed = (16) * timescale;
-;
-var __hm_other9=scrHMOther(other);
-team = __hm_other9.team;
-;
-var __hm_other10=scrHMOther(other);
-creator = __hm_other10;
-;
-}
-}
-if(__hm_break7) break;
-}}
+    scrHMBurstPistol122();
 }
 
 // IGotGunz/Cracker.wep.gml::__load
@@ -6344,8 +6305,7 @@ function hm_IGotGunz_Hyper_Wrench_wep_gml___load() {
 
 // IGotGunz/Hyper Wrench.wep.gml::init
 function hm_IGotGunz_Hyper_Wrench_wep_gml_init() {
-global.hm_module_vars[$ "weapon:igotgunz/hyper wrench"].sprite = sprWrench;
-;
+    global.hm_module_vars[$ "weapon:igotgunz/hyper wrench"].sprite = scrHMIGotGunzSpriteWeapon121("hyperwrench.png", 4, 7);
 }
 
 // IGotGunz/Hyper Wrench.wep.gml::weapon_name
@@ -6410,37 +6370,7 @@ return "DYSTOPIA";
 
 // IGotGunz/Hyper Wrench.wep.gml::weapon_fire
 function hm_IGotGunz_Hyper_Wrench_wep_gml_weapon_fire() {
-scrHMSoundPitchVolume(sndWrench, 1.3, 1);
-;
-scrHMWeaponPost(0, 4, 12);
-;
-{ var __hm_with1 = scrHMInstances(instance_create((x + lengthdir_x((scrHMGetSkill(13) * 12), gunangle)), (y + lengthdir_y((scrHMGetSkill(13) * 12), gunangle)), Slash)), __hm_break3=false;
-for (var __hm_index2=0; __hm_index2<array_length(__hm_with1); ++__hm_index2) {
-if(instance_exists(__hm_with1[__hm_index2])) with (__hm_with1[__hm_index2]) {
-{
-var __hm_other4=scrHMOther(other);
-direction = (__hm_other4.gunangle + (random_range((- 1), 1) * __hm_other4.accuracy));
-;
-speed = ((2 * (scrHMGetSkill(13) + 2))) * timescale;
-;
-image_angle = direction;
-;
-var __hm_other5=scrHMOther(other);
-team = __hm_other5.team;
-;
-damage = 12;
-;
-var __hm_other6=scrHMOther(other);
-creator = __hm_other6;
-;
-}
-}
-if(__hm_break3) break;
-}}
-wepangle = (- wepangle);
-;
-scrHMMotionAdd(gunangle, 3.5);
-;
+    scrHMHyperWrench122();
 }
 
 // IGotGunz/Knife Gun.wep.gml::__load
@@ -8975,14 +8905,12 @@ function hm_IGotGunz_Splinter_Wave_Gun_wep_gml___load() {
 
 // IGotGunz/Splinter Wave Gun.wep.gml::init
 function hm_IGotGunz_Splinter_Wave_Gun_wep_gml_init() {
-global.hm_module_vars[$ "weapon:igotgunz/splinter wave gun"].sprite = sprCrossbow;
-;
+    global.hm_module_vars[$ "weapon:igotgunz/splinter wave gun"].sprite = scrHMIGotGunzSpriteWeapon121("splinterwavegun.png", 4, 6);
 }
 
 // IGotGunz/Splinter Wave Gun.wep.gml::weapon_name
 function hm_IGotGunz_Splinter_Wave_Gun_wep_gml_weapon_name() {
-return "SMART CROSSBOW";
-;
+    return "SPLINTER WAVE GUN";
 }
 
 // IGotGunz/Splinter Wave Gun.wep.gml::weapon_sprt
@@ -9035,49 +8963,12 @@ return 10;
 
 // IGotGunz/Splinter Wave Gun.wep.gml::weapon_text
 function hm_IGotGunz_Splinter_Wave_Gun_wep_gml_weapon_text() {
-return "CAN'T MISS";
-;
+    return "WAVES OF SPLINTERS";
 }
 
 // IGotGunz/Splinter Wave Gun.wep.gml::weapon_fire
 function hm_IGotGunz_Splinter_Wave_Gun_wep_gml_weapon_fire() {
-scrHMWeaponPost(6, (- 6), 6);
-;
-scrHMSoundPlay(sndCrossbow);
-;
-{ var __hm_with1 = scrHMInstances(instance_create(x, y, Bolt)), __hm_break3=false;
-for (var __hm_index2=0; __hm_index2<array_length(__hm_with1); ++__hm_index2) {
-if(instance_exists(__hm_with1[__hm_index2])) with (__hm_with1[__hm_index2]) {
-{
-var _hml_mx = mouse_x[(scrHMOther(other)).index];
-;
-var _hml_my = mouse_y[(scrHMOther(other)).index];
-;
-if (instance_exists(enemy)) {
-var _hml_tg = instance_nearest(_hml_mx, _hml_my, enemy);
-} else {
-var _hml_tg = (- 1);
-}
-;
-speed = (24) * timescale;
-;
-if ((_hml_tg > (- 1))) {
-var __hm_other4=scrHMOther(other);
-direction = (point_direction(x, y, _hml_tg.x, _hml_tg.y) + (random_range((- 2), 2) * __hm_other4.accuracy));
-} else {
-var __hm_other5=scrHMOther(other);
-direction = (__hm_other5.gunangle + (random_range((- 2), 2) * __hm_other5.accuracy));
-}
-;
-image_angle = direction;
-;
-var __hm_other6=scrHMOther(other);
-team = __hm_other6.team;
-;
-}
-}
-if(__hm_break3) break;
-}}
+    scrHMSplinterWaveGun122();
 }
 
 // IGotGunz/Spread Cracker.wep.gml::__load

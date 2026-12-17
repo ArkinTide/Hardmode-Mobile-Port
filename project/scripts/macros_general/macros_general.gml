@@ -111,6 +111,9 @@ window_min_height = game_screen_height * 2
 global.index = 0
 
 function scrSetViewSize(_resize_window = true) {
+	// iOS may report portrait dimensions while the landscape view is opening.
+	if (os_type == os_ios) view_width_max = game_screen_height * scr_display_get_aspect_ratio()
+
 	with UberCont {
 	    var _width = game_screen_width,
 			_height = game_screen_height,

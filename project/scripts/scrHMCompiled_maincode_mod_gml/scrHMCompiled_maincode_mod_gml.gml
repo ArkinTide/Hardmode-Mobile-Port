@@ -2471,7 +2471,7 @@ _hm.pc = ((! instance_exists(SpiralCont))) ? 118 : 110;
 break;
 case 120: // maincode.mod.gml:1570
 {
-TopCont.darkness = (GameCont.loops >= 3);
+if (instance_exists(TopCont)) TopCont.darkness = (GameCont.loops >= 3);
 ;
 GameCont.subarea = 5;
 }
@@ -2557,7 +2557,7 @@ _hm.pc = ((! instance_exists(SpiralCont))) ? 131 : 123;
 break;
 case 133: // maincode.mod.gml:1540
 {
-TopCont.darkness = (GameCont.loops >= 3);
+if (instance_exists(TopCont)) TopCont.darkness = (GameCont.loops >= 3);
 ;
 { var __hm_with439 = scrHMInstances(SpiralCont), __hm_break441=false;
 for (var __hm_index440=0; __hm_index440<array_length(__hm_with439); ++__hm_index440) {
@@ -4925,7 +4925,7 @@ case 323: // maincode.mod.gml:594
 if ((GameCont.subarea == 3)) {
 {
 if (instance_exists(GenCont)) {
-TopCont.fog = global.hm_module_vars[$ "mod:maincode"].redfog;
+if (instance_exists(TopCont)) TopCont.fog = global.hm_module_vars[$ "mod:maincode"].redfog;
 }
 { var __hm_with867 = scrHMInstances(TopCont), __hm_break869=false;
 for (var __hm_index868=0; __hm_index868<array_length(__hm_with867); ++__hm_index868) {

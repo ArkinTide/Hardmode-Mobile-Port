@@ -1,0 +1,44 @@
+--- a/hardmode/areas/venuz.area.gml
++++ b/hardmode/areas/venuz.area.gml
+@@ -1281,6 +1281,7 @@
+ 	}
+ 
+ #define area_start
++hm_native_unlock_area();
+ //trace(global.level)
+ 
+ //with instances_matching(Floor,"kill",1)
+--- a/hardmode/hardmode.mod.gml
++++ b/hardmode/hardmode.mod.gml
+@@ -1380,12 +1380,19 @@
+ #define hm_native_unlock_area
+ if !instance_exists(GameCont) || !instance_exists(UberCont) return 0;
+ if !is_string(GameCont.area) return 0;
+-var mapped=hm_unlock_area_equivalent(GameCont.area);
+-if mapped<0 return 0;
+ // Preserve native custom-run policy. Weekly runs remain eligible.
+ if UberCont.custom && !UberCont.weekly return 0;
+ if asset_get_index("UnlockPopup")<0 || asset_get_index("UnlockScreen")<0
+     || asset_get_index("BUnlockScreen")<0 return 0;
++// The gold car enters Hardmode's Venus route in place of the native mansion.
++if GameCont.area=="venuz" && GameCont.subarea>=1 {
++    var unlocked=hm_native_unlock_base(6,"@wY.V. UNLOCKED","@sWELCOME 2 VENUZ");
++    // NTT's native profile save runs in UberCont's room-end event.
++    if unlocked with UberCont event_perform(ev_other,ev_room_end);
++    return unlocked;
++}
++var mapped=hm_unlock_area_equivalent(GameCont.area);
++if mapped<0 return 0;
+ var granted=0;
+ if GameCont.subarea==1 {
+     switch mapped {
+@@ -1420,8 +1427,7 @@
+     granted+=hm_native_unlock_base(10,"@wREBEL UNLOCKED",
+         "@sFOR LOOPING PAST THE NUCLEAR THRONE");
+ }
+-// No temporary area mutation, invented Venus mapping, native method lookup,
+-// achievement queue writes, or undocumented forced save is used.
++// No temporary area mutation or achievement queue writes are needed.
+ return granted;
+ 
+ #define hm_mapdata(_area,_lastx,_lasty,_lastarea,_lastsub,_sub,_loops)

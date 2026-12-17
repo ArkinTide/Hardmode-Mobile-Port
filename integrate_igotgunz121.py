@@ -10,6 +10,7 @@ from gml_parser import definitions
 from native_compiler import Emitter
 from register_native import PROJECT, ROOT, register_script, write
 from runtime_schema import module_key
+from igotgunz_art122 import WEAPON_ART, generate
 
 
 SOURCE = ROOT / "reference/igotgunz-v9/IGotGunz"
@@ -38,6 +39,29 @@ def mobile_lightning(source, event, code):
     return code[:start] + call + code[end:]
 
 
+def mobile_weapon(source, event, code):
+    """Supply the missing mobile art and fire events without altering the source ZIP."""
+    name = source.removeprefix("IGotGunz/").removesuffix(".wep.gml")
+    if name not in ("Hyper Wrench", "Burst Pistol", "Splinter Wave Gun"):
+        return code
+    key = "weapon:igotgunz/" + name.lower()
+    if event == "init":
+        file = name.lower().replace(" ", "") + ".png"
+        ox, oy, _ = WEAPON_ART[file]
+        body = f'global.hm_module_vars[$ "{key}"].sprite = scrHMIGotGunzSpriteWeapon121("{file}", {ox}, {oy});'
+    elif event == "weapon_fire":
+        body = "scrHM" + name.replace(" ", "") + "122();"
+    elif name == "Burst Pistol" and event == "weapon_load":
+        # One game tick between shots. A zero rearm skips the mobile ready transition.
+        body = "return 1;"
+    elif name == "Splinter Wave Gun" and event in ("weapon_name", "weapon_text"):
+        label = "SPLINTER WAVE GUN" if event == "weapon_name" else "WAVES OF SPLINTERS"
+        body = f'return "{label}";'
+    else:
+        return code
+    return code.partition("{")[0] + "{\n    " + body + "\n}"
+
+
 def compile_modules():
     paths = sorted(SOURCE.rglob("*.wep.gml"))
     assert len(paths) == 68, f"Expected all 68 IGOTGUNZ weapon scripts, found {len(paths)}"
@@ -63,6 +87,7 @@ def compile_modules():
             try:
                 emitter = Emitter(path, item, names, {})
                 code = mobile_lightning(path, item.name, emitter.emit())
+                code = mobile_weapon(path, item.name, code)
                 # The source expects the current custom-weapon selection.
                 if item.name == "weapon_fire" and "argument0" in code:
                     raise AssertionError(f"Unlowered firing weapon ID in {path}")
@@ -90,6 +115,10 @@ def copy_assets():
         assert destination.read_bytes() == source.read_bytes()
         records.append({"name": name, "bytes": destination.stat().st_size})
     assert len(records) == 104, f"Expected 104 image assets, got {len(records)}"
+    assert not names.intersection(WEAPON_ART)
+    generate(ASSET_DESTINATION)
+    for name in WEAPON_ART:
+        records.append({"name":name,"bytes":(ASSET_DESTINATION/name).stat().st_size})
     return records
 
 

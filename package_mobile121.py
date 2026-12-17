@@ -18,6 +18,14 @@ import zipfile
 from package_mobile import BUILD, PACKAGE, ROOT, VERSION, prepare
 
 
+IOS_APP_ORIENTATION_METHOD_OFFSET = 0x38DEEC
+IOS_APP_ORIENTATION_METHOD_ORIGINAL = bytes.fromhex(
+    "68 2f 00 d0 08 61 0d 91 00 01 40 f9 40 00 00 b4"
+    " 59 59 0e 14 c0 03 80 52 c0 03 5f d6"
+)
+IOS_APP_ORIENTATION_METHOD_PATCH = bytes.fromhex("c0 03 80 52 c0 03 5f d6")
+
+
 def update_manifest(raw):
     manifest = bytearray(raw)
     read_word = lambda offset: struct.unpack_from("<I", manifest, offset)[0]
@@ -155,6 +163,22 @@ def ios(source, output, assets):
         info = plistlib.loads(old.read(info_path))
         assert info["CFBundleIdentifier"] == PACKAGE and info["CFBundleVersion"] == "24"
         info.update(CFBundleShortVersionString=VERSION, CFBundleVersion=str(BUILD))
+        # The baseline Runner delegates the app-level orientation query to
+        # RunnerViewController, which restricts gameplay to landscape. A
+        # UIAlertController presented in portrait then has no common app
+        # orientation in LiveContainer. Keep the game view controller's
+        # landscape behavior and make the app delegate advertise all
+        # orientations for system presentations.
+        info.pop("UIInterfaceOrientations", None)
+        orientations = [
+            "UIInterfaceOrientationLandscapeLeft",
+            "UIInterfaceOrientationLandscapeRight",
+            "UIInterfaceOrientationPortrait",
+            "UIInterfaceOrientationPortraitUpsideDown",
+        ]
+        info["UISupportedInterfaceOrientations"] = orientations
+        info["UISupportedInterfaceOrientations~ipad"] = orientations
+        executable_path = app + info["CFBundleExecutable"]
         assert old.read(app + "games/game.ios") != assets["game.ios"]
         with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as out:
             for entry in old.infolist():
@@ -162,14 +186,26 @@ def ios(source, output, assets):
                 if name.startswith(app + "games/") or "/_CodeSignature/" in name or name.endswith("/embedded.mobileprovision"):
                     continue
                 data = plistlib.dumps(info, fmt=plistlib.FMT_BINARY, sort_keys=False) if name == info_path else old.read(entry)
+                if name == executable_path:
+                    assert data[IOS_APP_ORIENTATION_METHOD_OFFSET:IOS_APP_ORIENTATION_METHOD_OFFSET + len(IOS_APP_ORIENTATION_METHOD_ORIGINAL)] == IOS_APP_ORIENTATION_METHOD_ORIGINAL
+                    start = IOS_APP_ORIENTATION_METHOD_OFFSET
+                    end = start + len(IOS_APP_ORIENTATION_METHOD_PATCH)
+                    data = data[:start] + IOS_APP_ORIENTATION_METHOD_PATCH + data[end:]
                 out.writestr(copy.copy(entry), data)
             for name, data in assets.items():
                 out.writestr(app + "games/" + name, data)
         with zipfile.ZipFile(output) as out:
             assert out.testzip() is None and len(out.namelist()) == len(set(out.namelist()))
             assert plistlib.loads(out.read(info_path)) == info
+            assert out.read(executable_path)[IOS_APP_ORIENTATION_METHOD_OFFSET:IOS_APP_ORIENTATION_METHOD_OFFSET + len(IOS_APP_ORIENTATION_METHOD_PATCH)] == IOS_APP_ORIENTATION_METHOD_PATCH
             for name in out.namelist():
-                if name != info_path and not name.startswith(app + "games/"):
+                if name == executable_path:
+                    original_executable = old.read(name)
+                    start = IOS_APP_ORIENTATION_METHOD_OFFSET
+                    end = start + len(IOS_APP_ORIENTATION_METHOD_PATCH)
+                    expected_executable = original_executable[:start] + IOS_APP_ORIENTATION_METHOD_PATCH + original_executable[end:]
+                    assert out.read(name) == expected_executable, name
+                elif name != info_path and not name.startswith(app + "games/"):
                     assert out.read(name) == old.read(name), name
             for name, data in assets.items():
                 assert out.read(app + "games/" + name) == data, name
@@ -188,7 +224,7 @@ def main():
         name = next(n for n in source.namelist() if n.endswith("/options.ini"))
         assets["options.ini"] = source.read(name)
     assert sum("/snowbigbandit/" in path for path in assets) == 8
-    assert sum("/igotgunz/" in path for path in assets) == 104
+    assert sum("/igotgunz/" in path for path in assets) == 107
     (android if args.target == "android" else ios)(args.source, args.output, assets)
     print(args.output)
 
