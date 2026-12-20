@@ -54,110 +54,86 @@ scrHMWeaponSetName(46, "CHICKEN SWORD");
 
 // Source options.mod.gml:23; game_start
 function hm_options_mod_gml_game_start() {
-hm_options_mod_gml_basicsave();
-;
+    // Only explicit option changes write settings. Never persist startup defaults.
 }
 
-// Source options.mod.gml:0; basicload (native content 1.1.0)
+function scrHMSettingsRead123(_path) {
+    if (!file_exists(_path)) return undefined;
+    var _file=-1, _line="";
+    try {
+        _file=file_text_open_read(_path);
+        if (_file<0) return undefined;
+        _line=string_trim(file_text_read_string(_file));
+        file_text_close(_file);
+        _file=-1;
+    } catch (_error) {
+        if (_file>=0) file_text_close(_file);
+        return undefined;
+    }
+    var _parts=string_split(_line,"*");
+    if (array_length(_parts)<8 || array_length(_parts)>13) return undefined;
+    for (var _i=0; _i<array_length(_parts); ++_i) {
+        if (_parts[_i]!="0" && _parts[_i]!="1") return undefined;
+    }
+    return _line;
+}
+
+function scrHMSettingsWrite123(_path,_line) {
+    var _tmp=_path+".tmp", _backup=_path+".bak", _file=-1;
+    try {
+        if (scrHMSettingsRead123(_path)==_line) return true;
+        _file=file_text_open_write(_tmp);
+        if (_file<0) return false;
+        file_text_write_string(_file,_line);
+        file_text_close(_file);
+        _file=-1;
+        if (scrHMSettingsRead123(_tmp)!=_line) return false;
+        if (file_exists(_path)) {
+            if (!is_undefined(scrHMSettingsRead123(_path))) {
+                if (file_exists(_backup)) file_delete(_backup);
+                file_rename(_path,_backup);
+            } else file_delete(_path);
+            if (file_exists(_path)) return false;
+        }
+        file_rename(_tmp,_path);
+        if (scrHMSettingsRead123(_path)!=_line) return false;
+        if (!file_exists(_backup)) file_copy(_path,_backup);
+        return true;
+    } catch (_error) {
+        if (_file>=0) file_text_close(_file);
+        return false;
+    }
+}
+
 function hm_options_mod_gml_basicload() {
-var _args = [];
-for(var _i=0;_i<argument_count;++_i) array_push(_args, argument[_i]);
-return scrHMTaskStart(hm_options_mod_gml_basicload_resume, id, scrHMOther(other), _args, 10, []);
-}
-function hm_options_mod_gml_basicload_resume(_hm) {
-var _budget=0;
-while(!_hm.done) {
-assert(++_budget<100000,"Hardmode runaway continuation: hm_options_mod_gml_basicload");
-if (!instance_exists(_hm.scope)) { if(array_length(_hm.with_stack)>_hm.with_floor) {scrHMTaskWithNext(_hm); continue;} _hm.done=true; return; }
-with (_hm.scope) { switch (_hm.pc) {
-case 0: _hm.done=true; return;
-case 1: // options.mod.gml:39
-{
-global.hm_module_vars[$ "mod:options"].intropan = _hm.vars._settings[0];
-;
-global.hm_module_vars[$ "mod:options"].bossoutros = _hm.vars._settings[1];
-;
-global.hm_module_vars[$ "mod:options"].rads = _hm.vars._settings[2];
-;
-global.hm_module_vars[$ "mod:options"].weaponnames = _hm.vars._settings[3];
-;
-global.hm_module_vars[$ "mod:options"].coopchests = _hm.vars._settings[4];
-;
-global.hm_module_vars[$ "mod:options"].portals = _hm.vars._settings[5];
-;
-global.hm_module_vars[$ "mod:options"].rogue = _hm.vars._settings[6];
-;
-global.hm_module_vars[$ "mod:options"].flames = _hm.vars._settings[7];
-;
-if ((array_length(_hm.vars._settings) > 8)) {
-global.hm_module_vars[$ "mod:options"].ratrevive = _hm.vars._settings[8];
-}
-if ((array_length(_hm.vars._settings) > 9)) {
-global.hm_module_vars[$ "mod:options"].bossbars = _hm.vars._settings[9];
-}
-if ((array_length(_hm.vars._settings) > 10)) {
-global.hm_module_vars[$ "mod:options"].grillskills = _hm.vars._settings[10];
-}
-if ((array_length(_hm.vars._settings) > 11)) {
-global.hm_module_vars[$ "mod:options"].throneballs = _hm.vars._settings[11];
-}
-if ((array_length(_hm.vars._settings) > 12)) {
-global.hm_module_vars[$ "mod:options"].playerboost = _hm.vars._settings[12];
-}
-scrHMFileUnload(savefile);
-;
-}
-_hm.pc=0;
-break;
-case 2: // options.mod.gml:35
-{
-;
-}
-_hm.pc=1;
-break;
-case 3: // options.mod.gml:35
-_hm.result=undefined; _hm.done=true; return;
-break;
-case 4: // options.mod.gml:35
-{
-scrHMFileUnload(savefile);
-;
-}
-_hm.pc=3;
-break;
-case 5: // options.mod.gml:35
-_hm.pc = ((array_length(_hm.vars._settings) < 8)) ? 4 : 1;
-break;
-case 6: // options.mod.gml:33
-{
-_hm.vars._settings = scrHMStringLoad(savefile);
-;
-_hm.vars._settings = string_split(_hm.vars._settings, "*");
-;
-}
-_hm.pc=5;
-break;
-case 7: // options.mod.gml:55
-{
-
-}
-_hm.pc=0;
-break;
-case 8: // options.mod.gml:32
-_hm.pc = (scrHMFileExists(savefile)) ? 6 : 7;
-break;
-case 9: // options.mod.gml:31
-{
-;
-}
-_hm.pc=8;
-break;
-case 10: // options.mod.gml:31
-_hm.wait_ticks=max(0,scrHMFileLoad(savefile)); _hm.pc=9; return;
-break;
-default: throw "Hardmode invalid continuation PC";
-}}
-}
+    // This runner reads local files synchronously. Waiting for an HMWorld tick
+    // allowed the room transition to discard the pending settings task.
+    var _root=game_directory, _path=scrHMPrivateFile(savefile);
+    var _line=undefined;
+    // If Android temporarily denied shared storage, replay the latest local edit
+    // once access returns. Leave a manually edited public file alone otherwise.
+    if(os_type==os_android && variable_global_exists("hm_private_settings123")
+        && global.hm_private_settings123!=_root) {
+        var _pending=global.hm_private_settings123+savefile+".pending";
+        _line=scrHMSettingsRead123(_pending);
+        if(!is_undefined(_line) && scrHMSettingsWrite123(_path,_line)) file_delete(_pending);
+    }
+    if(is_undefined(_line)) _line=scrHMSettingsRead123(_path);
+    if (is_undefined(_line)) _line=scrHMSettingsRead123(_path+".tmp");
+    if (is_undefined(_line)) _line=scrHMSettingsRead123(_path+".bak");
+    if (is_undefined(_line) && variable_global_exists("hm_private_settings123")
+        && global.hm_private_settings123!=_root) {
+        _line=scrHMSettingsRead123(global.hm_private_settings123+savefile);
+        if (is_undefined(_line)) _line=scrHMSettingsRead123(global.hm_private_settings123+savefile+".bak");
+    }
+    if (is_undefined(_line)) return false;
+    var _keys=["intropan","bossoutros","rads","weaponnames","coopchests","portals","rogue","flames",
+        "ratrevive","bossbars","grillskills","throneballs","playerboost"];
+    var _fields=string_split(_line,"*"),_defaults=["1","1","1","1","1","1","1","1","1","0","0","1","1"];
+    var _opts=global.hm_module_vars[$ "mod:options"];
+    for (var _i=0; _i<array_length(_keys); ++_i)
+        _opts[$ _keys[_i]]=(_i<array_length(_fields))?_fields[_i]:_defaults[_i];
+    return true;
 }
 
 // Source options.mod.gml:0; basicsave (native content 1.1.0)
@@ -166,7 +142,19 @@ var _hml__str = ((((((((((((((("" + string(global.hm_module_vars[$ "mod:options"
 ;
 _hml__str += ((((((((("*" + string(global.hm_module_vars[$ "mod:options"].ratrevive)) + "*") + string(global.hm_module_vars[$ "mod:options"].bossbars)) + "*") + string(global.hm_module_vars[$ "mod:options"].grillskills)) + "*") + string(global.hm_module_vars[$ "mod:options"].throneballs)) + "*") + string(global.hm_module_vars[$ "mod:options"].playerboost));
 ;
-scrHMStringSave(_hml__str, savefile);
+var _ok=scrHMSettingsWrite123(scrHMPrivateFile(savefile),_hml__str);
+if (os_type==os_android && variable_global_exists("hm_private_settings123")) {
+    var _private=global.hm_private_settings123, _pending=_private+savefile+".pending";
+    if (!directory_exists(_private)) directory_create(_private);
+    if (_private==game_directory || !_ok) {
+        if (scrHMSettingsWrite123(_pending,_hml__str)) _ok=true;
+    } else if (file_exists(_pending)) file_delete(_pending);
+    if (_private!=game_directory) {
+        var _mirrored=scrHMSettingsWrite123(_private+savefile,_hml__str);
+        _ok=_ok || _mirrored;
+    }
+}
+if (!_ok) show_debug_message("Hardmode settings could not be saved");
 ;
 }
 

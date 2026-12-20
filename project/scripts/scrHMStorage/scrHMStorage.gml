@@ -38,6 +38,8 @@ function scrHMStorageInit() {
         scrHMStorageMigrate(_old,_desired);
         if(scrHMStorageValid(_old+"NuclearThrone.sav",true) && !scrHMStorageValid(_desired+"NuclearThrone.sav",true)) _desired=_old;
     }
+    // Remember the private fallback when the public Android folder is accessible.
+    global.hm_private_settings123 = _old;
     game_directory=_desired;
     global.hm_storage_path=game_directory;
 }
@@ -73,7 +75,7 @@ function scrHMStorageValid(_path,_json) {
 function scrHMStorageMigrate(_old,_dest) {
     // Preserve originals. An existing valid destination wins, including a
     // manually imported save. Invalid files get a backup before migration.
-    var _files=["NuclearThrone.sav","savegame.dat","configs.ini","custom-mode.json","debug-overlay.json"];
+    var _files=["NuclearThrone.sav","savegame.dat","configs.ini","custom-mode.json","debug-overlay.json","hardsave.txt","hardsave.txt.bak"];
     for(var _i=0;_i<array_length(_files);++_i) {
         var _name=_files[_i],_src=_old+_name,_dst=_dest+_name,_json=(_i==0);
         if(!scrHMStorageValid(_src,_json) || scrHMStorageValid(_dst,_json)) continue;

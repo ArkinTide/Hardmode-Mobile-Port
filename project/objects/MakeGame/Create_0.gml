@@ -38,7 +38,8 @@ message = -1
 date_set_timezone(timezone_utc)
 
 display_set_timing_method(tm_sleep)
-display_set_sleep_margin(33)
+// A 33 ms spin window consumes a full frame at either mobile frame cap.
+display_set_sleep_margin(os_type == os_android ? 1 : 33)
 
 texture_prefetch("bosses")
 texture_prefetch("portraits")

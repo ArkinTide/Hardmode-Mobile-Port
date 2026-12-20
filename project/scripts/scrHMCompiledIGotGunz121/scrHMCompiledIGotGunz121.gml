@@ -1725,6 +1725,12 @@ on_wall = scrHMScriptRef(hm_IGotGunz_Bomb_Launcher_wep_gml_bombwall);
 on_destroy = scrHMScriptRef(hm_IGotGunz_Bomb_Launcher_wep_gml_bombdestroy);
 ;
 bombtimer = 60;
+// Use a stable collision mask when the warning sprite starts flashing.
+mask_index = sprite_index;
+hm_bomb123 = true;
+hm_clear_x123 = x;
+hm_clear_y123 = y;
+hm_impact123 = -1;
 ;
 friction = (0.5) * (timescale * timescale);
 ;
@@ -1755,18 +1761,63 @@ instance_destroy();
 }
 
 // IGotGunz/Bomb Launcher.wep.gml::bombwall
-function hm_IGotGunz_Bomb_Launcher_wep_gml_bombwall() {
-scrHMSoundPitchVolume(sndGrenadeHitWall, 0.6, 1);
-;
-instance_create(x, y, Dust);
-;
-move_bounce_solid(true);
-;
-speed -= (4) * timescale;
-;
-if (((speed / timescale) < 0)) {
-speed = (0) * timescale;
+function scrHMBombClear123() {
+    if (!place_meeting(x,y,Wall)) return true;
+    if (!place_meeting(hm_clear_x123,hm_clear_y123,Wall)) {
+        x=hm_clear_x123; y=hm_clear_y123;
+        return true;
+    }
+    // A shot may originate inside the collision mask at point-blank range.
+    // Prefer the side facing the shooter. Never push it through the wall.
+    for (var _range=1; _range<=24; ++_range) {
+        var _cx=x+lengthdir_x(_range,direction+180);
+        var _cy=y+lengthdir_y(_range,direction+180);
+        if (!place_meeting(_cx,_cy,Wall)) {
+            x=_cx; y=_cy;
+            return true;
+        }
+    }
+    return false;
 }
+
+function hm_IGotGunz_Bomb_Launcher_wep_gml_bombwall() {
+    if (!scrHMBombClear123()) {instance_destroy();return;}
+    if (hm_impact123==current_frame || speed<=0) return;
+    hm_impact123=current_frame;
+    var _vx=hspeed, _vy=vspeed, _next=max(0,speed-4*timescale);
+    var _horizontal=place_meeting(x+_vx,y,Wall);
+    var _vertical=place_meeting(x,y+_vy,Wall);
+    if (!_horizontal && !_vertical) { _horizontal=true; _vertical=true; }
+    if (_horizontal) hspeed=-_vx;
+    if (_vertical) vspeed=-_vy;
+    speed=_next;
+    // Separate even an exhausted bomb from the contact so the fuse can
+    // finish without repeating the impact sound and dust every frame.
+    var _dx=lengthdir_x(1,direction), _dy=lengthdir_y(1,direction);
+    if (!place_meeting(x+_dx,y+_dy,Wall)) { x+=_dx; y+=_dy; }
+    hm_clear_x123=x; hm_clear_y123=y;
+    scrHMSoundPitchVolume(sndGrenadeHitWall,0.6,1);
+    instance_create(x,y,Dust);
+}
+
+function scrHMBombTravel123() {
+    if (lockstep_stop || UberCont.paused || (self[$ "frozen"]??false)) return;
+    if (place_meeting(x,y,Wall)) {
+        hm_IGotGunz_Bomb_Launcher_wep_gml_bombwall();
+        return;
+    }
+    hm_clear_x123=x; hm_clear_y123=y;
+    if (speed<=0) return;
+    // GameMaker advances physical motion even between 30 Hz script ticks.
+    // Sample the path before the solid-wall rollback, including corner hits.
+    var _steps=max(1,ceil(speed/3));
+    for (var _n=1; _n<=_steps; ++_n) {
+        var _dx=hspeed*_n/_steps, _dy=vspeed*_n/_steps;
+        if (!place_meeting(x+_dx,y+_dy,Wall)) continue;
+        // Leave the physical displacement to the runner exactly once.
+        hm_IGotGunz_Bomb_Launcher_wep_gml_bombwall();
+        return;
+    }
 }
 
 // IGotGunz/Bomb Launcher.wep.gml::bombdestroy

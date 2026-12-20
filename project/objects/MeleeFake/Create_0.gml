@@ -1,4 +1,6 @@
-image_index = random(image_number)
+// Each frame is a different disguise. Keep the same frame until wake-up.
+hm_disguise123 = floor(random(image_number))
+image_index = hm_disguise123
 
 raddrop = 8
 max_hp = 8
@@ -18,6 +20,7 @@ snd_dead = sndAssassinDie
 
 image_speed = 0
 sprite_index = spr_idle
+image_index = hm_disguise123
 
 //behavior
 walk = 0

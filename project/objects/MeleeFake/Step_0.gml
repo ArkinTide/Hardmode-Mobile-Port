@@ -21,4 +21,9 @@ if _wakeup_call {
 	exit
 }
 
-scrFirstFrameAnim(0.4)
+if (object_index == MeleeFake) {
+    image_speed = 0
+    if (sprite_index == spr_idle) image_index = hm_disguise123
+} else {
+    scrFirstFrameAnim(0.4)
+}

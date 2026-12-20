@@ -39,19 +39,20 @@ function scrHMMaxHealthWrite(_target,_value,_op="=") {
     return undefined;
 }
 
-function scrHMActorCallback(_field, _args=[]) {
-    if((self[$ "frozen"]??false) && array_contains(["on_step","on_begin_step","on_end_step"],_field)) return undefined;
+function scrHMActorCallback(_field, _args=undefined) {
+    if((self[$ "frozen"]??false) && (_field=="on_step" || _field=="on_begin_step" || _field=="on_end_step")) return undefined;
     var _callback=variable_instance_get(id,_field);
     if(is_undefined(_callback)) return undefined;
     if(_field=="on_destroy" && scrHMScriptRef(_callback)==scrHMScriptRef(hm_bosses_scorpionboss_mod_gml_fancyscorpionboss_death)) {
         var _x=x,_y=y;
         with(HMWorld) {
             var _oldx=x,_oldy=y;x=_x;y=_y;
-            scrHMInvokeHere(scrHMScriptRef(_callback),_args);
+            scrHMInvokeHere(scrHMScriptRef(_callback),_args??[]);
             x=_oldx;y=_oldy;
         }
         return undefined;
     }
+    if (is_undefined(_args)) return script_execute(scrHMScriptRef(_callback));
     return scrHMInvokeHere(scrHMScriptRef(_callback),_args);
 }
 

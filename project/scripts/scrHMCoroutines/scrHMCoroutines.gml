@@ -52,6 +52,7 @@ function scrHMTaskFork(_parent, _entry) {
 }
 
 function scrHMTaskWithEnter(_task, _targets, _body, _after) {
+    if (array_length(_targets)==0) { _task.pc=_after; return; }
     var _frame = {scope:_task.scope, other_scope:_task.other_scope, targets:_targets,
                   index:-1, body:_body, after:_after};
     array_push(_task.with_stack, _frame);
@@ -86,6 +87,7 @@ function scrHMTaskWithAbort(_task) {
 function scrHMTasksTick(_delta) {
     global.hm_task_tick++;
     var _count = array_length(global.hm_tasks);
+    if (_count == 0) return;
     for (var _i=0; _i<_count; ++_i) {
         var _task = global.hm_tasks[_i];
         if (_task.done || _task.last_tick==global.hm_task_tick) continue;

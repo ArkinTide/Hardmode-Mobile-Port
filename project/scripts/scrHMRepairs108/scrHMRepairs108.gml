@@ -157,6 +157,24 @@ function scrHMFilterOne108(_target,_field,_values,_operation) {
     if(is_struct(_target)||is_undefined(_target)) return [];
     var _found=[],_alarm=(string_length(_field)==6 && string_copy(_field,1,5)=="alarm");
     var _alarm_index=_alarm?real(string_char_at(_field,6)):0;
+    // Branch once per query for the most frequent single-field filters.
+    // Preserve with-order, missing values and the generic multi-field path.
+    if (_operation==0 && array_length(_values)==1 && !_alarm) {
+        var _one=_values[0];
+        if (_field=="sprite_index") {
+            with(_target) if(sprite_index==_one) array_push(_found,id);
+        } else if (_field=="object_index") {
+            with(_target) if(object_index==_one) array_push(_found,id);
+        } else {
+            with(_target) if(self[$ _field]==_one) array_push(_found,id);
+        }
+        return _found;
+    }
+    if (_operation==0 && _field=="sprite_index" && array_length(_values)==2) {
+        var _a=_values[0], _b=_values[1];
+        with(_target) if(sprite_index==_a || sprite_index==_b) array_push(_found,id);
+        return _found;
+    }
     // Native with traverses the same ordered object family as the old
     // snapshot, without allocating/copying every unrelated projectile ID.
     with(_target) {

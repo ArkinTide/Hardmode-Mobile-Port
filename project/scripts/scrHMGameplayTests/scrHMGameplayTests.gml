@@ -148,6 +148,7 @@ function scrHMGameplayTestStep() {
         if(mode=="maggot") scrHMGameplayMaggot();
         if(array_contains(["stale","frog","portal","scorpion","crowd","visual","fog","bandit","banditmelee"],mode)) scrHMGameplayRepairs102();
         if(mode=="save" || mode=="continue") scrHMGameplaySave();
+        if(mode=="mobile123") scrHMGameplayMobile123();
         if(mode=="boss") scrHMGameplayBoss();
         if(mode=="titank") scrHMGameplayTitank();
         if(mode=="igotgunz121" && ticks==10) { scrHMCheckIGotGunzChinese121(); scrHMGameplayIGotGunz121(); }
@@ -2900,7 +2901,7 @@ function scrHMGameplayRequests109() {
     if(mode=="rats109" && ticks==40) {
         scrHMGameplayCheck(instance_exists(FastRat),"enabled rat death retains original green rat revival");
         var _saved=string_split(scrHMStringLoad("hardsave.txt"),"*");
-        scrHMGameplayCheck(array_length(_saved)==9&&_saved[8]=="1","ninth field persists default-enabled rat revival");
+        scrHMGameplayCheck(array_length(_saved)==13&&_saved[8]=="1","ninth field persists default-enabled rat revival");
         scrHMRatToggle109();_saved=string_split(scrHMStringLoad("hardsave.txt"),"*");
         scrHMGameplayCheck(_saved[8]=="0","disabled rat revival persists to disk");
     }
@@ -4469,5 +4470,77 @@ function scrHMCheckWeapons28() {
             scrFire(wep,false);
         }
         scrHMGameplayCheck(instance_number(Bullet2)==2 && instance_number(Splinter)==0,"normal Wave Gun still fires shells");
+    }
+}
+
+// Real room, real weapon callbacks and isolated file IO at both update rates.
+function scrHMGameplayMobile123() {
+    if(ticks==1) {
+        scrHMGameplayLane107();
+        var _path=scrHMPrivateFile(savefile), _opts=global.hm_module_vars[$ "mod:options"];
+        var _old="0*1*1*0*1*0*1*1", _full=_old+"*1*0*0*1*1";
+        scrHMGameplayCheck(scrHMSettingsWrite123(_path,_old),"legacy Hardmode file written");
+        scrHMGameplayCheck(hm_options_mod_gml_basicload() && _opts.intropan=="0" && _opts.grillskills=="0","synchronous legacy options");
+        hm_options_mod_gml_game_start();
+        scrHMGameplayCheck(scrHMSettingsRead123(_path)==_old,"starting a room cannot overwrite options");
+        hm_options_mod_gml_basicsave();
+        scrHMGameplayCheck(scrHMSettingsRead123(_path)==_full,"all thirteen fields serialized");
+        _opts.intropan="1"; _opts.bossbars="1"; hm_options_mod_gml_basicsave();
+        _opts.bossbars="0";
+        scrHMGameplayCheck(hm_options_mod_gml_basicload() && _opts.intropan=="1" && _opts.bossbars=="1","explicit save and reload");
+        scrHMStringSave("1*0*truncated",savefile);
+        scrHMGameplayCheck(hm_options_mod_gml_basicload() && _opts.intropan=="0" && _opts.bossbars=="0","invalid settings recover previous full record");
+        hm_options_mod_gml_basicsave();
+        instance_create(14448,14288,Bandit);
+        sleeper123=instance_create(14384,14256,MeleeFake);
+        disguise123=sleeper123.image_index;
+        for(var _j=0; _j<5; ++_j) instance_create(14160,14096+_j*32,Wall);
+        with(player) {gunangle=0;hm_IGotGunz_Bomb_Launcher_wep_gml_weapon_fire();}
+        shot123=noone;
+        with(CustomProjectile) if(hm_bomb123) other.shot123=id;
+        scrHMGameplayCheck(instance_exists(shot123),"Bomb Launcher spawned a bomb");
+        shot123.direction=0; shot123.speed=16*timescale;
+        bounced123=false;
+    }
+    if(ticks>=2 && ticks<50) {
+        scrHMGameplayCheck(instance_exists(sleeper123) && sleeper123.image_index==disguise123,
+            "sleeping assassin keeps one frame");
+        scrHMGameplayCheck(instance_exists(shot123),"bomb retains fuse during wall bounce");
+        with(shot123) {
+            scrHMGameplayCheck(!place_meeting(x,y,Wall),"bomb outside wall after physics");
+            if(hspeed<0 && hm_impact123>=0) other.bounced123=true;
+        }
+    }
+    if(ticks==50) {
+        scrHMGameplayCheck(bounced123,"bomb reflected away from the wall");
+        // Cover a point-blank launch that begins inside the solid masks.
+        with(player) {gunangle=0;hm_IGotGunz_Bomb_Launcher_wep_gml_weapon_fire();}
+        embedded123=noone;
+        with(CustomProjectile) if(hm_bomb123 && id!=other.shot123) other.embedded123=id;
+        with(embedded123) {
+            x=14160; y=14160;direction=0;speed=12*timescale;
+            hm_clear_x123=x;hm_clear_y123=y;
+            scrHMGameplayCheck(place_meeting(x,y,Wall),"point blank fixture starts in solid wall");
+            scrHMBombTravel123();
+            scrHMGameplayCheck(!place_meeting(x,y,Wall) && hspeed<0 && x<14160,
+                "embedded bomb exits on the launch side");
+        }
+        sleeper123.hp-=1;
+    }
+    if(ticks==53) {
+        scrHMGameplayCheck(instance_exists(embedded123) && embedded123.x<14160,
+            "embedded bomb stays outside wall after collision dispatch");
+    }
+    if(ticks==65) {
+        scrHMGameplayCheck(!instance_exists(shot123),"bomb fuse expires");
+        scrHMGameplayCheck(!instance_exists(sleeper123),"damaged assassin wakes");
+        var _count=0;
+        with(Floor) if(sprite_index==sprFloor4 || sprite_index==sprFloor104B) { _count+=1; }
+        scrHMGameplayCheck(_count==array_length(scrHMMatching(Floor,"sprite_index",sprFloor4,sprFloor104B)),
+            "two-sprite floor filter matches native enumeration");
+        scrHMGameplayCheck(array_length(scrHMMatching(Wall,"object_index",Wall))>=5,
+            "single-field filter sees lane walls");
+        scrHMGameplayCheck(array_length(scrHMMatching(Wall,"hm_nonexistent_field123",undefined))==instance_number(Wall),
+            "missing-field filter semantics retained");
     }
 }

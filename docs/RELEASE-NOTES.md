@@ -1,3 +1,23 @@
+# Hardmode Mobile Port 1.2.3 (build 30)
+
+- Android now spends less time waiting actively between frames. Projectile callbacks, actor drawing and common instance queries also do less work. The 30 Hz simulation and the selected display rate are unchanged.
+- Bomb Launcher shots check the path to the next position, bounce off walls and recover from point-blank launches inside a wall. The fuse still runs for 60 logic ticks.
+- Each sleeping assassin keeps one disguise until it wakes.
+- Hardmode settings load before the run starts. Changes are checked on disk and a previous valid copy is kept. Android also queues local edits while shared storage is unavailable.
+
+## Compatibility and testing
+
+The Android build retains the original app ID, certificate and native libraries, with version code 30. Both APK signature schemes v1 and v2, archive integrity and ZIP alignment passed verification. The iOS app executable and landscape settings match build 29, including orientation handling for system alerts. Re-sign the IPA before use.
+
+The Windows runner passed 11 scenarios with 652 checks, including the new 30 and 60 FPS regression cases. An additional run of the old rat-revival test in the Loop 3 sewers accessed an uninitialized field on both build 29 and build 30. Its original 1-1 scenario passed at both rates. Phone installation, startup and frame rates remain untested.
+
+## Package checksums
+
+```
+65143e3e0ceb62a7773cd7f68d80d5ca6110b9bd05f3a95bbf67f9c2d2c073d8  NuclearThrone.Hardmode-Android-1.2.3.apk
+2bbbf1743b03dca3fb5f1a59cd7a0d49bbf5336da9ea44e3fec2966832949977  NuclearThrone.Hardmode-iOS-1.2.3.ipa
+```
+
 # Hardmode Mobile Port 1.2.2 build 29
 
 ## Changes

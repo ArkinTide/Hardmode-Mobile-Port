@@ -156,19 +156,21 @@ function scrHMDesktopTiming112() {
 }
 
 function scrHMBindingOffset112() {
+    static _zero=[0,0];
     // These three renderers draw the creator at a separate depth. Match its
     // body transform so the top/cropped body does not lag behind that body.
     if(!instance_exists(creator) || !(creator[$ "hm_custom_actor"]??false)
         || !array_contains([scrHMScriptRef(hm_enemies_mod_gml_bigcrystaltopdraw),
             scrHMScriptRef(hm_maincode_mod_gml_sewerboi),
-            scrHMScriptRef(hm_maincode_mod_gml_spacesewerboi)],hm_code)) return [0,0];
-    var _offset=[0,0];
+            scrHMScriptRef(hm_maincode_mod_gml_spacesewerboi)],hm_code)) return _zero;
+    var _offset=_zero;
     with(creator) _offset=scrHMVisualOffset111();
     return _offset;
 }
 function scrHMBindingDraw112() {
-    var _offset=scrHMBindingOffset112(),_matrix=matrix_get(matrix_world);
+    var _offset=scrHMBindingOffset112(),_matrix;
     var _shift=(_offset[0]!=0||_offset[1]!=0);
+    if(_shift) _matrix=matrix_get(matrix_world);
     if(_shift) matrix_set(matrix_world,matrix_multiply(_matrix,
         matrix_build(_offset[0],_offset[1],0,0,0,0,1,1,1)));
     scrHMBindingDraw();

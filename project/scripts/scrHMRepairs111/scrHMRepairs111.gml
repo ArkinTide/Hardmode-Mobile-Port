@@ -66,20 +66,22 @@ function scrHMCaveWallWave111(_origin) {
 }
 
 function scrHMVisualOffset111() {
+    static _zero=[0,0];
     // Presentation only. Retain 30Hz AI, collision and movement endpoints.
     // Native hspeed/vspeed already move every physical frame; smooth only
     // the remaining manual displacement on the logic frame's first half.
     if(!scrHMEnabled() || timescale>=1 || !scrHMReadyTick()
         || lockstep_stop || UberCont.paused || instance_exists(GenCont)
-        || (self[$ "hm_portrait_frozen"]??false)) return [0,0];
+        || (self[$ "hm_portrait_frozen"]??false)) return _zero;
     var _dx=x-xprevious-hspeed,_dy=y-yprevious-vspeed;
     // Do not smear teleports, newly created objects or large knockbacks.
-    if(abs(_dx)>16 || abs(_dy)>16) return [0,0];
+    if((_dx==0 && _dy==0) || abs(_dx)>16 || abs(_dy)>16) return _zero;
     return [-_dx*(1-timescale),-_dy*(1-timescale)];
 }
 function scrHMActorDraw111() {
-    var _offset=scrHMVisualOffset111(),_matrix=matrix_get(matrix_world);
+    var _offset=scrHMVisualOffset111(),_matrix;
     var _shift=(_offset[0]!=0||_offset[1]!=0);
+    if(_shift) _matrix=matrix_get(matrix_world);
     if(_shift) matrix_set(matrix_world,matrix_multiply(_matrix,
         matrix_build(_offset[0],_offset[1],0,0,0,0,1,1,1)));
     scrHMActorDrawRaw111();
