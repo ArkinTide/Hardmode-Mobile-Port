@@ -1,20 +1,14 @@
-# Hardmode 1.2.3 (build 30)
+# Hardmode 1.2.3 (build 31)
 
-Use the mobile packages from the distributor. GitHub hosts text sources and release notes. Compare the SHA-256 digests before installing.
+[Download the APK, IPA and SHA-256 file on MEGA](https://mega.nz/folder/7TY3wZRB#PgQeCYQzxvrVGjfjX6YefA). Choose the files ending in `-build31`. Back up your saves before updating. Android keeps the existing app ID and certificate. Re-sign the IPA before installation.
+
+Verify both files against `SHA256SUMS-Hardmode-1.2.3-build31.txt` before installation. GitHub hosts the text sources and release notes.
 
 ```
-65143e3e0ceb62a7773cd7f68d80d5ca6110b9bd05f3a95bbf67f9c2d2c073d8  NuclearThrone.Hardmode-Android-1.2.3.apk
-2bbbf1743b03dca3fb5f1a59cd7a0d49bbf5336da9ea44e3fec2966832949977  NuclearThrone.Hardmode-iOS-1.2.3.ipa
+0ce464f33702c273cb495ee39a2400b6623a34ad5179703bf610825d1b005f96  NuclearThrone.Hardmode-Android-1.2.3-build31.apk
+5db77cccc0b6085eb358bb0f2950b3112c27e18be545bf16fedf950b6148181e  NuclearThrone.Hardmode-iOS-1.2.3-build31.ipa
 ```
 
-Android uses the same package ID and signing certificate as 1.2.2 build 29. Keep your save backup and install the update over that version. Sign the iOS IPA with a compatible personal or distribution identity before installation. Its game view remains in landscape. This release does not update the desktop NTT mod.
-
-## Previous release
-
-[Download build 29 from MEGA](https://mega.nz/folder/7TY3wZRB#PgQeCYQzxvrVGjfjX6YefA)
-
-- ANDROID — `NuclearThrone.Hardmode-Android-1.2.2-build29.apk`
-- IOS — `NuclearThrone.Hardmode-iOS-1.2.2-build29.ipa`
-- NTT — `Hardmode-NTT-1.2.2-build29.zip`
-
-Verify the files against `SHA256SUMS-Hardmode-1.2.2-build29.txt`. The Android package uses the original application ID and signing certificate. The iOS package needs re-signing. Extract the NTT ZIP into the game's mods directory and load it with Nuclear Throne Together.
+- **Android** — Install the APK over build 30 or build 29. Check that the package is `com.arkintide.nuclearthronehardmode` and the version code is 31.
+- **iOS** — Sign the IPA with a compatible personal or distribution identity. Check that the build number is 31.
+- **NTT** — The separate desktop mod is unchanged. This fix applies to the mobile port.

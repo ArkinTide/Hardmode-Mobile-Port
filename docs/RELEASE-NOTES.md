@@ -1,3 +1,22 @@
+# Hardmode Mobile Port 1.2.3 (build 31)
+
+Sleeping assassins now lie still and blink. Build 30 could freeze a frog, a gator or broken pixels in place because the sprite itself contained the wrong images. This update restores all 14 frames and their source layers. Damage and nearby players still wake the assassin. The jungle variant keeps its own hiding animation.
+
+[Download the APK, IPA and SHA-256 file on MEGA](https://mega.nz/folder/7TY3wZRB#PgQeCYQzxvrVGjfjX6YefA). Choose the files ending in `-build31`. Back up your saves before updating. Android keeps the existing app ID and certificate. Re-sign the IPA before installation.
+
+## Compatibility and testing
+
+The APK uses version code 31. Android signature schemes v1 and v2, ZIP alignment and archive integrity passed verification. The native libraries match build 30. The iOS executable and orientation settings also match build 30, including the landscape game view and support for system alerts.
+
+The Windows gameplay runner passed 13 scenarios with 1,101 checks. We compared all 14 frames in the APK, IPA and Windows game data with the reference artwork and checked the rendered animation at 30 and 60 FPS. Installation, startup and performance on physical phones remain untested.
+
+## SHA-256
+
+```
+0ce464f33702c273cb495ee39a2400b6623a34ad5179703bf610825d1b005f96  NuclearThrone.Hardmode-Android-1.2.3-build31.apk
+5db77cccc0b6085eb358bb0f2950b3112c27e18be545bf16fedf950b6148181e  NuclearThrone.Hardmode-iOS-1.2.3-build31.ipa
+```
+
 # Hardmode Mobile Port 1.2.3 (build 30)
 
 - Android now spends less time waiting actively between frames. Projectile callbacks, actor drawing and common instance queries also do less work. The 30 Hz simulation and the selected display rate are unchanged.

@@ -149,6 +149,7 @@ function scrHMGameplayTestStep() {
         if(array_contains(["stale","frog","portal","scorpion","crowd","visual","fog","bandit","banditmelee"],mode)) scrHMGameplayRepairs102();
         if(mode=="save" || mode=="continue") scrHMGameplaySave();
         if(mode=="mobile123") scrHMGameplayMobile123();
+        if(mode=="assassin31") scrHMGameplayAssassin31();
         if(mode=="boss") scrHMGameplayBoss();
         if(mode=="titank") scrHMGameplayTitank();
         if(mode=="igotgunz121" && ticks==10) { scrHMCheckIGotGunzChinese121(); scrHMGameplayIGotGunz121(); }
@@ -1012,6 +1013,23 @@ function scrHMGameplayRepairs103() {
 
 function scrHMGameplayRender103() {
     if(!surface_exists(application_surface)) return;
+    if(mode=="assassin31" && ticks==30) {
+        var _sheet=surface_create(14*24,24);
+        surface_set_target(_sheet);
+        draw_clear_alpha(c_black,0);
+        for(var _i=0;_i<14;_i++) draw_sprite(sprMeleeFake,_i,_i*24+12,12);
+        surface_reset_target();
+        for(var _i=0;_i<14;_i++) {
+            scrHMGameplayCheck(surface_getpixel(_sheet,_i*24+11,12)==make_color_rgb(70,60,44),
+                "every rendered frame has the assassin scarf");
+        }
+        scrHMGameplayCheck(surface_getpixel(_sheet,17,19)==make_color_rgb(40,20,39)
+            && surface_getpixel(_sheet,2*24+17,19)==make_color_rgb(252,56,0),
+            "eye opens without changing disguise");
+        surface_save(_sheet,game_directory+"assassin-frames.png");
+        surface_free(_sheet);
+        surface_save(application_surface,game_directory+"assassin-room.png");
+    }
     if(mode=="sewer103" && ticks==60) surface_save(application_surface,game_directory+"swimming.png");
     if(mode=="laser103" && !(self[$ "laser_captured"]??false)) {
         var _beam=false;with(Laser) if(self[$ "hm_idpd_beam"]??false) _beam=true;
@@ -4493,7 +4511,7 @@ function scrHMGameplayMobile123() {
         hm_options_mod_gml_basicsave();
         instance_create(14448,14288,Bandit);
         sleeper123=instance_create(14384,14256,MeleeFake);
-        disguise123=sleeper123.image_index;
+        scrHMGameplayCheck(sleeper123.image_number==14 && sleeper123.image_index<1,"assassin starts with closed eye");
         for(var _j=0; _j<5; ++_j) instance_create(14160,14096+_j*32,Wall);
         with(player) {gunangle=0;hm_IGotGunz_Bomb_Launcher_wep_gml_weapon_fire();}
         shot123=noone;
@@ -4503,8 +4521,8 @@ function scrHMGameplayMobile123() {
         bounced123=false;
     }
     if(ticks>=2 && ticks<50) {
-        scrHMGameplayCheck(instance_exists(sleeper123) && sleeper123.image_index==disguise123,
-            "sleeping assassin keeps one frame");
+        scrHMGameplayCheck(instance_exists(sleeper123) && sleeper123.sprite_index==sprMeleeFake
+            && sleeper123.image_index>=0 && sleeper123.image_index<14,"sleeping assassin stays on its own sheet");
         scrHMGameplayCheck(instance_exists(shot123),"bomb retains fuse during wall bounce");
         with(shot123) {
             scrHMGameplayCheck(!place_meeting(x,y,Wall),"bomb outside wall after physics");
@@ -4542,5 +4560,49 @@ function scrHMGameplayMobile123() {
             "single-field filter sees lane walls");
         scrHMGameplayCheck(array_length(scrHMMatching(Wall,"hm_nonexistent_field123",undefined))==instance_number(Wall),
             "missing-field filter semantics retained");
+    }
+}
+
+// Cover all subimages, the child sprite, and both wake paths in a live room.
+function scrHMGameplayAssassin31() {
+    if(ticks==1) {
+        scrHMGameplayLane107();
+        with(MeleeFake) instance_destroy(id,false);
+        instance_create(14448,14288,Bandit);
+        sleeper31=instance_create(player.x+108,player.y,MeleeFake);
+        other31=instance_create(player.x+108,player.y+32,MeleeFake);
+        jungle31=instance_create(player.x+108,player.y+80,JungleAssassinHide);
+        scrHMGameplayCheck(sleeper31.sprite_index==sprMeleeFake && sleeper31.image_number==14
+            && sleeper31.image_index<1,"starts lying down");
+        sleeper31.image_index=1;
+        sleeper31.image_xscale=-1;
+        other31.image_xscale=1;
+        visited31=1;
+    }
+    if(ticks>1 && ticks<100) {
+        scrHMGameplayCheck(instance_exists(sleeper31) && sleeper31.sprite_index==sprMeleeFake
+            && sleeper31.image_speed==0 && sleeper31.image_index>=0 && sleeper31.image_index<14,
+            "assassin blink stays in bounds");
+        visited31=visited31 | (1 << floor(sleeper31.image_index));
+        scrHMGameplayCheck(instance_exists(jungle31) && jungle31.sprite_index==sprJungleAssassinHide,
+            "jungle assassin retains its foliage");
+    }
+    if(ticks==100) {
+        scrHMGameplayCheck(visited31==16383,"all fourteen frames played");
+        sleeper31.hp-=1;
+    }
+    if(ticks==105) {
+        scrHMGameplayCheck(!instance_exists(sleeper31) && instance_number(MeleeBandit)==1
+            && instance_exists(other31),"only the injured sleeper wakes");
+        player.x=other31.x-24; player.y=other31.y;
+    }
+    if(ticks==110) {
+        // JungleAssassin inherits MeleeBandit, so count exact types.
+        var _normal=0;
+        with(MeleeBandit) if(object_index==MeleeBandit) _normal++;
+        scrHMGameplayCheck(!instance_exists(other31) && _normal==2,
+            "nearby player wakes the other assassin");
+        scrHMGameplayCheck(!instance_exists(jungle31) && instance_number(JungleAssassin)==1,
+            "foliage wakes into the jungle variant");
     }
 }

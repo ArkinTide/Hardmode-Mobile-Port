@@ -21,9 +21,14 @@ if _wakeup_call {
 	exit
 }
 
+// The full sequence is one prone assassin blinking. Do not advance
+// a hit flash as though it were a frame of the sleeping animation.
 if (object_index == MeleeFake) {
-    image_speed = 0
-    if (sprite_index == spr_idle) image_index = hm_disguise123
+    if (sprite_index == spr_idle) {
+        image_speed = 0
+        scrFirstFrameAnim(0.4)
+        image_index = image_index mod image_number
+    }
 } else {
     scrFirstFrameAnim(0.4)
 }

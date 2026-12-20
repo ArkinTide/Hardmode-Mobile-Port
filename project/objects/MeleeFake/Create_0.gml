@@ -1,6 +1,7 @@
-// Each frame is a different disguise. Keep the same frame until wake-up.
-hm_disguise123 = floor(random(image_number))
-image_index = hm_disguise123
+// The first frame is the closed eye. Stagger blinks without changing the
+// jungle variant's independently animated hiding pose.
+var _phase = (object_index == MeleeFake) ? random(1) : floor(random(image_number))
+image_index = _phase
 
 raddrop = 8
 max_hp = 8
@@ -20,7 +21,7 @@ snd_dead = sndAssassinDie
 
 image_speed = 0
 sprite_index = spr_idle
-image_index = hm_disguise123
+image_index = _phase
 
 //behavior
 walk = 0

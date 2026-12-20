@@ -1,5 +1,7 @@
 param([ValidateSet('windows','android','ios')][string]$Target = 'windows')
 $ErrorActionPreference = 'Stop'
+& python -B (Join-Path $PSScriptRoot 'verify_assassin.py')
+if ($LASTEXITCODE -ne 0) { throw 'Invalid sleeping-assassin frames' }
 if ($Target -eq 'windows' -and (Test-Path -LiteralPath (Join-Path $PSScriptRoot 'build-windows/.vm-test-in-use.json'))) {
     throw 'A Windows VM regression is active. Finish the test process before rebuilding.'
 }
